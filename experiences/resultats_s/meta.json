@@ -1,0 +1,20 @@
+{
+ "params": "paramètres CAO et banc (v1, 22/11/2026) + 31 valeurs complémentaires (capteurs, vent, sol)",
+ "graine_test": 20261203,
+ "frequence_Hz": 20,
+ "seuils": {
+  "xy": 0.5,
+  "vz": 1.0,
+  "vxy": 0.3,
+  "incl_deg": 5.0,
+  "om": 0.5
+ },
+ "politiques": {
+  "amortie48": "experiences/resultats_e/amortie48/politique.npz",
+  "ppo": "experiences/resultats_e/ppo_affine/politique_dernier.npz"
+ },
+ "date": "2026-11-22 19:52",
+ "servo_vitesse_max_nominale_deg_s": 363.6363525390625,
+ "cardan_butee_deg": 18.999998092651367,
+ "cardan_course_cmd_deg": 15.0
+}

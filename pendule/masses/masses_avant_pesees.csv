@@ -1,0 +1,371 @@
+ensemble,chemin,piece,famille,matiere,methode,V_cm3,rho_eq_g_cm3,masse_g,Gx_mm,Gy_mm,Gz_mm,Ixx_G_g_mm2,Iyy_G_g_mm2,Izz_G_g_mm2,Ixy_G,Ixz_G,Iyz_G,source
+mobile,Assembly.Alim_ESC.AlimCuivreM.,Alim ESC - - âmes dénudées,âme dénudée,cuivre,densite,0.0110,8.960,0.099,45.01,-80.11,-47.61,1342.6,477.9,1256.6,-455.1,-234.6,-546.8,8.96 g/cm3 × V CAD
+mobile,Assembly.Alim_ESC.AlimCuivreP.,Alim ESC + - âmes dénudées,âme dénudée,cuivre,densite,0.0110,8.960,0.099,47.53,-86.80,-48.59,1261.2,434.5,1143.4,-394.1,-208.7,-521.6,8.96 g/cm3 × V CAD
+mobile,Assembly.Alim_ESC.AlimFilM.,Alim ESC - (noir) - silicone 18 AWG,fil de puissance silicone,fil_silicone,densite,1.8043,2.500,4.511,-15.35,-100.32,-70.15,38091.2,10781.2,33261.7,-5371.7,-3417.9,-14871.5,2.5 g/cm3 × V CAD
+mobile,Assembly.Alim_ESC.AlimFilP.,Alim ESC + (rouge) - silicone 18 AWG,fil de puissance silicone,fil_silicone,densite,1.7596,2.500,4.399,-13.00,-103.03,-70.79,36653.8,10326.5,31707.9,-4564.4,-3016.6,-14428.9,2.5 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Body.,Body,moteur 2207,,fiche,6.9100,4.848,33.500,-29.08,-572.96,-239.09,2157.3,2595.3,2220.2,3.0,-4.5,170.9,M  ECO II 2207 1900KV sans fils (fils modélisés à part)
+mobile,Assembly.Assembly_bras.Bottom_bracket.Part__Feature.,WJ-ZJ00-0009-FK-US-002-20220328,équerre basse ST3025,alu_equerre,densite,3.2675,2.700,8.822,-29.52,-504.30,-211.39,890.5,3054.1,3253.0,-73.7,-29.8,-96.0,2.7 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Electronique.Bottom001.bottom.,bottom,berceau ESC imprimé,petg_moyen,densite,3.1031,0.800,2.483,-29.00,-282.44,-144.18,484.8,145.5,517.4,0.0,0.0,-152.6,0.8 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Body001.Part__Feature014.,Body001,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0013,0.000,0.000,-23.77,-266.78,-142.08,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Body001.Part__Feature015.,Body002,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0012,0.000,0.000,-34.33,-266.80,-142.09,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Body001.Part__Feature016.,Body003,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0003,0.000,0.000,-30.82,-266.55,-142.00,0.0,0.0,0.0,0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Body001.Part__Feature017.,Body004,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0003,0.000,0.000,-32.19,-266.49,-141.98,0.0,0.0,0.0,-0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature004.,Composants001,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0322,0.000,0.000,-29.00,-269.72,-143.54,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature005.,Composants002,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0082,0.000,0.000,-32.20,-281.00,-147.59,0.0,0.0,0.0,0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature006.,Composants003,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0082,0.000,0.000,-25.80,-281.00,-147.59,0.0,0.0,0.0,-0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature007.,Composants004,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0082,0.000,0.000,-32.20,-277.23,-146.25,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature008.,Composants005,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0082,0.000,0.000,-25.80,-277.23,-146.25,0.0,0.0,0.0,0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature009.,Composants006,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0082,0.000,0.000,-32.20,-273.47,-144.90,0.0,0.0,0.0,-0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature010.,Composants007,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0082,0.000,0.000,-25.80,-273.47,-144.90,0.0,0.0,0.0,-0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature011.,Composants008,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0028,0.000,0.000,-29.00,-287.31,-149.85,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Composants001.Part__Feature012.,Composants009,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0028,0.000,0.000,-29.00,-284.48,-148.84,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Condensateur_1000uF.Body002.,Condensateur,condensateur 1000 µF,,fiche,3.0797,1.299,4.000,-31.33,-240.32,-148.74,251.2,87.9,242.8,9.4,-2.2,38.5,E  1000 µF 35 V radial
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Enveloppe_hors_tout.,Enveloppe 33x16x6,ESC F45A (enveloppe),,fiche,3.1680,3.157,10.000,-29.00,-280.41,-148.34,937.5,342.9,1021.2,-0.0,-0.0,-278.3,"M  T-Motor F45A V2, carte nue"
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Pads_moteur.Part__Feature001.,Pads moteur001,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0129,0.000,0.000,-34.00,-296.69,-151.83,0.0,0.0,0.0,-0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Pads_moteur.Part__Feature002.,Pads moteur002,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0129,0.000,0.000,-29.00,-296.69,-151.83,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Pads_moteur.Part__Feature003.,Pads moteur003,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0129,0.000,0.000,-24.00,-296.69,-151.83,0.0,0.0,0.0,0.0,0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Part__Feature.,PCB001,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.8393,0.000,0.000,-29.00,-281.16,-146.27,0.0,0.0,0.0,-0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.ESC_F45A_v2.Part__Feature013.,LED RGB001,"ESC F45A (détail, compté dans l'enveloppe)",,zero,0.0074,0.000,0.000,-29.00,-275.71,-145.76,0.0,0.0,0.0,-0.0,-0.0,-0.0,inclus dans l'enveloppe ESC
+mobile,Assembly.Assembly_bras.Electronique.cisee.Screw001.,M3x8-Screw001,visserie,inox_A2,densite,0.1004,7.930,0.796,-29.00,-304.61,-154.94,8.2,7.5,2.6,0.0,0.0,2.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Electronique.top001.top.,top001,berceau ESC imprimé,petg_moyen,densite,2.8961,0.800,2.317,-28.98,-280.52,-150.24,405.3,202.7,483.6,0.4,-0.1,-117.4,0.8 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Electronique.visee.Screw.,M3x8-Screw,visserie,inox_A2,densite,0.1004,7.930,0.796,-29.00,-258.47,-138.43,8.2,7.5,2.6,0.0,-0.0,2.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Entretoise.Body001.,Body001,entretoise d'axe,acier,densite,0.8488,7.850,6.663,-12.55,-26.63,-18.03,237.6,229.0,241.8,0.0,0.0,-6.1,7.85 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Gemfan_Hurricane_v24._CW__Gemfan_Hurricane_51466.Part__Feature.,Static,hélice 51466,,fiche,3.2753,1.282,4.200,-29.08,-584.91,-243.96,1348.8,2482.2,1533.9,-0.0,-0.0,457.8,"H  Gemfan, 51466 V2"
+mobile,Assembly.Assembly_bras.Group.Visse.Screw.,M3x6-Screw,visserie,inox_A2,densite,0.1032,7.930,0.819,-34.73,-563.25,-229.10,6.3,3.0,5.8,-0.0,-0.0,-1.4,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group.Visse001.Screw001.,M3x6-Screw002,visserie,inox_A2,densite,0.1032,7.930,0.819,-34.73,-559.01,-239.59,6.3,3.0,5.8,-0.0,-0.0,-1.4,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group.Visse002.Screw002.,M3x6-Screw003,visserie,inox_A2,densite,0.1032,7.930,0.819,-23.42,-563.25,-229.10,6.3,3.0,5.8,-0.0,-0.0,-1.4,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group.Visse003.Screw003.,M3x6-Screw004,visserie,inox_A2,densite,0.1032,7.930,0.819,-23.42,-559.01,-239.59,6.3,3.0,5.8,-0.0,-0.0,-1.4,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group001.Visse_Jonction.Screw004.,M3x8-Screw,visserie,inox_A2,densite,0.1004,7.930,0.796,-14.23,-559.70,-228.43,8.2,2.8,7.4,0.0,0.0,-2.2,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group001.Visse_Jonction001.Screw005.,M3x8-Screw007,visserie,inox_A2,densite,0.1004,7.930,0.796,-43.93,-559.70,-228.43,8.2,2.8,7.4,0.0,0.0,-2.2,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group001.Visse_Jonction002.Screw006.,M3x8-Screw008,visserie,inox_A2,densite,0.1004,7.930,0.796,-43.93,-555.99,-237.61,8.2,2.8,7.4,0.0,0.0,-2.2,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Group001.Visse_Jonction003.Screw007.,M3x8-Screw009,visserie,inox_A2,densite,0.1004,7.930,0.796,-14.23,-555.99,-237.61,8.2,2.8,7.4,0.0,0.0,-2.2,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Helice_nut.Nut.,M5-Nut001,visserie,inox_A2,densite,0.3176,7.930,2.518,-29.08,-589.19,-245.69,25.8,33.4,27.0,0.0,0.0,3.1,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Jonction.,Jonction,jonction servo-moteur,alu_6061,densite,3.3269,2.700,8.982,-29.08,-560.41,-234.06,319.7,1562.0,1359.3,0.0,0.0,97.9,2.7 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Part004.axe2.,axe2,axe du pivot,acier,densite,8.0173,7.850,62.936,-3.61,-26.50,-18.31,1310.7,104993.7,105003.8,0.0,5.1,-0.0,7.85 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Part005.Screw027.,M5x12-Screw,visserie,inox_A2,densite,0.3945,7.930,3.128,-29.00,-13.52,-13.10,75.1,25.4,67.0,0.0,0.0,-20.1,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Part010.Body002.,Body002,entretoise d'axe,acier,densite,0.9232,7.850,7.247,-45.45,-26.45,-18.48,259.0,247.8,247.9,0.0,-0.0,-0.0,7.85 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Servo_elec.Body.,Body,servo ST3025,,fiche,32.8427,3.776,124.000,-28.80,-523.11,-218.92,20138.7,24996.4,33888.1,101.9,126.1,-4241.4,"H  Waveshare, masse nette"
+mobile,Assembly.Assembly_bras.TopbRAKCET.Part__Feature001.,WJ-ZJ00-0041-20220328,équerre haute ST3025,alu_equerre,densite,3.9512,2.700,10.668,-29.08,-550.07,-229.88,1291.8,5358.8,5737.4,0.0,-0.0,-182.8,2.7 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_bras_top.Part.Screw019.,M3x6-Screw005,visserie,inox_A2,densite,0.0862,7.930,0.684,-24.05,-496.59,-213.61,4.7,2.2,4.3,0.0,0.0,-1.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_bras_top.Part001.Screw020.,M3x6-Screw010,visserie,inox_A2,densite,0.0862,7.930,0.684,-33.95,-496.59,-213.61,4.7,2.2,4.3,0.0,0.0,-1.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_bras_top.Part002.Screw021.,M3x6-Screw011,visserie,inox_A2,densite,0.0862,7.930,0.684,-24.05,-500.30,-204.43,4.7,2.2,4.3,0.0,0.0,-1.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_bras_top.Part003.Screw022.,M3x6-Screw012,visserie,inox_A2,densite,0.0862,7.930,0.684,-33.95,-500.30,-204.43,4.7,2.2,4.3,0.0,0.0,-1.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_servo_elec.visee_elec.Screw008.,M3x5-Screw,visserie,inox_A2,densite,0.0792,7.930,0.628,-3.14,-534.40,-216.00,1.7,3.4,3.4,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_servo_elec.visee_elec001.Screw009.,M3x5-Screw004,visserie,inox_A2,densite,0.0792,7.930,0.628,-3.14,-538.27,-225.11,1.7,3.4,3.4,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_servo_elec.visee_elec002.Screw010.,M3x5-Screw005,visserie,inox_A2,densite,0.0792,7.930,0.628,-3.14,-529.15,-228.98,1.7,3.4,3.4,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_servo_elec.visee_elec003.Screw011.,M3x5-Screw006,visserie,inox_A2,densite,0.0792,7.930,0.628,-55.01,-529.15,-228.98,1.7,3.4,3.4,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_servo_elec.visee_elec004.Screw012.,M3x5-Screw009,visserie,inox_A2,densite,0.0792,7.930,0.628,-55.01,-538.27,-225.11,1.7,3.4,3.4,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visse_servo_elec.visee_elec005.Screw013.,M3x5-Screw010,visserie,inox_A2,densite,0.0792,7.930,0.628,-55.01,-534.40,-216.00,1.7,3.4,3.4,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visses_Bracket_Basse.Visse_bottom.Screw014.,M2x8-Screw,visserie,inox_A2,densite,0.0397,7.930,0.315,-9.20,-510.65,-221.50,0.3,2.8,2.8,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visses_Bracket_Basse.Visse_bottom001.Screw015.,M2x8-Screw005,visserie,inox_A2,densite,0.0397,7.930,0.315,-9.20,-515.89,-208.52,0.3,2.8,2.8,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visses_Bracket_Basse.Visse_bottom002.Screw016.,M2x8-Screw006,visserie,inox_A2,densite,0.0397,7.930,0.315,-9.20,-506.78,-212.39,0.3,2.8,2.8,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visses_Bracket_Basse.Visse_bottom003.Screw017.,M2x8-Screw007,visserie,inox_A2,densite,0.0397,7.930,0.315,-48.80,-522.94,-210.91,0.3,2.8,2.8,-0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.Visses_Bracket_Basse.Visse_bottom004.Screw018.,M2x8-Screw008,visserie,inox_A2,densite,0.0397,7.930,0.315,-48.80,-517.37,-224.68,0.3,2.8,2.8,-0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.bras.Body003.,Bras,bras usiné,alu_6061,densite,254.9149,2.700,688.270,-29.00,-222.27,-97.44,15026021.1,2208450.6,12848055.5,0.1,0.0,-5137268.2,2.7 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.peson.Body004.,Peson,peson (bloc alu),alu_6061,densite,19.5696,2.700,52.838,-29.00,-463.13,-220.38,11435.3,5149.5,9676.4,-0.0,-0.0,-1857.5,2.7 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.peson001.Body004.,Peson,peson (bloc alu),alu_6061,densite,19.5696,2.700,52.838,-29.00,-480.93,-176.33,11435.3,5477.6,9348.3,-0.0,-0.0,-2197.3,2.7 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.visses_peson.visse_peson.Screw023.,M3x6-Screw013,visserie,inox_A2,densite,0.0862,7.930,0.684,-29.00,-480.48,-216.42,4.7,4.3,2.1,-0.0,0.0,0.9,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.visses_peson.visse_peson001.Screw024.,M3x6-Screw017,visserie,inox_A2,densite,0.0862,7.930,0.684,-29.00,-452.23,-206.32,4.7,4.3,2.1,0.0,-0.0,0.9,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.visses_peson.visse_peson002.Screw025.,M3x6-Screw018,visserie,inox_A2,densite,0.0862,7.930,0.684,-29.00,-463.32,-178.87,4.7,4.2,2.3,-0.0,0.0,1.1,7.93 g/cm3 × V CAD
+mobile,Assembly.Assembly_bras.visses_peson.visse_peson003.Screw026.,M3x6-Screw019,visserie,inox_A2,densite,0.0862,7.930,0.684,-29.00,-490.66,-191.22,4.7,4.2,2.3,-0.0,0.0,1.1,7.93 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.Gaine_BUS.,Épissure bus servo (fil 12 + données 26 AWG),épissure sous gaine,gaine_epissure,densite,0.0848,2.500,0.212,70.00,-19.00,-22.95,0.2,2.7,2.7,0.0,0.0,0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.Gaine_DSHOT.,"Bout isolé du fil 11 (DShot, à raccorder)",épissure sous gaine,gaine_epissure,densite,0.0340,2.500,0.085,70.00,-34.00,-13.75,0.0,1.0,1.0,-0.0,0.0,0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.Gaine_GND.,Épissure GND (5 fils rotor + fil - 18 AWG),épissure sous gaine,gaine_epissure,densite,0.4618,2.500,1.155,70.00,-21.00,-17.71,7.1,17.4,17.4,0.0,0.0,0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.Gaine_VP.,Épissure V+ (5 fils rotor + fil + 18 AWG),épissure sous gaine,gaine_epissure,densite,0.4618,2.500,1.155,70.00,-32.00,-18.99,7.1,17.4,17.4,0.0,0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre01.,Rotor 1 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-32.79,-21.55,0.0,0.3,0.3,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre02.,Rotor 2 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-32.79,-20.27,0.0,0.3,0.3,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre03.,Rotor 3 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-32.79,-18.99,0.0,0.3,0.3,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre04.,Rotor 4 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-32.79,-17.71,0.0,0.3,0.3,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre05.,Rotor 5 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-32.79,-16.43,0.0,0.3,0.3,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre06.,Rotor 6 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-20.21,-20.27,0.0,0.3,0.3,-0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre07.,Rotor 7 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-20.21,-18.99,0.0,0.3,0.3,-0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre08.,Rotor 8 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-20.21,-17.71,0.0,0.3,0.3,-0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre09.,Rotor 9 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-20.21,-16.43,0.0,0.3,0.3,-0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre10.,Rotor 10 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-20.21,-15.15,0.0,0.3,0.3,-0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre11.,Rotor 11 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-33.99,-13.74,0.0,0.3,0.3,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorCuivre12.,Rotor 12 - âme dénudée,âme dénudée,cuivre,densite,0.0033,8.960,0.029,69.90,-18.41,-22.95,0.0,0.3,0.3,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil01.,Rotor 1 (noir) - V+,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-34.59,-21.55,0.1,0.4,0.5,-0.2,0.0,0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil02.,Rotor 2 (marron) - V+,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-34.59,-20.27,0.1,0.4,0.5,-0.2,-0.0,0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil03.,Rotor 3 (rouge) - V+,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-34.59,-18.99,0.1,0.4,0.5,-0.2,-0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil04.,Rotor 4 (orange) - V+,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-34.59,-17.71,0.1,0.4,0.5,-0.2,-0.0,0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil05.,Rotor 5 (jaune) - V+,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-34.59,-16.43,0.1,0.4,0.5,-0.2,0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil06.,Rotor 6 (vert) - GND,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-18.41,-20.27,0.1,0.4,0.5,0.2,0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil07.,Rotor 7 (bleu) - GND,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-18.41,-18.99,0.1,0.4,0.5,0.2,0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil08.,Rotor 8 (violet) - GND,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-18.41,-17.71,0.1,0.4,0.5,0.2,0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil09.,Rotor 9 (gris) - GND,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-18.41,-16.43,0.1,0.4,0.5,0.2,-0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil10.,Rotor 10 (blanc) - GND,fil de puissance silicone,fil_silicone,densite,0.0196,2.500,0.049,60.27,-18.41,-15.15,0.1,0.4,0.5,0.2,0.0,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil11.,Rotor 11 (rose) - DSHOT,fil de puissance silicone,fil_silicone,densite,0.0171,2.500,0.043,60.12,-35.15,-14.55,0.0,0.3,0.4,-0.1,-0.1,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Bague_rotor.RotorFil12.,Rotor 12 (bleu clair) - BUS,fil de puissance silicone,fil_silicone,densite,0.0169,2.500,0.042,60.13,-17.60,-22.14,0.0,0.3,0.3,0.1,0.1,-0.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.FicheServo.,Fiche Molex 5264 3 broches (port 0 du servo),connecteur,connecteur,densite,0.4289,2.000,0.858,-39.03,-523.48,-230.97,13.5,8.4,8.2,-0.0,0.1,0.1,2.0 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.ServoCuivreD.,Servo DATA - âme dénudée,âme dénudée,cuivre,densite,0.0013,8.960,0.012,69.90,-19.60,-22.95,0.0,0.1,0.1,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.ServoCuivreM.,Servo GND - âme dénudée,âme dénudée,cuivre,densite,0.0015,8.960,0.013,-34.58,-266.86,-143.34,0.0,0.0,0.0,0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.ServoCuivreP.,Servo V+ - âme dénudée,âme dénudée,cuivre,densite,0.0015,8.960,0.013,-23.47,-266.86,-143.34,0.0,0.0,0.0,0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.ServoFilD.,Servo données (jaune) - 26 AWG PTFE,fil de signal,fil_ptfe26,densite,0.5787,3.700,2.141,-24.69,-226.25,-124.01,69524.4,11593.1,60068.3,-4908.6,-2345.8,-24670.4,3.7 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.ServoFilM.,Servo GND (noir) - silicone 22 AWG,fil de puissance silicone,fil_silicone,densite,0.7196,2.500,1.799,-37.50,-392.76,-191.15,12502.2,1456.3,11068.7,-288.8,-110.7,-3955.4,2.5 g/cm3 × V CAD
+mobile,Assembly.Cable_servo.ServoFilP.,Servo V+ (rouge) - silicone 22 AWG,fil de puissance silicone,fil_silicone,densite,0.7280,2.500,1.820,-34.68,-388.72,-190.00,12883.0,1539.2,11417.3,-540.8,-194.9,-4089.0,2.5 g/cm3 × V CAD
+mobile,Assembly.Faisceau_MT30.Cable.,Fil moteur 1 - EMAX 20 AWG recoupé,fil de puissance silicone,fil_silicone,densite,0.1149,2.500,0.287,-6.35,-566.42,-239.34,3.4,14.2,16.7,2.4,-0.2,-0.9,2.5 g/cm3 × V CAD
+mobile,Assembly.Faisceau_MT30.Cable001.,Fil moteur 2 - EMAX 20 AWG recoupé,fil de puissance silicone,fil_silicone,densite,0.1312,2.500,0.328,-4.38,-568.11,-237.17,4.9,21.8,25.2,3.1,1.3,-1.6,2.5 g/cm3 × V CAD
+mobile,Assembly.Faisceau_MT30.Cable002.,Fil moteur 3 - EMAX 20 AWG recoupé,fil de puissance silicone,fil_silicone,densite,0.1079,2.500,0.270,-6.53,-567.83,-234.19,2.4,13.5,14.9,1.3,1.6,-0.9,2.5 g/cm3 × V CAD
+mobile,Assembly.Faisceau_MT30.Cable003.,Rallonge MT30-ESC - torsade 3 x 20 AWG,fil de puissance silicone,fil_silicone,densite,3.1970,2.500,7.992,-19.23,-418.65,-190.81,38977.0,3358.8,37655.0,5476.9,1323.6,-8971.6,2.5 g/cm3 × V CAD
+mobile,Assembly.Faisceau_MT30.CableConnector.,MT30 mâle (fils moteur),connecteur MT30 (demi),,fiche,0.3994,1.778,0.710,3.41,-554.24,-231.54,13.3,10.2,12.7,-0.1,0.0,-1.4,"H  Amass MT30, 2,96 g la paire"
+mobile,Assembly.Faisceau_MT30.CableConnector001.,MT30 femelle (rallonge ESC),connecteur MT30 (demi),,fiche,0.4331,1.778,0.770,3.38,-548.29,-229.13,12.0,8.5,11.5,0.0,-0.1,-1.4,"H  Amass MT30, 2,96 g la paire"
+mobile,Assembly.Group001.holder_alim.Body001.,holder_alim_2x18AWG,clip / support imprimé,petg_clip,densite,0.3573,1.100,0.393,-29.00,-208.84,-119.26,3.9,4.7,5.4,0.0,-0.0,-0.3,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_alim001.Body001.,holder_alim_2x18AWG,clip / support imprimé,petg_clip,densite,0.3573,1.100,0.393,-29.00,-142.87,-95.38,3.9,4.7,5.4,-0.0,0.0,-0.3,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_alim002.Body001.,holder_alim_2x18AWG,clip / support imprimé,petg_clip,densite,0.3573,1.100,0.393,-29.00,-77.97,-69.16,3.9,4.7,5.4,-0.0,0.0,-0.3,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_cable.Body.,holdercable,clip / support imprimé,petg_clip,densite,0.3560,1.100,0.392,-29.00,-375.53,-179.35,4.3,4.4,4.7,0.0,0.0,-0.1,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_cable001.Body.,holdercable,clip / support imprimé,petg_clip,densite,0.3560,1.100,0.392,-16.30,-478.13,-200.82,4.8,4.3,4.3,-0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_servo.Body002.,holder_servo_2x22AWG,clip / support imprimé,petg_clip,densite,0.2430,1.100,0.267,-35.00,-422.82,-195.59,2.4,2.0,2.6,-0.0,-0.0,-0.2,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_servo001.Body002.,holder_servo_2x22AWG,clip / support imprimé,petg_clip,densite,0.2430,1.100,0.267,-35.00,-390.79,-184.13,2.4,2.0,2.6,-0.0,-0.0,-0.2,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.holder_servo002.Body002.,holder_servo_2x22AWG,clip / support imprimé,petg_clip,densite,0.2430,1.100,0.267,-35.00,-345.55,-167.94,2.4,2.0,2.6,-0.0,0.0,-0.2,1.1 g/cm3 × V CAD
+mobile,Assembly.Group001.support_MT30.Body_support_MT30.,support_MT001,clip / support imprimé,petg_clip,densite,1.0573,1.100,1.163,-0.01,-550.60,-230.10,73.3,38.5,43.8,0.1,0.1,-2.6,1.1 g/cm3 × V CAD
+fixe,Assembly.Assembly_bras.Palier.Scale.,Scale,palier KP000,,fiche,11.8192,5.246,62.000,0.25,-26.49,-13.70,20585.1,7242.6,15071.1,-5.1,75.7,0.6,"M  2 × 62 g, revendeurs (246 g / 4 : corps zamak + roulement)"
+fixe,Assembly.Assembly_bras.Palier003.Scale.,Scale,palier KP000,,fiche,11.8192,5.246,62.000,-58.35,-26.51,-13.70,20585.1,7242.6,15071.1,-5.1,-75.7,-0.6,"M  2 × 62 g, revendeurs (246 g / 4 : corps zamak + roulement)"
+fixe,Assembly.Assembly_struct.Plug_tube001.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,-58.10,45.40,15.88,662.3,1082.2,662.3,0.0,-0.0,-0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Plug_tube002.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,-58.10,-98.40,15.87,662.3,1082.2,662.3,0.0,0.0,0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Plug_tube003.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,-58.10,45.40,387.62,662.3,1082.2,662.3,0.0,-0.0,-0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Plug_tube004.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,-58.10,-98.40,387.62,662.3,1082.2,662.3,0.0,0.0,0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Plug_tube_altere001.Tube_plug.,Tube_plug,embout de barre,petg_clip,densite,1.6899,1.100,1.859,-137.60,-225.45,352.93,62.4,118.5,62.4,0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Plug_tube_altere002.Tube_plug.,Tube_plug,embout de barre,petg_clip,densite,1.6899,1.100,1.859,-137.60,173.16,352.93,62.4,118.5,62.4,0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube004.Tube001.,Tube001,tube du cadre,acier,densite,35.5250,7.850,278.871,-58.10,-26.50,15.88,564810.0,79745.5,565231.1,-0.0,0.0,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube005.Tube002.,Tube002,tube du cadre,acier,densite,81.0819,7.850,636.493,-58.10,-85.62,201.75,6222414.7,6222414.7,181731.5,-0.0,0.0,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube006.Tube002.,Tube002,tube du cadre,acier,densite,81.0819,7.850,636.493,-58.10,32.63,201.75,6222414.7,6222414.7,181731.5,-0.0,0.0,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube009.Tube007.,Tube007,tube du cadre,acier,densite,35.7714,7.850,280.806,-58.10,-26.50,387.63,566598.6,80175.7,566598.6,-0.0,0.0,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube012.Tube010.,Tube010,tube du cadre,acier,densite,165.5979,7.850,1299.943,-181.34,32.74,385.80,48434728.2,53312749.4,5249181.2,-0.0,15315163.1,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube013.Tube010.,Tube010,tube du cadre,acier,densite,165.5979,7.850,1299.943,-181.34,-85.51,385.80,48434728.2,53312749.4,5249181.2,-0.0,15315163.1,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube017.Tube014.,Tube014,tube du cadre,acier,densite,92.2582,7.850,724.227,-134.53,32.74,531.29,8805840.9,9625563.4,1026503.9,0.0,2660685.7,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube018.Tube014.,Tube014,tube du cadre,acier,densite,92.2582,7.850,724.227,-134.53,-85.51,531.29,8805840.9,9625563.4,1026503.9,0.0,2660685.7,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube021.Tube019.,Tube019,tube du cadre,acier,densite,120.1483,7.850,943.164,-136.73,0.85,461.40,21631311.1,21633620.7,268989.9,-0.0,211984.6,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube022.Tube019.,Tube019,tube du cadre,acier,densite,120.1483,7.850,943.164,-136.73,-54.40,461.40,21631311.1,21633620.7,268989.9,-0.0,211984.6,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube_altere001.Tube_altere.,Tube_altere,barre d'haltère,acier,densite,61.7535,7.850,484.765,-137.60,-26.15,352.93,6496674.8,66276.6,6496674.8,-0.0,0.0,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube_base001.Tube_Base.,Tube_Base,tube du cadre,acier,densite,14.3378,7.850,112.551,-235.64,-85.40,701.11,32222.0,52665.5,52960.9,0.0,5281.9,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.Tube_base002.Tube_Base.,Tube_Base,tube du cadre,acier,densite,14.3378,7.850,112.551,-235.64,32.85,701.11,32222.0,52665.5,52960.9,0.0,5281.9,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct._10LB_poids001._10lb_poids.,5lb_poids,disque fonte 2 × 5 lb,,fiche,743.3546,6.102,4536.000,-137.60,78.90,352.93,10947915.6,20750825.2,10947915.6,0.0,0.0,0.0,M  4 disques modélisés × 2 × CAP 5 lb (2 268 g) : 8 disques de 5 lb
+fixe,Assembly.Assembly_struct._5LB_poids._10lb_poids.,5lb_poids,disque fonte 2 × 5 lb,,fiche,743.3546,6.102,4536.000,-137.60,-131.10,352.93,10947915.6,20750825.2,10947915.6,0.0,0.0,-0.0,M  4 disques modélisés × 2 × CAP 5 lb (2 268 g) : 8 disques de 5 lb
+fixe,Assembly.Assembly_struct.plug_tube_bis001.plug_yubbe.,plug_yubbe,bouchon de tube imprimé,petg_gros,densite,43.0588,0.600,25.835,-136.82,-54.40,224.36,17973.7,17610.5,2984.9,-0.0,2353.8,0.0,0.6 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct.plug_tube_bis002.plug_yubbe.,plug_yubbe,bouchon de tube imprimé,petg_gros,densite,43.0588,0.600,25.835,-136.82,0.85,224.36,17973.7,17610.5,2984.9,-0.0,2353.8,0.0,0.6 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Plug_tube001.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,0.00,-98.40,15.87,662.3,1082.2,662.3,0.0,0.0,0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Plug_tube002.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,0.00,45.40,15.87,662.3,1082.2,662.3,0.0,-0.0,-0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Plug_tube003.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,-0.00,-98.40,387.62,662.3,1082.2,662.3,0.0,0.0,0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Plug_tube004.Body.,Body,bouchon de tube imprimé,petg_moyen,densite,10.1976,0.800,8.158,-0.00,45.40,387.62,662.3,1082.2,662.3,0.0,-0.0,-0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Plug_tube_altere001.Tube_plug.,Tube_plug,embout de barre,petg_clip,densite,1.6899,1.100,1.859,79.51,172.45,352.93,62.4,118.5,62.4,0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Plug_tube_altere002.Tube_plug.,Tube_plug,embout de barre,petg_clip,densite,1.6899,1.100,1.859,79.51,-226.16,352.93,62.4,118.5,62.4,0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube004.Tube001.,Tube001,tube du cadre,acier,densite,35.5250,7.850,278.871,0.00,-26.50,15.88,564810.0,79745.5,565231.1,-0.0,-0.0,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube005.Tube002.,Tube002,tube du cadre,acier,densite,81.0819,7.850,636.493,-0.00,32.63,201.75,6222414.7,6222414.7,181731.5,-0.0,0.0,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube006.Tube002.,Tube002,tube du cadre,acier,densite,81.0819,7.850,636.493,0.00,-85.62,201.75,6222414.7,6222414.7,181731.5,-0.0,0.0,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube009.Tube007.,Tube007,tube du cadre,acier,densite,35.7714,7.850,280.806,0.00,-26.50,387.63,566598.6,80175.7,566598.6,-0.0,-0.0,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube012.Tube010.,Tube010,tube du cadre,acier,densite,165.5979,7.850,1299.943,123.25,-85.74,385.80,48434728.2,53312749.4,5249181.2,-0.0,-15315163.1,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube013.Tube010.,Tube010,tube du cadre,acier,densite,165.5979,7.850,1299.943,123.25,32.51,385.80,48434728.2,53312749.4,5249181.2,-0.0,-15315163.1,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube017.Tube014.,Tube014,tube du cadre,acier,densite,92.2582,7.850,724.227,76.44,-85.74,531.29,8805840.9,9625563.4,1026503.9,0.0,-2660685.7,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube018.Tube014.,Tube014,tube du cadre,acier,densite,92.2582,7.850,724.227,76.44,32.51,531.29,8805840.9,9625563.4,1026503.9,0.0,-2660685.7,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube021.Tube019.,Tube019,tube du cadre,acier,densite,120.1483,7.850,943.164,78.63,-53.85,461.40,21631311.1,21633620.7,268989.9,-0.0,-211984.6,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube022.Tube019.,Tube019,tube du cadre,acier,densite,120.1483,7.850,943.164,78.63,1.40,461.40,21631311.1,21633620.7,268989.9,-0.0,-211984.6,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube_altere001.Tube_altere.,Tube_altere,barre d'haltère,acier,densite,61.7535,7.850,484.765,79.51,-26.85,352.93,6496674.8,66276.6,6496674.8,-0.0,0.0,-0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube_base001.Tube_Base.,Tube_Base,tube du cadre,acier,densite,14.3378,7.850,112.551,177.55,32.40,701.11,32222.0,52665.5,52960.9,0.0,-5281.9,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.Tube_base002.Tube_Base.,Tube_Base,tube du cadre,acier,densite,14.3378,7.850,112.551,177.55,-85.85,701.11,32222.0,52665.5,52960.9,0.0,-5281.9,0.0,7.85 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001._10LB_poids001._10lb_poids.,5lb_poids,disque fonte 2 × 5 lb,,fiche,743.3546,6.102,4536.000,79.51,-131.90,352.93,10947915.6,20750825.2,10947915.6,-0.0,0.0,0.0,M  4 disques modélisés × 2 × CAP 5 lb (2 268 g) : 8 disques de 5 lb
+fixe,Assembly.Assembly_struct001._5LB_poids._10lb_poids.,5lb_poids,disque fonte 2 × 5 lb,,fiche,743.3546,6.102,4536.000,79.51,78.10,352.93,10947915.6,20750825.2,10947915.6,0.0,-0.0,0.0,M  4 disques modélisés × 2 × CAP 5 lb (2 268 g) : 8 disques de 5 lb
+fixe,Assembly.Assembly_struct001.plug_tube_bis001.plug_yubbe.,plug_yubbe,bouchon de tube imprimé,petg_gros,densite,43.0588,0.600,25.835,78.72,1.40,224.36,17973.7,17610.5,2984.9,-0.0,-2353.8,-0.0,0.6 g/cm3 × V CAD
+fixe,Assembly.Assembly_struct001.plug_tube_bis002.plug_yubbe.,plug_yubbe,bouchon de tube imprimé,petg_gros,densite,43.0588,0.600,25.835,78.72,-53.85,224.36,17973.7,17610.5,2984.9,-0.0,-2353.8,-0.0,0.6 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.CableConnector002.,"XT60 mâle (alimentation, côté pendule)001",XT60 (demi),,fiche,1.0559,1.691,1.785,231.33,29.24,656.81,71.7,46.5,49.5,0.1,-7.8,-0.0,"M  Amass XT60, 7,72 g la paire"
+fixe,Assembly.Bague_stator.Dupont_BUS.,Dupont femelle 1 broche (GPIO17 - bus servo),connecteur,connecteur,densite,0.0902,2.000,0.180,221.85,45.10,577.18,0.5,3.0,2.8,0.0,0.8,-0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Dupont_DSHOT.,Dupont femelle 1 broche (GPIO4 - DShot),connecteur,connecteur,densite,0.0902,2.000,0.180,226.55,45.10,591.68,0.5,3.0,2.8,-0.0,0.8,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Dupont_GND.,Dupont femelle 1 broche (GND - référence de masse),connecteur,connecteur,densite,0.0902,2.000,0.180,213.24,19.70,550.60,0.5,3.0,2.8,0.0,0.8,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Jonction_BUS.,Jonction BUS (gaine thermo),épissure sous gaine,gaine_epissure,densite,0.0965,2.500,0.241,47.65,31.00,97.85,2.8,3.0,0.6,0.0,-0.8,0.0,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Jonction_DSHOT.,Jonction DSHOT (gaine thermo),épissure sous gaine,gaine_epissure,densite,0.0965,2.500,0.241,47.65,27.20,97.85,2.8,3.0,0.6,0.0,-0.8,0.0,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Jonction_GND.,Jonction GND (gaine thermo),épissure sous gaine,gaine_epissure,densite,0.6158,2.500,1.540,43.41,37.00,79.25,42.2,45.8,11.9,-0.0,-11.0,0.0,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Jonction_VP.,Jonction V+ (gaine thermo),épissure sous gaine,gaine_epissure,densite,0.6158,2.500,1.540,43.41,21.00,79.25,42.2,45.8,11.9,-0.0,-11.0,0.0,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.RallCuivre_BUS.,BUS - âmes dénudées,âme dénudée,cuivre,densite,0.0014,8.960,0.013,129.44,37.43,316.89,721.7,821.9,101.4,-8.0,-269.6,-21.4,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.RallCuivre_DSHOT.,DSHOT - âmes dénudées,âme dénudée,cuivre,densite,0.0014,8.960,0.013,131.58,35.36,323.51,766.7,871.9,107.2,-10.4,-285.1,-27.9,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.RallCuivre_GND.,GND - âmes dénudées,âme dénudée,cuivre,densite,0.0207,8.960,0.185,113.51,35.60,294.69,13756.0,15212.3,1457.6,29.8,-4476.6,91.5,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.RallCuivre_JUMPER.,JUMPER - âmes dénudées,âme dénudée,cuivre,densite,0.0014,8.960,0.013,223.39,27.57,601.54,30.1,29.8,1.0,-0.5,-3.2,-4.5,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.RallCuivre_VP.,V+ - âmes dénudées,âme dénudée,cuivre,densite,0.0207,8.960,0.185,113.51,22.89,294.69,13756.5,15212.3,1458.1,-40.1,-4476.6,-123.3,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Rall_BUS.,Rallonge bus servo (jaune) - silicone 26 AWG -> GPIO17,fil de signal,fil_ptfe26,densite,0.5769,3.700,2.134,136.04,31.09,351.54,42853.9,48509.6,5696.1,-150.0,-15531.4,-353.7,3.7 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Rall_DSHOT.,Rallonge DShot (blanc) - silicone 26 AWG -> GPIO4,fil de signal,fil_ptfe26,densite,0.5924,3.700,2.192,138.38,29.80,358.30,46542.7,52658.0,6162.6,-181.1,-16840.9,-440.1,3.7 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Rall_GND.,Rallonge GND (noir) - silicone 14 AWG,fil de puissance silicone,fil_silicone,densite,5.9569,2.500,14.892,142.61,32.88,370.97,398583.9,446146.5,47603.8,246.7,-137485.6,718.9,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Rall_JUMPER.,"Masse ESP32 (noir) - silicone 26 AWG, godet - du XT60 -> GND",fil de signal,fil_ptfe26,densite,0.1451,3.700,0.537,223.53,33.73,587.54,519.6,517.1,14.0,-1.1,-20.5,-35.4,3.7 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.Rall_VP.,Rallonge V+ (rouge) - silicone 14 AWG,fil de puissance silicone,fil_silicone,densite,5.9806,2.500,14.952,142.25,26.33,369.90,402841.8,450895.8,48110.2,-351.1,-138942.0,-1026.1,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre01.,Stator 1 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,39.71,21.60,73.65,0.1,0.1,0.0,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre02.,Stator 2 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,40.58,20.55,73.37,0.1,0.1,0.0,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre03.,Stator 3 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,41.88,20.33,72.95,0.1,0.1,0.0,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre04.,Stator 4 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,43.02,21.05,72.58,0.1,0.1,0.0,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre05.,Stator 5 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,41.88,21.68,72.95,0.1,0.1,0.0,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre06.,Stator 6 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,43.26,37.00,73.33,0.1,0.1,0.0,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre07.,Stator 7 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,42.12,37.70,73.70,0.1,0.1,0.0,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre08.,Stator 8 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,40.82,37.47,74.12,0.1,0.1,0.0,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre09.,Stator 9 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,39.96,36.41,74.39,0.1,0.1,0.0,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre10.,Stator 10 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,42.13,36.35,73.69,0.1,0.1,0.0,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre11.,Stator 11 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,46.97,27.20,95.78,0.1,0.1,0.0,0.0,-0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorCuivre12.,Stator 12 - âme dénudée,âme dénudée,cuivre,densite,0.0020,8.960,0.018,46.55,30.99,94.44,0.1,0.1,0.0,-0.0,-0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil01.,Stator 1 (noir) - V+,fil de puissance silicone,fil_silicone,densite,0.2395,2.500,0.599,18.70,5.49,13.43,758.5,377.8,483.2,-74.7,-123.6,-222.6,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil02.,Stator 2 (marron) - V+,fil de puissance silicone,fil_silicone,densite,0.2340,2.500,0.585,19.74,5.48,13.27,722.1,382.4,441.2,-71.6,-125.0,-210.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil03.,Stator 3 (rouge) - V+,fil de puissance silicone,fil_silicone,densite,0.2338,2.500,0.585,20.60,7.03,12.80,689.4,395.9,405.6,-72.7,-133.4,-197.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil04.,Stator 4 (orange) - V+,fil de puissance silicone,fil_silicone,densite,0.2302,2.500,0.576,20.91,8.75,12.26,662.9,408.8,383.0,-75.0,-143.3,-187.1,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil05.,Stator 5 (jaune) - V+,fil de puissance silicone,fil_silicone,densite,0.2350,2.500,0.588,19.90,8.05,12.61,700.3,408.1,417.9,-77.8,-141.2,-201.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil06.,Stator 6 (vert) - GND,fil de puissance silicone,fil_silicone,densite,0.2105,2.500,0.526,20.78,19.50,14.34,474.2,419.5,205.5,-61.6,-152.5,-138.1,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil07.,Stator 7 (bleu) - GND,fil de puissance silicone,fil_silicone,densite,0.2162,2.500,0.540,19.69,18.82,14.70,507.5,422.7,234.4,-67.4,-152.1,-155.4,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil08.,Stator 8 (violet) - GND,fil de puissance silicone,fil_silicone,densite,0.2169,2.500,0.542,19.04,17.87,15.41,515.0,410.3,239.2,-65.8,-143.3,-163.0,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil09.,Stator 9 (gris) - GND,fil de puissance silicone,fil_silicone,densite,0.2154,2.500,0.539,18.91,16.21,15.74,515.7,395.7,237.1,-62.8,-133.5,-166.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil10.,Stator 10 (blanc) - GND,fil de puissance silicone,fil_silicone,densite,0.2101,2.500,0.525,20.48,18.43,15.08,475.3,405.2,202.7,-58.1,-142.3,-142.2,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil11.,Stator 11 (rose) - DSHOT,fil de puissance silicone,fil_silicone,densite,0.2626,2.500,0.656,21.14,9.15,19.44,1056.5,714.1,529.0,-111.9,-232.8,-305.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Bague_stator.StatorFil12.,Stator 12 (bleu clair) - BUS,fil de puissance silicone,fil_silicone,densite,0.2297,2.500,0.574,23.96,19.94,21.73,711.9,695.1,205.0,-62.9,-226.9,-157.7,2.5 g/cm3 × V CAD
+fixe,Assembly.Base002.Base001.,Base001,plateau contreplaqué,bouleau,densite,7129.0151,0.680,4847.730,-26.12,-26.50,725.94,101954326.2,259175533.2,360868775.2,-79.9,-802.4,-0.0,0.68 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.AU_collerette.,XB5AS8442 - collerette,arrêt d'urgence XB5AS8442,,fiche,17.1735,0.991,17.023,250.00,-170.00,613.99,1853.7,1853.7,1789.5,0.0,0.0,-0.0,M  XB5AS8442 60 g + ZB5AZ902 3 g
+fixe,Assembly.Boitier_alim.AU_contact.,XB5AS8442 - bloc contact NF (coupe L de la LRS-100),arrêt d'urgence XB5AS8442,,fiche,16.2000,0.991,16.058,250.00,-170.00,664.49,1510.8,2179.8,1739.6,0.0,0.0,-0.0,M  XB5AS8442 60 g + ZB5AZ902 3 g
+fixe,Assembly.Boitier_alim.AU_corps.,XB5AS8442 - corps,arrêt d'urgence XB5AS8442,,fiche,13.2104,0.991,13.094,250.00,-170.00,640.99,1124.7,1124.7,1376.5,0.0,-0.0,0.0,M  XB5AS8442 60 g + ZB5AZ902 3 g
+fixe,Assembly.Boitier_alim.AU_tete.,"Schneider XB5AS8442 - arrêt d’urgence, champignon Ø40",arrêt d'urgence XB5AS8442,,fiche,16.9748,0.991,16.826,250.00,-170.00,594.24,1938.2,1938.2,3364.7,0.0,0.0,-0.0,M  XB5AS8442 60 g + ZB5AZ902 3 g
+fixe,Assembly.Boitier_alim.Boitier_couvercle.,Hammond 1554V2GY - couvercle,boîtier Hammond (couvercle),,fiche,223.9875,0.603,135.000,165.39,-190.15,632.22,389854.6,794117.2,1175972.5,1692.7,-266.5,-64.5,E  idem
+fixe,Assembly.Boitier_alim.Boitier_fond.,"Hammond 1554V2GY - fond (polycarbonate UL94-5VA, IP66)",boîtier Hammond (fond),,fiche,437.1671,1.064,465.000,164.08,-188.76,689.93,1984596.9,3697365.7,5197348.8,-43997.2,-4780.5,5268.1,M  Hammond 1554V2GY 600 g complet ; partage fond / couvercle estimé
+fixe,Assembly.Boitier_alim.CableConnector003.,XT60 femelle (sortie 12 V du boîtier)006,XT60 (demi),,fiche,1.2273,1.691,2.075,234.57,29.17,666.87,78.7,54.3,49.9,-0.1,-10.9,-0.3,"M  Amass XT60, 7,72 g la paire"
+fixe,Assembly.Boitier_alim.DD11_bascule.,DD11 - interrupteur à bascule,embase Schurter DD11,,fiche,0.7560,0.591,0.447,255.00,-274.25,681.99,12.5,17.4,5.8,0.0,0.0,0.0,"M  TME, brut"
+fixe,Assembly.Boitier_alim.DD11_bride.,"Schurter DD11.0114.1111 - embase C14, interrupteur, fusible T3,15 A",embase Schurter DD11,,fiche,4.1984,0.591,2.483,246.78,-271.25,681.99,220.6,1163.3,945.2,-0.0,0.0,0.0,"M  TME, brut"
+fixe,Assembly.Boitier_alim.DD11_corps.,"DD11 - corps (capot 33,1 derrière la paroi)",embase Schurter DD11,,fiche,47.0649,0.591,27.835,245.76,-249.54,681.99,5244.9,6988.2,8463.0,307.2,0.0,-0.0,"M  TME, brut"
+fixe,Assembly.Boitier_alim.DD11_cosses.,"DD11 - languettes 4,8 x 0,8 (L, N, PE)",embase Schurter DD11,,fiche,0.0737,0.591,0.044,249.47,-227.83,681.99,0.2,10.8,10.8,0.0,-0.0,0.0,"M  TME, brut"
+fixe,Assembly.Boitier_alim.DD11_cosses_serties.,"DD11 - cosses femelles 4,8 isolées serties",embase Schurter DD11,,fiche,2.3520,0.591,1.391,249.47,-221.03,681.99,52.0,350.2,390.9,-0.0,0.0,-0.0,"M  TME, brut"
+fixe,Assembly.Boitier_alim.Fil_M_L1.,Secteur L : embase IEC -> WAGO L (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,2.2211,2.500,5.553,166.79,-214.22,658.20,892.0,29107.3,29330.5,-3480.8,-433.4,-22.7,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_L2.,"Secteur L : WAGO -> arrêt d’urgence (NF, borne 1) (18 AWG UL1015)",fil secteur 18 AWG,fil_silicone,densite,2.1843,2.500,5.461,141.64,-198.22,644.26,2239.9,24830.4,25663.0,-3997.7,-268.5,373.1,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_L3.,Secteur L : WAGO -> RS-15 borne 1 (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,1.7387,2.500,4.347,125.20,-214.04,659.99,1487.5,8074.9,6964.1,-506.5,-925.4,57.4,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_L4.,Secteur L coupé : arrêt d’urgence (borne 2) -> LRS-100 borne 1 (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,2.1359,2.500,5.340,179.32,-243.00,664.63,3633.3,24162.6,27253.5,-5650.2,1050.9,-14.6,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_N1.,Secteur N : embase IEC -> WAGO N (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,2.0163,2.500,5.041,174.32,-217.93,658.41,775.5,20091.4,20260.2,-2644.7,-241.5,-40.6,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_N2.,Secteur N : WAGO -> LRS-100 borne 2 (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,0.5716,2.500,1.429,91.36,-246.74,676.97,373.4,99.8,297.4,-53.3,28.2,124.7,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_N3.,Secteur N : WAGO -> RS-15 borne 2 (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,1.7068,2.500,4.267,141.03,-212.21,660.35,1546.7,6131.3,5127.7,-397.7,-708.4,165.3,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_PE1.,Secteur PE : embase IEC -> WAGO PE (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,1.6368,2.500,4.092,171.50,-223.08,658.90,564.6,9205.5,9278.4,-1290.7,22.3,-68.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_PE2.,Secteur PE : WAGO -> LRS-100 borne 3 (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,0.6284,2.500,1.571,106.44,-246.81,676.84,391.2,199.5,399.4,-163.9,88.9,130.6,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fil_M_PE3.,Secteur PE : WAGO -> RS-15 borne 3 (18 AWG UL1015),fil secteur 18 AWG,fil_silicone,densite,1.6537,2.500,4.134,155.94,-210.68,660.85,1620.5,4420.7,3557.0,-302.9,-543.1,258.8,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Fusible_ATO.,Littelfuse FHAC0002ZXJ + fusible ATO 10 A (0287010.PXCN) - sur le +12 V,porte-fusible ATO,,fiche,14.7920,1.284,19.000,175.00,-135.00,671.99,936.8,4426.7,4426.7,0.0,-0.0,0.0,H  Littelfuse FHAC0002ZXJ + fusible
+fixe,Assembly.Boitier_alim.LRS100_bornier.,"LRS-100-12 - bornier (L, N, PE, -V, -V, +V, +V)",Mean Well LRS-100-12,,fiche,22.9500,0.920,21.122,111.50,-249.00,700.49,1459.2,14000.5,12893.3,0.0,-0.0,0.0,H  Mean Well
+fixe,Assembly.Boitier_alim.LRS100_corps.,"Mean Well LRS-100-12 (12 V 8,5 A)",Mean Well LRS-100-12,,fiche,346.2900,0.920,318.710,111.50,-184.50,698.99,400008.1,273798.8,626000.3,-0.0,0.0,0.0,H  Mean Well
+fixe,Assembly.Boitier_alim.LRS100_vis.,LRS-100-12 - vis du bornier,Mean Well LRS-100-12,,fiche,0.1819,0.920,0.167,108.38,-248.83,686.34,0.6,66.2,66.7,-1.3,0.4,0.1,H  Mean Well
+fixe,Assembly.Boitier_alim.PE_USB_ext.,Heyco M4332 (M12) - presse-étoupe USB,presse-étoupe M12,,fiche,3.4127,0.977,3.336,294.95,-170.00,691.99,95.4,162.2,162.2,-0.0,0.0,0.0,E  Heyco M4332 avec contre-écrou
+fixe,Assembly.Boitier_alim.PE_USB_int.,Heyco M4332 - contre-écrou,presse-étoupe M12,,fiche,2.1117,0.977,2.064,278.70,-170.00,691.99,56.2,54.6,54.6,0.0,0.0,-0.0,E  Heyco M4332 avec contre-écrou
+fixe,Assembly.Boitier_alim.PE_XT60_ext.,Heyco M4336 (M16) - presse-étoupe XT60,presse-étoupe M16,,fiche,5.8005,0.931,5.397,295.25,-146.00,691.99,253.5,332.4,332.4,-0.0,0.0,0.0,E  Heyco M4336 avec contre-écrou
+fixe,Assembly.Boitier_alim.PE_XT60_int.,Heyco M4336 - contre-écrou,presse-étoupe M16,,fiche,3.6568,0.931,3.403,278.72,-146.00,691.99,157.8,123.5,123.5,0.0,-0.0,0.0,E  Heyco M4336 avec contre-écrou
+fixe,Assembly.Boitier_alim.Paire12V_GND.,0 V (noir) : XT60 femelle -> LRS-100 borne 5 (silicone 14 AWG),paire 14 AWG,fil_silicone,densite,7.3974,2.500,18.493,255.09,-100.46,697.66,158338.0,151582.9,302806.9,-92769.2,-20800.7,-14587.2,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Paire12V_GND_cuivre.,0 V (noir) : XT60 femelle -> LRS-100 borne 5 - âmes,âme dénudée,cuivre,densite,0.0196,8.960,0.176,158.10,-156.27,685.41,3265.9,582.5,3834.0,-1369.1,64.1,152.5,8.96 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Paire12V_VP.,+12 V (rouge) : XT60 femelle -> fusible ATO -> LRS-100 borne 7 (silicone 14 AWG),paire 14 AWG,fil_silicone,densite,7.3214,2.500,18.303,255.35,-99.99,695.22,150212.3,130185.3,270796.4,-81800.3,-22385.7,-16030.4,2.5 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.Paire12V_VP_cuivre.,+12 V (rouge) : XT60 femelle -> fusible ATO -> LRS-100 borne 7 - âmes,âme dénudée,cuivre,densite,0.0196,8.960,0.176,170.64,-158.72,685.41,3104.6,415.7,3505.9,-1124.7,54.0,148.7,8.96 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.RS15_bornier.,"RS-15-5 - bornier (L, N, PE, -V, +V)",Mean Well RS-15-5,,fiche,12.2200,1.280,15.642,188.50,-194.00,703.99,741.7,3400.8,3099.7,0.0,0.0,0.0,M  element14
+fixe,Assembly.Boitier_alim.RS15_corps.,Mean Well RS-15-5 (5 V 3 A),Mean Well RS-15-5,,fiche,89.2500,1.280,114.241,188.50,-156.25,699.99,44651.7,32225.6,61949.8,0.0,0.0,-0.0,M  element14
+fixe,Assembly.Boitier_alim.RS15_vis.,RS-15-5 - vis du bornier,Mean Well RS-15-5,,fiche,0.0912,1.280,0.117,184.44,-194.00,693.39,0.2,13.7,13.8,-0.0,-0.0,0.0,M  element14
+fixe,Assembly.Boitier_alim.USB_0V.,USB 0V -> RS-15-5,câble USB,cable_usb,densite,0.1507,2.400,0.362,232.54,-189.10,694.91,98.8,169.9,266.2,-102.0,14.2,9.3,2.4 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.USB_0V_cuivre.,USB 0V - âme,âme dénudée,cuivre,densite,0.0009,8.960,0.008,192.06,-199.60,697.99,0.0,0.0,0.0,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.USB_5V.,USB 5V -> RS-15-5,câble USB,cable_usb,densite,0.1436,2.400,0.345,234.84,-189.48,694.84,92.9,133.1,223.5,-87.4,12.4,8.8,2.4 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.USB_5V_cuivre.,USB 5V - âme,âme dénudée,cuivre,densite,0.0009,8.960,0.008,199.68,-199.60,697.99,0.0,0.0,0.0,-0.0,0.0,0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.USB_cable.,"StarTech USB2AUB2RA1M (micro-B coudé, bout A coupé) : 5 V du Pi",câble USB,cable_usb,densite,7.4244,2.400,17.819,293.31,-8.23,682.95,211675.3,130723.4,240400.2,56185.7,-49230.9,27715.6,2.4 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.USB_fiche.,Fiche micro-B coudée - surmoulage,câble USB,cable_usb,densite,0.9856,2.400,2.365,191.02,54.60,526.95,54.8,33.5,43.3,0.0,-4.2,-0.0,2.4 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.USB_fiche_nez.,Fiche micro-B - nez (prise PWR du Pi),câble USB,cable_usb,densite,0.0671,2.400,0.161,191.02,45.50,526.95,1.0,0.7,0.5,0.0,-0.2,0.0,2.4 g/cm3 × V CAD
+fixe,Assembly.Boitier_alim.WAGO_L.,WAGO 221-413 - L,WAGO 221-413,,fiche,2.8869,0.802,2.314,73.00,-216.70,668.84,80.0,80.7,134.2,-0.0,0.0,-0.0,H  WAGO 221-413
+fixe,Assembly.Boitier_alim.WAGO_L_leviers.,WAGO 221-413 - leviers,WAGO 221-413,,fiche,0.2693,0.802,0.216,73.05,-218.00,663.84,2.6,5.9,8.5,0.0,-0.0,0.0,H  WAGO 221-413
+fixe,Assembly.Boitier_alim.WAGO_N.,WAGO 221-413 - N,WAGO 221-413,,fiche,2.8869,0.802,2.314,95.00,-216.70,668.84,80.0,80.7,134.2,0.0,-0.0,0.0,H  WAGO 221-413
+fixe,Assembly.Boitier_alim.WAGO_N_leviers.,WAGO 221-413 - leviers001,WAGO 221-413,,fiche,0.2693,0.802,0.216,95.05,-218.00,663.84,2.6,5.9,8.5,0.0,-0.0,0.0,H  WAGO 221-413
+fixe,Assembly.Boitier_alim.WAGO_PE.,WAGO 221-413 - PE,WAGO 221-413,,fiche,2.8869,0.802,2.314,117.00,-216.70,668.84,80.0,80.7,134.2,0.0,0.0,0.0,H  WAGO 221-413
+fixe,Assembly.Boitier_alim.WAGO_PE_leviers.,WAGO 221-413 - leviers002,WAGO 221-413,,fiche,0.2693,0.802,0.216,117.05,-218.00,663.84,2.6,5.9,8.5,0.0,-0.0,0.0,H  WAGO 221-413
+fixe,Assembly.Boulon.BoulonB.Nut004.,M5-Nut037,visserie,inox_A2,densite,0.1646,7.930,1.306,188.11,32.40,729.99,8.9,8.9,14.5,-0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB001.Nut005.,M5-Nut038,visserie,inox_A2,densite,0.1646,7.930,1.306,166.95,32.40,729.99,8.9,8.9,14.5,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB002.Nut006.,M5-Nut039,visserie,inox_A2,densite,0.1646,7.930,1.306,188.11,-85.85,729.99,8.9,8.9,14.5,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB003.Nut007.,M5-Nut040,visserie,inox_A2,densite,0.1646,7.930,1.306,166.95,-85.85,729.99,8.9,8.9,14.5,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB004.Nut008.,M5-Nut041,visserie,inox_A2,densite,0.1646,7.930,1.306,-246.21,32.85,729.99,8.9,8.9,14.5,-0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB005.Nut009.,M5-Nut042,visserie,inox_A2,densite,0.1646,7.930,1.306,-225.05,32.85,729.99,8.9,8.9,14.5,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB006.Nut010.,M5-Nut043,visserie,inox_A2,densite,0.1646,7.930,1.306,-225.05,-85.40,729.99,8.9,8.9,14.5,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Boulon.BoulonB007.Nut011.,M5-Nut044,visserie,inox_A2,densite,0.1646,7.930,1.306,-246.21,-85.40,729.99,8.9,8.9,14.5,-0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCond_A.,Codeur A (vert) -> GPIO13,fil de signal,fil_ptfe26,densite,0.0911,3.700,0.337,219.04,39.70,574.16,129.9,139.5,11.5,-1.2,-15.2,4.1,3.7 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCond_B.,Codeur B (blanc) -> GPIO14,fil de signal,fil_ptfe26,densite,0.0911,3.700,0.337,218.30,40.68,573.48,139.3,149.6,11.6,-0.9,-20.1,3.1,3.7 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCond_GND.,Codeur 0 V (noir) + drain -> GND (serti avec la masse du XT60),fil de signal,fil_ptfe26,densite,0.1063,3.700,0.393,218.10,35.41,569.07,198.1,198.3,24.5,3.2,-18.1,-24.6,3.7 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCond_P3V3.,"Tirages 4,7 kΩ -> 3V3 (silicone 26 AWG orange)",fil de signal,fil_ptfe26,densite,0.0405,3.700,0.150,230.73,42.05,594.19,0.8,5.1,5.0,-0.5,-0.2,0.1,3.7 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCond_VCC.,Codeur Vcc (rouge) -> 5V,fil de signal,fil_ptfe26,densite,0.0885,3.700,0.327,217.26,41.56,572.12,142.3,152.1,10.5,-0.3,-21.7,3.0,3.7 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCuivre_A.,Codeur A (vert) -> GPIO13 - âme sertie,âme dénudée,cuivre,densite,0.0007,8.960,0.006,218.22,45.10,554.32,0.0,0.0,0.0,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCuivre_B.,Codeur B (blanc) -> GPIO14 - âme sertie,âme dénudée,cuivre,densite,0.0007,8.960,0.006,217.43,45.10,551.91,0.0,0.0,0.0,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCuivre_GND.,Codeur 0 V (noir) + drain -> GND (serti avec la masse du XT60) - âme sertie,âme dénudée,cuivre,densite,0.0007,8.960,0.006,216.46,19.70,548.90,0.0,0.0,0.0,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCuivre_P3V3.,"Tirages 4,7 kΩ -> 3V3 (silicone 26 AWG orange) - âme sertie",âme dénudée,cuivre,densite,0.0007,8.960,0.006,231.53,45.10,595.40,0.0,0.0,0.0,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurCuivre_VCC.,Codeur Vcc (rouge) -> 5V - âme sertie,âme dénudée,cuivre,densite,0.0007,8.960,0.006,216.65,45.10,549.49,0.0,0.0,0.0,0.0,0.0,-0.0,8.96 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurEnc.,"Câble du codeur (d’origine, coupé) - 4 cond. + blindage",câble blindé codeur,cable_blinde,densite,5.7463,1.800,10.343,-129.86,14.31,156.53,103760.2,106457.2,9240.3,-520.5,23267.2,-852.0,1.8 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.CodeurExt.,"Rallonge du codeur - Belden 9534 (4 x 24 AWG, écran, drain)",câble blindé codeur,cable_blinde,densite,18.2108,1.800,32.779,7.92,-7.31,638.78,374503.7,1299878.2,960525.7,-42629.8,-308707.2,25220.1,1.8 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Codeur_GaineTirages.,"Gaine thermo des tirages 4,7 kΩ (A et B vers 3V3)",épissure sous gaine,gaine_epissure,densite,0.4433,2.500,1.108,220.12,40.80,585.43,29.5,32.1,7.0,0.0,-8.1,0.0,2.5 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Codeur_JST_Embase.,"JST SMR-04V-B (embase, broches SYM-001T-P0.6) - côté rallonge",connecteur,connecteur,densite,1.7745,2.000,3.549,-159.48,0.85,345.10,147.9,114.6,66.6,0.0,-0.0,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Codeur_JST_Fiche.,"JST SMP-04V-BC (fiche, douilles SHF-001T-0.8BS) - côté codeur",connecteur,connecteur,densite,0.4662,2.000,0.932,-159.48,0.85,333.00,11.4,7.1,12.8,0.0,0.0,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Codeur_R1.,"Résistance 4,7 kΩ 1/4 W (Stackpole CF14JT4K70) - tirage A",résistance,connecteur,densite,0.0249,2.000,0.050,220.82,41.80,585.20,0.2,0.2,0.0,0.0,-0.0,-0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Codeur_R2.,"Résistance 4,7 kΩ 1/4 W (Stackpole CF14JT4K70) - tirage B",résistance,connecteur,densite,0.0249,2.000,0.050,220.82,39.80,585.20,0.2,0.2,0.0,0.0,-0.0,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Dupont_3V3.,Harwin M20-1060100 (1x1) : 3V3 des tirages,connecteur,connecteur,densite,0.0958,2.000,0.192,228.11,45.10,596.51,0.5,3.2,2.9,-0.0,0.9,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Codeur_cable.Dupont_CODEUR.,"Harwin M20-1060300 (1x3) : GPIO13 = A, GPIO14 = B, 5V = Vcc codeur",connecteur,connecteur,densite,0.2733,2.000,0.547,214.02,45.10,553.01,3.7,11.7,8.6,-0.0,1.8,0.0,2.0 g/cm3 × V CAD
+fixe,Assembly.Collecteur_holder001.Colelcteur_h0ldeur.,Colelcteur-h0ldeur,support de bague imprimé,petg_moyen,densite,20.6941,0.800,16.555,20.84,-26.46,-0.24,11101.6,7005.6,4371.9,0.4,10.6,-4.7,0.8 g/cm3 × V CAD
+fixe,Assembly.Fixation_entretoise_codeur.Entretoise_Ecrou_a_sertir_M4_a.,Ecrou_a_sertir_M4 (a),visserie,inox_A2,densite,0.1612,7.930,1.278,-69.98,-36.50,14.43,9.3,14.5,14.5,0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Fixation_entretoise_codeur.Entretoise_Ecrou_a_sertir_M4_b.,Ecrou_a_sertir_M4 (b),visserie,inox_A2,densite,0.1612,7.930,1.278,-69.98,-16.50,14.43,9.3,14.5,14.5,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Fixation_entretoise_codeur.Entretoise_Vis_FHC_M4x12_a.,Vis_FHC_M4x12 (a),visserie,inox_A2,densite,0.1785,7.930,1.415,-75.15,-36.50,14.43,4.4,22.0,22.0,0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Fixation_entretoise_codeur.Entretoise_Vis_FHC_M4x12_b.,Vis_FHC_M4x12 (b),visserie,inox_A2,densite,0.1785,7.930,1.415,-75.15,-16.50,14.43,4.4,22.0,22.0,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Group.Boulon_base.Nut.,M5-Nut,visserie,inox_A2,densite,0.1646,7.930,1.306,-58.10,-53.00,34.00,8.9,8.9,14.5,-0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Group.Boulon_base001.Nut001.,M5-Nut034,visserie,inox_A2,densite,0.1646,7.930,1.306,-58.10,0.00,34.00,8.9,8.9,14.5,-0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Group.Boulon_base002.Nut002.,M5-Nut035,visserie,inox_A2,densite,0.1646,7.930,1.306,-0.00,-53.00,34.00,8.9,8.9,14.5,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Group.Boulon_base003.Nut003.,M5-Nut036,visserie,inox_A2,densite,0.1646,7.930,1.306,-0.00,0.00,34.00,8.9,8.9,14.5,-0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_codeur.Body005.,holder_codeur_D4,clip / support imprimé,petg_clip,densite,0.3774,1.100,0.415,-101.81,31.00,80.20,5.4,4.7,5.2,0.0,0.1,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_codeur001.Body005.,holder_codeur_D4,clip / support imprimé,petg_clip,densite,0.3774,1.100,0.415,-126.46,31.00,156.31,5.4,4.7,5.2,0.0,0.1,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_codeur002.Body005.,holder_codeur_D4,clip / support imprimé,petg_clip,densite,0.3774,1.100,0.415,-156.82,0.85,305.00,5.4,4.7,5.1,-0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_faisceau.Body003.,holder_faisceau_12xAWG22,clip / support imprimé,petg_clip,densite,0.4471,1.100,0.492,27.34,28.00,28.74,7.9,6.4,8.3,0.0,0.1,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_nappe.Body004.,holder_nappe_2x14_2x26AWG,clip / support imprimé,petg_clip,densite,0.5320,1.100,0.585,71.09,29.65,165.94,15.8,6.6,15.4,-0.0,-0.1,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_nappe001.Body004.,holder_nappe_2x14_2x26AWG,clip / support imprimé,petg_clip,densite,0.5320,1.100,0.585,101.91,29.65,261.07,15.8,6.6,15.4,0.0,-0.1,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_nappe002.Body004.,holder_nappe_2x14_2x26AWG,clip / support imprimé,petg_clip,densite,0.5320,1.100,0.585,132.73,29.65,356.20,15.8,6.6,15.4,-0.0,-0.1,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_nappe003.Body004.,holder_nappe_2x14_2x26AWG,clip / support imprimé,petg_clip,densite,0.5320,1.100,0.585,154.30,29.65,422.80,15.8,6.6,15.4,-0.0,-0.1,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_paire.Body007.,holder_paire_2x14AWG,clip / support imprimé,petg_clip,densite,0.4585,1.100,0.504,288.85,29.65,713.93,9.6,5.6,10.0,0.0,0.0,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_paire001.Body007.,holder_paire_2x14AWG,clip / support imprimé,petg_clip,densite,0.4585,1.100,0.504,350.00,-20.00,713.93,5.6,9.6,10.0,0.0,0.0,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_paire002.Body007.,holder_paire_2x14AWG,clip / support imprimé,petg_clip,densite,0.4585,1.100,0.504,350.00,-80.00,713.93,5.6,9.6,10.0,0.0,0.0,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,-156.97,0.85,400.00,6.6,5.5,6.7,0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge001.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,-156.97,0.85,495.00,6.6,5.5,6.7,0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge002.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,-156.97,0.85,590.00,6.6,5.5,6.7,0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge003.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,-100.00,-27.00,713.50,6.7,5.5,6.6,-0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge004.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,20.00,-27.00,713.50,6.7,5.5,6.6,-0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge005.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,140.00,-27.00,713.50,6.7,5.5,6.6,-0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge006.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,250.37,0.00,713.50,5.5,6.7,6.6,0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_rallonge007.Body006.,holder_rallonge_D4.67,clip / support imprimé,petg_clip,densite,0.4133,1.100,0.455,239.55,40.30,684.25,6.6,5.5,6.7,0.0,0.0,-0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_usb.Body008.,holder_usb_D3.5,clip / support imprimé,petg_clip,densite,0.3507,1.100,0.386,196.26,51.62,587.90,4.2,4.6,4.2,-0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_usb001.Body008.,holder_usb_D3.5,clip / support imprimé,petg_clip,densite,0.3507,1.100,0.386,220.91,51.62,664.01,4.2,4.6,4.2,-0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_usb002.Body008.,holder_usb_D3.5,clip / support imprimé,petg_clip,densite,0.3507,1.100,0.386,362.00,20.00,713.76,4.2,4.2,4.6,-0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_usb003.Body008.,holder_usb_D3.5,clip / support imprimé,petg_clip,densite,0.3507,1.100,0.386,362.00,-60.00,713.76,4.2,4.2,4.6,-0.0,-0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.Group001.holder_usb004.Body008.,holder_usb_D3.5,clip / support imprimé,petg_clip,densite,0.3507,1.100,0.386,300.00,80.00,713.76,4.2,4.2,4.6,-0.0,0.0,0.0,1.1 g/cm3 × V CAD
+fixe,Assembly.LPD3806_600BM_G5_24C005.Part__Feature.,38S6G5 CICK - corps Ø38 (noir),codeur LPD3806,,fiche,30.5834,1.931,59.069,-105.83,-26.50,-18.35,10649.6,8904.9,8904.9,-0.0,0.0,-0.0,"E  LPD3806 ~100 g avec 1,5 m de câble ; câble modélisé à part"
+fixe,Assembly.LPD3806_600BM_G5_24C005.Part__Feature001.,"38S6G5 CICK - flasque avant alu, 3 M3 sur Ø30 + 3 M3 sur Ø28",codeur LPD3806,,fiche,7.7473,1.931,14.963,-88.87,-26.50,-18.35,2685.4,1403.9,1403.9,-0.0,-0.0,-0.0,"E  LPD3806 ~100 g avec 1,5 m de câble ; câble modélisé à part"
+fixe,Assembly.LPD3806_600BM_G5_24C005.Part__Feature002.,38S6G5 CICK - bossage Ø20 x 5,codeur LPD3806,,fiche,1.5708,1.931,3.034,-82.85,-26.50,-18.35,151.7,82.2,82.2,-0.0,0.0,-0.0,"E  LPD3806 ~100 g avec 1,5 m de câble ; câble modélisé à part"
+fixe,Assembly.LPD3806_600BM_G5_24C005.Part__Feature003.,38S6G5 CICK - arbre Ø6 x 13,codeur LPD3806,,fiche,0.3661,1.931,0.707,-73.88,-26.50,-18.35,3.2,11.5,11.5,-0.0,0.0,-0.0,"E  LPD3806 ~100 g avec 1,5 m de câble ; câble modélisé à part"
+fixe,Assembly.LPD3806_600BM_G5_24C005.Part__Feature004.,38S6G5 CICK - presse-étoupe radial,codeur LPD3806,,fiche,1.1529,1.931,2.227,-113.35,-26.50,5.14,40.7,40.7,39.2,0.0,0.0,0.0,"E  LPD3806 ~100 g avec 1,5 m de câble ; câble modélisé à part"
+fixe,Assembly.Plaque_Codeur.Plaque_CODEUR.,Plaque_CODEUR,plaque du codeur,alu_6061,densite,24.5062,2.700,66.167,-83.41,-26.51,-7.02,53972.8,26403.7,27993.9,-0.0,88.9,-0.0,2.7 g/cm3 × V CAD
+fixe,Assembly.SlipRing_H1235_1205.Body.,H1235_1205,bague collectrice H1235,,fiche,31.7505,1.575,50.000,34.40,-26.50,-18.07,8754.6,10510.1,10234.3,0.0,218.4,-0.0,"E  Senring H1235, non publié (40-60 g) ; fils modélisés à part"
+fixe,Assembly.Spacer_encoderu001.Entretoise_L.,"Entretoise plate alu 1/4"" (6,35) x 70 x 20 - 2 oblongs fraisés M4 horizontaux",entretoise du codeur,alu_6061,densite,8.3070,2.700,22.429,-77.11,-26.50,14.44,10380.9,870.8,9659.0,-0.0,0.0,0.0,2.7 g/cm3 × V CAD
+fixe,Assembly.Visse.VISSE_bras.Screw.,M5x45-Screw007,visserie,inox_A2,densite,1.1357,7.930,9.006,-58.10,-53.00,10.79,2162.2,2162.2,41.5,0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse.VISSE_bras001.Screw001.,M5x45-Screw008,visserie,inox_A2,densite,1.1357,7.930,9.006,-58.10,-0.00,10.79,2162.2,2162.2,41.5,0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse.VISSE_bras002.Screw002.,M5x45-Screw009,visserie,inox_A2,densite,1.1357,7.930,9.006,-0.00,-53.00,10.79,2162.2,2162.2,41.5,0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse.VISSE_bras003.Screw003.,M5x45-Screw,visserie,inox_A2,densite,1.1357,7.930,9.006,-0.00,0.00,10.79,2162.2,2162.2,41.5,0.0,-0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part.Screw004.,M5x48-Screw,visserie,inox_A2,densite,1.1328,7.930,8.983,-225.05,-85.40,704.97,2268.1,2268.1,40.2,0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part001.Screw005.,M5x48-Screw023,visserie,inox_A2,densite,1.1328,7.930,8.983,-246.21,-85.40,704.97,2268.1,2268.1,40.2,0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part002.Screw006.,M5x48-Screw024,visserie,inox_A2,densite,1.1328,7.930,8.983,-225.05,32.85,704.97,2268.1,2268.1,40.2,0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part003.Screw007.,M5x48-Screw025,visserie,inox_A2,densite,1.1328,7.930,8.983,-246.21,32.85,704.97,2268.1,2268.1,40.2,0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part004.Screw008.,M5x48-Screw026,visserie,inox_A2,densite,1.1328,7.930,8.983,166.95,32.40,704.97,2268.1,2268.1,40.2,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part005.Screw009.,M5x48-Screw027,visserie,inox_A2,densite,1.1328,7.930,8.983,188.11,32.40,704.97,2268.1,2268.1,40.2,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part006.Screw010.,M5x48-Screw028,visserie,inox_A2,densite,1.1328,7.930,8.983,166.95,-85.85,704.97,2268.1,2268.1,40.2,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_Base.Part008.Screw012.,M5x48-Screw029,visserie,inox_A2,densite,1.1328,7.930,8.983,188.11,-85.85,704.97,2268.1,2268.1,40.2,0.0,-0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_codeur001.Part010.Screw013.,M3x8-Screw,visserie,inox_A2,densite,0.1004,7.930,0.796,-82.19,-26.51,-3.35,1.9,8.2,8.2,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_codeur001.Part011.Screw014.,M3x8-Screw035,visserie,inox_A2,densite,0.1004,7.930,0.796,-82.19,-39.50,-25.85,1.9,8.2,8.2,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_codeur001.Part012.Screw015.,M3x8-Screw036,visserie,inox_A2,densite,0.1004,7.930,0.796,-82.19,-13.52,-25.85,1.9,8.2,8.2,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_codeur001.Part016.Screw019.,M3x10-Screw,visserie,inox_A2,densite,0.1145,7.930,0.908,-83.98,-6.51,12.75,2.0,13.4,13.4,0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_codeur001.Part017.Screw020.,M3x10-Screw001,visserie,inox_A2,densite,0.1145,7.930,0.908,-83.98,-46.51,12.75,2.0,13.4,13.4,0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.Visse_codeur001.Visse_encodeur.Screw021.,M3x4-Screw,visserie,inox_A2,densite,0.0721,7.930,0.572,-73.00,-28.25,-14.01,2.4,2.3,1.8,-0.0,0.0,0.3,7.93 g/cm3 × V CAD
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.Composants.,Composants,ESP32-S3 Freenove,,fiche,0.1133,2.846,0.323,203.56,35.04,565.77,16.4,4.5,13.7,-0.7,-0.7,1.2,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.Connecteur_CAM.,Connecteur_CAM,ESP32-S3 Freenove,,fiche,0.1197,2.846,0.341,204.50,32.46,576.43,9.1,1.2,8.3,0.0,-0.2,0.0,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.Embases.,Embases,ESP32-S3 Freenove,,fiche,0.7252,2.846,2.064,210.09,32.40,576.93,736.4,463.5,394.6,0.0,-123.9,0.0,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.Lecteur_microSD.,Lecteur_microSD,ESP32-S3 Freenove,,fiche,0.1755,2.846,0.499,213.58,32.06,593.55,19.8,9.8,11.9,0.1,-2.7,0.2,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.Module_WROOM1.,Module_WROOM1,ESP32-S3 Freenove,,fiche,0.4258,2.846,1.212,211.28,32.38,595.95,89.2,64.1,39.8,-0.0,-19.1,-0.0,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.PCB.,PCB,ESP32-S3 Freenove,,fiche,2.0733,2.846,5.901,207.10,32.40,578.10,1538.5,1285.2,499.2,0.0,-376.2,0.1,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.ESP32_S3_Freenove__allege_.USB_C.,USB_C,ESP32-S3 Freenove,,fiche,0.2319,2.846,0.660,198.20,32.41,558.54,27.7,3.2,26.0,0.0,-0.6,0.0,"E  Freenove ESP32-S3, carte seule, non publié"
+fixe,Assembly.elec_mot.Holder001.helder.,helder,support électronique imprimé,petg_moyen,densite,18.9048,0.800,15.124,191.44,32.40,542.20,29387.7,30172.1,4965.4,0.0,-8839.4,0.0,0.8 g/cm3 × V CAD
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.Composants.,Composants,Raspberry Pi Zero 2 W,,fiche,0.0593,2.712,0.161,188.79,36.98,521.85,28.7,27.7,6.7,0.3,-8.3,1.2,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.Connecteur_CSI.,Connecteur_CSI,Raspberry Pi Zero 2 W,,fiche,0.0413,2.712,0.112,193.34,32.40,535.97,2.6,0.2,2.4,-0.0,-0.1,0.0,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.Lecteur_microSD.,Lecteur_microSD,Raspberry Pi Zero 2 W,,fiche,0.0830,2.712,0.225,176.48,30.95,483.67,5.5,2.4,3.6,0.1,-0.7,0.3,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.MicroUSB.,MicroUSB,Raspberry Pi Zero 2 W,,fiche,0.0861,2.712,0.233,189.16,44.66,520.90,9.9,10.4,1.6,-0.0,-3.0,0.0,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.Mini_HDMI.,Mini_HDMI,Raspberry Pi Zero 2 W,,fiche,0.1315,2.712,0.356,178.77,42.88,487.16,5.1,4.5,2.1,-0.1,-1.1,0.0,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.Module_WiFi.,Module_WiFi,Raspberry Pi Zero 2 W,,fiche,0.0425,2.712,0.115,187.85,33.90,516.91,3.5,1.9,2.0,0.0,-0.5,0.0,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.PCB.,PCB,Raspberry Pi Zero 2 W,,fiche,3.0189,2.712,8.187,182.47,32.59,507.09,3154.8,2829.7,865.4,0.0,-828.6,0.0,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.Raspberry_Pi_Zero_2_W__allege_.SoC_RP3A0.,SoC_RP3A0,Raspberry Pi Zero 2 W,,fiche,0.2250,2.712,0.610,182.01,33.40,501.46,21.8,11.5,12.6,0.0,-3.3,0.0,M  Pi Zero 2 W sans embase
+fixe,Assembly.elec_mot.holder_top001.holdertp.,holdertp,support électronique imprimé,petg_moyen,densite,25.7269,0.800,20.582,197.72,31.13,536.25,45786.2,46710.4,7860.5,-287.3,-13393.4,-713.1,0.8 g/cm3 × V CAD
+fixe,Assembly.elec_mot.visse.Screw.,M3x12-Screw001,visserie,inox_A2,densite,0.1287,7.930,1.020,217.87,32.40,617.73,3.9,20.3,18.6,-0.0,5.3,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.elec_mot.visse001.Screw001.,M3x12-Screw,visserie,inox_A2,densite,0.1287,7.930,1.020,168.56,32.40,465.51,3.9,20.3,18.6,-0.0,5.3,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.visse_holdercolector.Visse_holder.Screw022.,M3x8-Screw042,visserie,inox_A2,densite,0.1004,7.930,0.796,20.80,-26.88,-41.48,8.2,8.2,1.9,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.visse_holdercolector.Visse_holder001.Screw023.,M3x8-Screw043,visserie,inox_A2,densite,0.1004,7.930,0.796,19.96,-39.89,15.58,1.9,8.2,8.2,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.visse_holdercolector.Visse_holder002.Screw024.,M3x8-Screw044,visserie,inox_A2,densite,0.1004,7.930,0.796,19.96,-13.89,15.58,1.9,8.2,8.2,-0.0,0.0,0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.visse_holdercolector.visse_collecteur.Screw025.,M3x8-Screw045,visserie,inox_A2,densite,0.1004,7.930,0.796,20.80,-3.26,-18.34,8.2,1.9,8.2,0.0,0.0,-0.0,7.93 g/cm3 × V CAD
+fixe,Assembly.visse_holdercolector.visse_collecteur001.Screw026.,M3x8-Screw046,visserie,inox_A2,densite,0.1004,7.930,0.796,20.80,-49.74,-18.34,8.2,1.9,8.2,-0.0,0.0,0.0,7.93 g/cm3 × V CAD

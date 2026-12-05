@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poser une fusée debout à un demi-mètre de la cible : MPC et politique apprise (IFT6162)</title>
+<meta name="description" content="Projet IFT6162 (Mila, Université de Montréal) : atterrissage d'une fusée à poussée vectorielle, commande prédictive contre politique apprise, reconstitutions 3D sur traces réelles du simulateur, banc d'essai physique.">
+<meta name="color-scheme" content="light dark">
+<script>/* thème avant le premier affichage : choix mémorisé, sinon réglage du système (js/commun.js : C.definirTheme) */
+(function () { var t = null; try { t = localStorage.getItem('fusee-theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t); })();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231C2541%22/%3E%3Cpath d=%22M16 4l4 9v11h-8V13z%22 fill=%22%232156F2%22/%3E%3Ccircle cx=%2216%22 cy=%2228%22 r=%222.5%22 fill=%22%2359D93B%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="langue" href="index.en.html" hreflang="en" lang="en" title="English version">English</a>
+<button type="button" class="bascule-theme" id="bascule-theme">
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle class="soleil" cx="10" cy="10" r="4"/><g class="rayons"><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4"/></g><path class="lune" d="M13.6 12.9A6 6 0 0 1 7.1 4.4a6.6 6.6 0 1 0 6.5 8.5z"/></svg>
+  <span class="bt-texte">Mode sombre</span>
+</button>
+<!-- Page générée : modifier index.modele.html puis lancer site/remplir.py (appelé par make site). Chiffres lus dans donnees/index.js. -->
+
+<header class="heros" id="heros">
+  <canvas class="scene" id="heros-scene" aria-label="Reconstitution 3D d'un atterrissage tiré des traces du simulateur"></canvas>
+  <p class="source-trace" id="heros-source"></p>
+  <div class="titre">
+    <h1>Poser une fusée debout, à un demi-mètre de la cible</h1>
+    <p class="phrase">Sur les conditions vues, un atterrissage existe dans {{V_possible}} % des cas. Le MPC en réussit {{V_mpc}} % ; la politique apprise qui l'imite, {{V_graines}} % en {{ms_politique}} ms de calcul par décision (estimé) ; le LQR, {{V_lqr}} %.</p>
+    <p class="auteur">Projet du cours IFT6162, Mila / Université de Montréal, automne 2026</p>
+  </div>
+  <div class="hud" id="heros-hud" aria-live="off">
+    <p class="hud-aide"><span class="souris">Cliquez une fusée ou son étiquette pour afficher ses grandeurs.</span><span class="tactile">Touchez une fusée pour afficher ses grandeurs.</span></p>
+    <p class="hud-qui" title="Fusée dont les grandeurs sont affichées"></p>
+    <dl>
+    <dt>temps</dt><dd data-h="t">–</dd>
+    <dt>altitude du CdG</dt><dd data-h="z">–</dd>
+    <dt>vitesse verticale</dt><dd data-h="vz">–</dd>
+    <dt>inclinaison</dt><dd data-h="incl">–</dd>
+    <dt>angle du cardan</dt><dd data-h="cardan">–</dd>
+    <dt>poussée</dt><dd data-h="T">–</dd>
+    <dd class="verdict" data-h="verdict"></dd>
+    </dl>
+  </div>
+  <div class="commandes" id="heros-commandes">
+    <div class="legende3d" role="group" aria-label="Contrôleurs rejoués : survoler pour isoler, cliquer pour suivre" id="heros-methodes"></div>
+    <div class="ligne-commandes">
+      <div id="heros-vol"></div>
+      <button class="bouton principal" id="heros-rejouer" type="button">Rejouer</button>
+      <button class="bouton" id="heros-vitesse" type="button" aria-label="Vitesse de lecture">Vitesse 1×</button>
+      <label><input type="checkbox" id="heros-fantomes" checked> Montrer les quatre contrôleurs</label>
+    </div>
+  </div>
+  <a class="defiler" href="#resume">Lire le projet</a>
+</header>
+
+<nav class="sommaire" id="sommaire" aria-label="Sommaire">
+  <ol>
+    <li><a href="#resume">Résumé</a></li>
+    <li><a href="#probleme">Le problème</a></li>
+    <li><a href="#engin">L'engin</a></li>
+    <li><a href="#modele">Modéliser de bout en bout</a></li>
+    <li><a href="#dynamique">Dynamique complète</a></li>
+    <li><a href="#origines">D'où viennent les chiffres</a></li>
+    <li><a href="#methode">La méthode</a></li>
+    <li><a href="#vols">Rejouer un vol</a></li>
+    <li><a href="#resultats">Résultats</a></li>
+    <li><a href="#horizon">Horizon</a></li>
+    <li><a href="#cardan">Cardan et vent</a></li>
+    <li><a href="#calcul">Calcul embarqué</a></li>
+    <li><a href="#pourquoi">Pourquoi pas 100 %</a></li>
+    <li><a href="#etage">Étage réutilisable</a></li>
+    <li><a href="#banc">Banc réel</a></li>
+    <li><a href="#realite">Mesuré contre simulé</a></li>
+    <li><a href="#demonstrateur">Démonstrateur</a></li>
+    <li><a href="#verification">Vérification</a></li>
+    <li><a href="#limites">Limites</a></li>
+    <li><a href="#reproduire">Reproduire</a></li>
+  </ol>
+</nav>
+
+<main class="page">
+
+<section id="resume">
+  <h2>Une politique apprise atterrit aussi bien que le MPC qu'elle imite, pour 2 000 fois moins de calcul</h2>
+  <p>Un engin qui descend sur sa propre poussée doit toucher le sol debout, lentement, à moins de 0,5 m d'une cible. C'est le problème des étages de fusée réutilisables, ici à l'échelle d'un démonstrateur électrique de 1,3 kg dont la CAO et les actionneurs sont réels : deux hélices coaxiales sur un cardan orienté par des servos lents et retardés.</p>
+  <p>Un MPC non linéaire (iLQR, horizon 0,8 s) sert d'expert. Un réseau de {{n_param}} paramètres apprend à l'imiter (DAgger, randomisation de domaine). On compare les deux à des références publiées (PID en cascade, LQR, guidage ZEM/ZEV) sur les mêmes 1 000 épisodes par batterie de test, vues et non vues.</p>
+  <div class="marge">
+    <div class="chiffre"><b class="c-laiton">{{V_graines}} %</b><span>politique apprise, conditions vues (3 graines)</span></div>
+    <div class="chiffre"><b class="c-pla">{{V_mpc}} %</b><span>MPC iLQR, mêmes 1 000 épisodes</span></div>
+    <div class="chiffre"><b class="c-ardoise">{{V_lqr}} %</b><span>LQR ; PID en cascade : {{V_cascade}} %</span></div>
+    <div class="chiffre"><b>{{ms_politique}} ms</b><span>par décision pour la politique, contre ≈ {{ms_mpc}} ms pour le MPC (ESP32-S3, estimé)</span></div>
+  </div>
+  <p>À calcul embarqué égal, aucun MPC ne bat la politique. Une borne a posteriori montre qu'un atterrissage réussi existe dans {{V_possible}} % des épisodes vus : ce qui manque pour 100 % est surtout l'information (l'état exact, le vent à venir), pas l'horizon. La même méthode s'applique à un étage réutilisable de 4 t, et un banc d'essai réel a fourni les modèles des actionneurs.</p>
+</section>
+
+<section id="probleme">
+  <h2>Il faut freiner, se décaler puis se redresser dans le bon ordre, avec un cardan qui suit en retard</h2>
+  <p>L'engin part d'un point quelconque, vers 10 m d'altitude, avec une vitesse quelconque. Au toucher : moins de 0,5 m de la cible, |v<sub>z</sub>| ≤ 1 m/s, v<sub>xy</sub> ≤ 0,3 m/s, inclinaison ≤ 5°, rotation ≤ 0,5 rad/s. Pour se décaler il faut s'incliner, donc orienter la poussée, donc attendre le cardan : un contrôleur qui décide pas à pas, sans regarder devant, arrive trop vite ou penché.</p>
+  <figure class="large schema-figure">
+    <div class="schema" id="schema-systeme" tabindex="0" aria-describedby="schema-legende"></div>
+    <figcaption id="schema-legende"><strong>La boucle fermée, dessinée sur la fusée.</strong> L'état vrai x<sub>t</sub> évolue selon x<sub>t+1</sub> = f(x<sub>t</sub>, u<sub>t</sub>, w<sub>t</sub>) (simulateur à 6 degrés de liberté, Runge-Kutta d'ordre 4 à 500 Hz). Le contrôleur ne voit jamais x<sub>t</sub> : il reçoit l'estimation x̂<sub>t</sub> d'un filtre de Kalman, construite à partir des mesures z<sub>t</sub>, bruitées et retardées. En rouge, les contraintes dures, à l'endroit où elles agissent. Silhouette tirée du profil extérieur relevé sur la CAO, à l'échelle ; survolez ou touchez la figure pour faire circuler les signaux.</figcaption>
+  </figure>
+  <dl class="formulation">
+    <dt>État x</dt><dd>position, vitesse, attitude (quaternion), vitesse angulaire, angles et vitesses du cardan, régimes des deux hélices, charge de la batterie, files de retard.</dd>
+    <dt>Observation</dt><dd>31 mesures bruitées, biaisées et retardées (centrale inertielle, baromètre, GPS, télémètre laser, flux optique, régimes, codeurs du cardan), fusionnées par un filtre de Kalman : le contrôleur ne voit que l'estimation x̂. L'action change aussi l'information : au-delà de 30° d'inclinaison ou de 8 m, le télémètre ne mesure plus l'altitude.</dd>
+    <dt>Commande u</dt><dd>consignes des deux axes du cardan δ<sub>x</sub>, δ<sub>y</sub> et poussée totale, décidées toutes les 10 ms par la politique et toutes les 40 ms par le MPC (trois sorties) ; un mixeur en déduit les gaz des deux moteurs, et le roulis se commande par la différence de leurs régimes ; elles n'agissent qu'après le retard des servos et des moteurs.</dd>
+    <dt>Perturbations w</dt><dd>vent moyen, turbulence de Dryden et rafales ; masse, CdG, poussée et retards tirés à chaque épisode ; bruits et biais des capteurs.</dd>
+    <dt>Contraintes</dt><dd>|δ| ≤ 15° en commande (butée 19°), vitesse du cardan ≤ 364 °/s, retard des servos 15 ms (23 ms mesurés au pendule, période de boucle comprise), gaz bornés, moteur τ ≈ 30 ms, sol, inclinaison ≤ 35° en vol.</dd>
+    <dt>Objectif</dt><dd>J = Σ<sub>t</sub> [écart de position, de vitesse et d'attitude + énergie + ‖Δu‖²] + Φ(toucher), sur tout le vol. C'est l'objectif de commande du MPC ; le score d'évaluation tracé plus bas (coût J) somme l'écart de suivi, l'énergie, la pénalité au toucher et 100 par échec, sans le terme ‖Δu‖².</dd>
+  </dl>
+</section>
+
+<section id="engin" class="large">
+  <h2>L'engin simulé est la CAO réelle : masses, inerties et cardan en sortent</h2>
+  <div class="cao-grille">
+    <div>
+      <div class="toile ratio-cao" id="cao-fusee"><canvas aria-label="Modèle 3D de la fusée, navigable"></canvas>
+        <span class="etiquette sombre" id="cao-fusee-info">Faites tourner avec la souris ou le doigt ; cliquez une pièce pour la nommer.</span></div>
+      <div class="outils" style="margin-top:12px">
+        <label>Vue éclatée <input type="range" id="cao-fusee-eclate" min="0" max="1" step="0.01" value="0"></label>
+        <button type="button" id="cao-fusee-cardan">Faire bouger le cardan</button>
+        <button type="button" id="cao-fusee-recentrer">Recentrer</button>
+        <button type="button" id="cao-fusee-realiste" aria-pressed="false">Rendu réaliste</button>
+        <span class="etat-rendu" id="cao-fusee-rendu" role="status"></span>
+      </div>
+    </div>
+    <div class="pieces" id="cao-fusee-pieces" aria-label="Pièces de la fusée"></div>
+  </div>
+  <p class="discret" style="max-width:var(--texte)">Assemblage FreeCAD « Fusée câblée » exporté en glTF, couleurs réelles : pièces imprimées en bleu fluo (bilan de masses calculé en PETG, 1,27 g/cm³), visserie vert fluo, inserts en laiton, batterie LiPo 6S violette. La masse (1,29 kg), le CdG (141,5 mm au-dessus du cardan) et le tenseur d'inertie en sont extraits pièce par pièce (volume × masse volumique), et le simulateur les lit tels quels. Le rendu réaliste ajoute des matières physiques (plastique imprimé satiné, laiton, acier, circuits imprimés), un éclairage de studio (HDRI « Studio Small 09 » de Poly Haven, CC0), des ombres douces et une occlusion ambiante ; il se désactive seul si l'appareil descend sous 45 images par seconde.</p>
+</section>
+
+<section id="modele" class="large">
+  <h2>Modéliser de bout en bout : ce qu'un environnement Gym ne donne pas</h2>
+  <p style="max-width:var(--texte)">Brancher PPO sur un environnement tout fait est un problème résolu ; ici, l'environnement est le travail. PPO entraîné de zéro sur ce simulateur plafonne à {{V_ppo_zero}} % de succès sur V après 3·10<sup>9</sup> pas, quand le MPC atteint {{V_mpc}} %. Chaque ligne ci-dessous est une partie du problème qu'il a fallu écrire, sourcer et tester, avec ce qu'elle change dans les résultats.</p>
+  <div class="registre" role="table" aria-label="Ce qui a été modélisé, pourquoi, et la preuve">
+    <div class="registre-tete" role="row"><span role="columnheader">Modélisé</span><span role="columnheader">Comment</span><span role="columnheader">Ce que ça change</span></div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Simulateur 6 degrés de liberté, écrit en JAX</h3>
+      <p role="cell">20 états (position, vitesse, quaternion, rotation, cardan, régimes des hélices, charge), Runge-Kutta d'ordre 4 à 500 Hz, commande à 100 Hz ; 4,9·10<sup>7</sup> pas par seconde sur une RTX 5090. Validé par des tests : chute libre, conservation de l'énergie et du moment cinétique, pôles, symétries.</p>
+      <p role="cell">Rend possibles 1 000 épisodes appariés par batterie et par méthode, DAgger, le réglage CMA-ES des références et l'oracle sur 7 000 épisodes. <a href="#verification">Vérification</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Masses et inerties tirées de la CAO</h3>
+      <p role="cell">1,293 kg, CdG à 141,5 mm au-dessus du cardan, tenseur d'inertie et partie mobile du cardan, par pièce et par matière (Monte-Carlo sur les densités).</p>
+      <p role="cell">La traînée de quantité de mouvement des hélices agit 9 cm sous le CdG : le vol stationnaire a un mode instable à +1,97 s<sup>−1</sup>. <a href="#engin">L'engin</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Moteurs, contrôleurs électroniques de vitesse et batterie</h3>
+      <p role="cell">Modèle électrique en régime établi, premier ordre τ<sub>m</sub> = 30 ms, retard de 10 ms ; tension de la batterie qui chute avec le courant et la charge.</p>
+      <p role="cell">Le rapport poussée sur poids passe de 2,31 batterie pleine à 1,87 batterie basse : la marge de freinage dépend du vol. <a href="#banc">Banc réel</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Rotor coaxial contrarotatif</h3>
+      <p role="cell">Hélice basse dans le sillage de la haute (κ<sub>b</sub> = 0,747), obstruction, roulis commandé par la différence de régime des deux moteurs.</p>
+      <p role="cell">Le roulis n'a pas d'actionneur dédié : il consomme une partie de la poussée disponible.</p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Avance et anneau tourbillonnaire</h3>
+      <p role="cell">En montée la poussée baisse avec la vitesse d'entrée de l'air ; en descente rapide, loi de Leishman et bruit de poussée. Les descentes visées (6 à 30 m/s) sont dans la plage de l'anneau tourbillonnaire.</p>
+      <p role="cell">Freiner tard coûte de la poussée au pire moment : d'où l'intérêt de regarder devant. <a href="#horizon">Horizon</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Servos de cardan lents et retardés</h3>
+      <p role="cell">Retard de 15 ms, vitesse au plus 364 °/s, accélération bornée, butée à 19°, quantification de 0,06°, jeu tiré à chaque épisode.</p>
+      <p role="cell">Rien n'est instantané : la politique apprise tolère pourtant un cardan quatre fois plus lent que prévu. <a href="#cardan">Cardan et vent</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Aérodynamique du fuselage et des ailerons</h3>
+      <p role="cell">24 bandes en écoulement transverse, portance de Barrowman (marge statique −4,4 calibres en descente), traînée axiale, ailerons, traînée de l'air ingéré.</p>
+      <p role="cell">Le modèle interne du MPC n'a pas cette aérodynamique : au-delà de 1,6 s d'horizon, sa prédiction devient mal conditionnée. <a href="#horizon">Horizon</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Capteurs bruités, biaisés, retardés, et un estimateur</h3>
+      <p role="cell">Centrale inertielle, baromètre (20 ms), GPS (100 ms, 10 Hz), télémètre laser (8 m), flux optique, régimes, codeurs du cardan ; biais tirés par épisode ; même filtre de Kalman pour toutes les méthodes.</p>
+      <p role="cell">Sans télémètre, le MPC tombe à {{Uc_mpc}} % ; avec l'état vrai, il remonte à {{Uc_etat_vrai}} % : il manque l'information, pas l'algorithme. <a href="#pourquoi">Pourquoi pas 100 %</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Contraintes dures et critère de toucher</h3>
+      <p role="cell">Cardan à ±15°, gaz bornés, inclinaison ≤ 35° en vol ; sol à 16 points de contact (patins, jupe, nez) ; posé = 0,5 m de la cible, |v<sub>z</sub>| ≤ 1 m/s, ≤ 5°, ≤ 0,5 rad/s, sans basculer.</p>
+      <p role="cell">Définit ce qui compte comme réussi, et permet de prouver qu'un atterrissage existe dans {{V_possible}} % des épisodes de V. <a href="#pourquoi">Borne a posteriori</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Calcul embarqué</h3>
+      <p role="cell">Opérations comptées par XLA, débit supposé de l'ESP32-S3 ; le MPC est rejoué en retard de son propre temps de calcul.</p>
+      <p role="cell">Le MPC complet demande ≈ {{ms_mpc}} ms par décision pour une période de 40 ms : retardé d'autant, il tombe à {{V_mpc320}} %. <a href="#calcul">Calcul embarqué</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Vent, incertitudes et batteries non vues</h3>
+      <p role="cell">Vent moyen, turbulence de Dryden, rafales ; {{n:modele.n_plages.v:f0}} paramètres tirés dans leur plage à chaque épisode ; cinq batteries de test figées avant l'entraînement, dont un modèle faux.</p>
+      <p role="cell">Sur le modèle faux (U-modèle), la politique fait {{Um_amortie}} %, le MPC {{Um_mpc}} %, le LQR {{Um_lqr}} %. <a href="#resultats">Résultats</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Deux échelles</h3>
+      <p role="cell">La même démarche sur un modèle plan distinct d'étage réutilisable de 4 t, dont la poussée minimale dépasse le poids à la masse nominale (pas de vol stationnaire).</p>
+      <p role="cell">La référence publiée s'effondre dès que la poussée manque de 5 % ; la politique élargie tient. <a href="#etage">Étage réutilisable</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="dynamique" class="large">
+  <h2>La dynamique complète : la somme des forces s'écrit dans le repère du sol, celle des moments dans celui de la fusée</h2>
+  <div class="dyn-grille">
+    <div class="dyn-texte">
+      <p>Chaque sous-modèle du banc (plus bas) donne une force ou un moment. Le simulateur les assemble en une seule équation d'état, écrite ici telle qu'elle est codée dans le simulateur. La démarche est celle déjà suivie pour le pendule du banc : fixer les repères, projeter chaque vecteur dans le bon, sommer les forces au centre de gravité et les moments autour de lui.</p>
+      <h3>Repères et notations</h3>
+      <p class="notations"><span class="m">\mathcal W</span> : repère du sol, <span class="m">\mathbf e_x, \mathbf e_y</span> horizontaux, <span class="m">\mathbf e_z</span> vertical vers le haut, origine sur la cible. <span class="m">\mathcal B</span> : repère de la fusée, origine au pivot <span class="m">P</span> du cardan, <span class="m">\mathbf b_x, \mathbf b_y</span> le long des deux axes du cardan, <span class="m">\mathbf b_z</span> le long de l'axe vers le nez. <span class="m">G</span> : centre de gravité, en <span class="m">\mathbf c</span> dans <span class="m">\mathcal B</span> (<span class="m">c_z</span> = {{n:modele.cdg_z.v:ms1}} mm, CAO) ; <span class="m">\mathbf r_P = -\mathbf c</span> : le pivot vu de <span class="m">G</span>.</p>
+      <p class="notations"><span class="m">\mathbf p, \mathbf v</span> : position et vitesse de <span class="m">G</span> dans <span class="m">\mathcal W</span>. <span class="m">q = (q_w, \mathbf q_v)</span> : quaternion unitaire de <span class="m">\mathcal B</span> vers <span class="m">\mathcal W</span>, et <span class="m">R(q)</span> la rotation correspondante. <span class="m">\boldsymbol\omega</span> : vitesse angulaire, exprimée dans <span class="m">\mathcal B</span>. <span class="m">m</span> : masse ; <span class="m">I</span> : tenseur d'inertie en <span class="m">G</span>, dans <span class="m">\mathcal B</span>, cardan au neutre (CAO). <span class="m">\delta = (\delta_x, \delta_y)</span> : angles du cardan. <span class="m">\mathbf w</span> : vent, dans <span class="m">\mathcal W</span>. <span class="m">\mathbf u</span> : commande appliquée (consignes du cardan, gaz des deux moteurs).</p>
+    </div>
+    <figure class="dyn-figure">
+      <div id="corps-libre" class="corps-libre-hote"></div>
+      <figcaption><strong>Figure de corps libre.</strong> Chaque force est dessinée là où le simulateur l'applique : la poussée <i>T</i><b>a</b>(δ) au pivot, le long de l'axe du bloc moteur braqué de δ ; le poids au centre de gravité (aucun moment) ; l'air ingéré par les hélices au point <i>z</i><sub>ram</sub>, 9 cm sous <i>G</i> ; l'aérodynamique répartie sur 24 bandes, les ailerons et le nez (résultante dessinée) ; le sol aux patins, au contact seulement. Le couple de roulis vient de la différence des couples des deux hélices. Silhouette tirée du profil de la CAO, à l'échelle.</figcaption>
+    </figure>
+  </div>
+  <div class="dyn-equations">
+    <article class="dyn-bloc">
+      <h3>Passer d'un repère à l'autre</h3>
+      <p class="notations">Un vecteur <span class="m">\mathbf x_{\mathcal B}</span> de la fusée s'écrit <span class="m">R(q)\,\mathbf x_{\mathcal B}</span> dans le repère du sol. La vitesse de l'air vue par un point de la fusée situé en <span class="m">\mathbf r</span> par rapport à <span class="m">G</span> (rotation comprise : c'est ce qui amortit) :</p>
+      <div class="formule">\begin{aligned} R(q)\,\mathbf x &= \mathbf x + 2\,q_w\,(\mathbf q_v \times \mathbf x) + 2\,\mathbf q_v \times (\mathbf q_v \times \mathbf x) \\ \mathbf v_a(\mathbf r) &= R(q)^{\top}(\mathbf v - \mathbf w) + \boldsymbol\omega \times \mathbf r \end{aligned}</div>
+      <p class="notations">Direction de la poussée dans <span class="m">\mathcal B</span> : le cadre tourne de <span class="m">\delta_x</span> autour de <span class="m">\mathbf b_x</span>, le bloc moteur de <span class="m">\delta_y</span> autour de l'axe du cadre.</p>
+      <div class="formule">\mathbf a(\delta) = R_x(\delta_x)\,R_y(\delta_y)\,\mathbf e_z = \begin{pmatrix} \sin\delta_y \\ -\sin\delta_x\cos\delta_y \\ \cos\delta_x\cos\delta_y \end{pmatrix}</div>
+    </article>
+    <article class="dyn-bloc">
+      <h3>Somme des forces, dans le repère du sol</h3>
+      <p class="notations">Les forces portées par la fusée sont calculées dans <span class="m">\mathcal B</span> puis tournées par <span class="m">R(q)</span> ; le poids et le sol sont déjà dans <span class="m">\mathcal W</span>. <span class="m">T = T_{\mathrm h} + T_{\mathrm b}</span> : poussée des deux hélices ; <span class="m">\mathbf F_{\mathrm{ram}}</span> : air ingéré ; <span class="m">\mathbf F_{\text{aéro}}</span> : 24 bandes du fuselage, portance de Barrowman, traînée axiale et trois ailerons ; <span class="m">\mathbf F_{\mathrm{sol},j}</span> : contact du point <span class="m">j</span> (3 patins, 12 points de jupe, le nez). Écrire la translation dans <span class="m">\mathcal W</span>, repère supposé galiléen, évite toute force d'inertie :</p>
+      <div class="formule">m\,\dot{\mathbf v} = R(q)\,\big(T\,\mathbf a(\delta) + \mathbf F_{\mathrm{ram}} + \mathbf F_{\text{aéro}}\big) + \sum_{j=1}^{16} \mathbf F_{\mathrm{sol},j} - m\,g\,\mathbf e_z</div>
+    </article>
+    <article class="dyn-bloc">
+      <h3>Somme des moments autour de <span class="m">G</span>, dans le repère de la fusée</h3>
+      <p class="notations"><span class="m">s_{\mathrm h} = -1,\ s_{\mathrm b} = +1</span> : sens des hélices ; <span class="m">Q_i</span> : couple de l'air sur l'hélice <span class="m">i</span> ; <span class="m">\mathbf r_{\mathrm{ram}}, \mathbf r_k, \mathbf r_j</span> : points d'application vus de <span class="m">G</span>. Le moment cinétique interne <span class="m">\mathbf h</span> réunit les rotors (<span class="m">J_r</span>, inertie d'un rotor et de son hélice) et la partie mobile du cardan (<span class="m">I_{g,x}, I_{g,y}</span>) ; <span class="m">\mathbf e_y'</span> est l'axe du cadre. Dans <span class="m">\mathcal B</span>, l'inertie <span class="m">I</span> est constante : c'est pourquoi la rotation s'écrit là (équation d'Euler).</p>
+      <div class="formule">\begin{aligned} \mathbf M &= \mathbf r_P \times T\,\mathbf a(\delta) \;-\; \big(s_{\mathrm h}\,Q_{\mathrm h} + s_{\mathrm b}\,Q_{\mathrm b}\big)\,\mathbf a(\delta) \;+\; \mathbf r_{\mathrm{ram}} \times \mathbf F_{\mathrm{ram}} \\ &\quad + \sum_{k} \mathbf r_k \times \mathbf F_{\text{aéro},k} \;+\; \sum_{j} \mathbf r_j \times R(q)^{\top}\mathbf F_{\mathrm{sol},j} \\ \mathbf h &= J_r\,\big(s_{\mathrm h}\,\Omega_{\mathrm h} + s_{\mathrm b}\,\Omega_{\mathrm b}\big)\,\mathbf a(\delta) + I_{g,x}\,\dot\delta_x\,\mathbf b_x + I_{g,y}\,\dot\delta_y\,\mathbf e_y' \\ I\,\dot{\boldsymbol\omega} &= \mathbf M - \boldsymbol\omega \times \big(I\,\boldsymbol\omega + \mathbf h\big) - \dot{\mathbf h} \end{aligned}</div>
+      <p class="notations">Ordres de grandeur en vol stationnaire : le moment de la poussée orientée vaut <span class="m">c_z\,T\sin 15^\circ \approx</span> 0,46 N·m, seul moyen de tourner en tangage et en lacet ; le couple de roulis par différence de régime, quelques centièmes de N·m ; la gyroscopie des rotors, ≈ 0,001 N·m à 3 rad/s.</p>
+    </article>
+    <article class="dyn-bloc">
+      <h3>Cinématique, actionneurs et intégration</h3>
+      <p class="notations">État <span class="m">\mathbf x \in \mathbb R^{20}</span> ; le quaternion suit <span class="m">\boldsymbol\omega</span> ; cardan et moteurs suivent leurs modèles identifiés (servo en cascade, premier ordre des moteurs, batterie). <span class="m">h</span> : pas d'intégration ; la commande est tenue pendant cinq pas.</p>
+      <div class="formule">\begin{aligned} \mathbf x &= \big(\mathbf p,\ \mathbf v,\ q,\ \boldsymbol\omega,\ \delta,\ \dot\delta,\ \Omega_{\mathrm h},\ \Omega_{\mathrm b},\ \mathrm{SoC}\big), \qquad \dot{\mathbf p} = \mathbf v, \qquad \dot q = \tfrac{1}{2}\, q \otimes (0, \boldsymbol\omega) \\ \dot{\mathbf x} &= f(\mathbf x, \mathbf u, \mathbf w) \\ \mathbf k_1 &= f(\mathbf x_n), \quad \mathbf k_2 = f\big(\mathbf x_n + \tfrac{h}{2}\mathbf k_1\big), \quad \mathbf k_3 = f\big(\mathbf x_n + \tfrac{h}{2}\mathbf k_2\big), \quad \mathbf k_4 = f(\mathbf x_n + h\,\mathbf k_3) \\ \mathbf x_{n+1} &= \mathbf x_n + \tfrac{h}{6}\big(\mathbf k_1 + 2\,\mathbf k_2 + 2\,\mathbf k_3 + \mathbf k_4\big), \qquad q_{n+1} \leftarrow q_{n+1} / \lVert q_{n+1} \rVert, \qquad h = 2\ \mathrm{ms}\ (500\ \mathrm{Hz}) \end{aligned}</div>
+      <p class="notations">Le vent n'agit qu'à travers <span class="m">\mathbf v_a</span> : traînée, portance et air ingéré. Calcul en précision flottante maximale sur GPU (en TF32, l'erreur sur <span class="m">R(q)</span> faussait de 15 % la force de contact au sol).</p>
+    </article>
+  </div>
+  <details class="hypotheses"><summary>Hypothèses du modèle, et ce qu'elles écartent</summary>
+    <ul>
+      <li>Corps rigide, sauf le cardan à deux étages et les rotors ; ni flexibilité ni vibrations (hors de la bande de la commande, au-delà de 50 Hz).</li>
+      <li>Repère du sol galiléen, Terre plate, ρ et <i>g</i> constants : vols de moins de 100 m.</li>
+      <li>Poussée appliquée au pivot, le long de l'axe du bloc moteur ; effet de sol sur la poussée négligé (il aide juste avant le toucher).</li>
+      <li>Jeu du servo remplacé par un désalignement fixe, tiré à chaque épisode ; anneau tourbillonnaire en loi moyenne de Leishman plus un bruit corrélé.</li>
+      <li>Écoulement interne de la cage non modélisé (pas de CFD) : couvert par des plages larges sur la portance en descente et l'air ingéré.</li>
+      <li>Le MPC n'a pas cette aérodynamique dans son modèle interne : son écart au simulateur est voulu.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="origines" class="large">
+  <h2>D'où viennent les chiffres : chaque constante du simulateur a une origine, et les actionneurs sortent du banc</h2>
+  <p style="max-width:var(--texte)">Le simulateur n'a pas de paramètre libre réglé pour que la commande marche. Ses {{n:origines.n:f0}} constantes viennent de la CAO réelle, de mesures sur banc, des fiches techniques des composants achetés, de la littérature, d'un calcul à partir de celles-ci, ou d'une estimation déclarée comme telle. Toutes sont publiées avec le code, chacune avec sa source et, pour celles qui sont tirées à chaque épisode, leur plage.</p>
+  <div class="tab"><table class="composants">
+    <thead><tr><th>Composant réel</th><th>Rôle</th><th>Ce que le simulateur en tire</th><th>Origine</th></tr></thead>
+    <tbody>
+      <tr><td>CAO FreeCAD « Fusée câblée » (pièces, matières, visserie, câbles)</td><td>structure</td><td>masse {{n:modele.masse.v:f3}} kg, CdG à {{n:modele.cdg_z.v:ms1}} mm au-dessus du cardan, tenseur d'inertie, partie mobile du cardan, profil aérodynamique, points de contact</td><td><span class="src cao">CAO</span></td></tr>
+      <tr><td>2 moteurs EMAX ECO II 2207 1900KV, coaxiaux contrarotatifs</td><td>poussée</td><td>K<sub>t</sub> = 1/KV ; R, Q<sub>0</sub>, τ<sub>m</sub> = {{n:modele.tau_moteur.v:ms0}} ms, retard {{n:modele.retard_moteur.v:ms0}} ms</td><td><span class="src fiche">fiche</span><span class="src banc">banc</span></td></tr>
+      <tr><td>Hélices Gemfan 51466 (5,1 po, pas 4,66 po), CW et CCW</td><td>poussée, couple</td><td>k<sub>T</sub>, k<sub>Q</sub> (39 paliers), pas effectif k<sub>p</sub> (pendule), inertie J<sub>r</sub> (modèle 3D fourni par le fabricant)</td><td><span class="src banc">banc</span><span class="src cao">CAO</span></td></tr>
+      <tr><td>Contrôleur électronique de vitesse (banc : F35A, firmware AM32)</td><td>gaz → tension</td><td>rapport cyclique d(u) = d<sub>0</sub> + d<sub>1</sub> u, seuil de démarrage (213 paliers PWM)</td><td><span class="src banc">banc</span></td></tr>
+      <tr><td>2 servos Feetech STS3032 sur bus série, biellettes</td><td>cardan</td><td>vitesse (0,09 s/60° à 6 V), couple bloqué, codeur 4 096 pas ; retard, premier ordre équivalent, pulsation (même firmware que le ST3025 du pendule)</td><td><span class="src fiche">fiche</span><span class="src banc">banc</span></td></tr>
+      <tr><td>LiPo Tattu R-Line 1300 mAh 6S</td><td>énergie</td><td>{{n:modele.n_cellules.v:f0}} cellules, {{n:modele.capacite.v:f1}} A·h ; courbe de tension à vide ; résistance interne {{n:modele.r_interne.v:ms0}} mΩ</td><td><span class="src fiche">fiche</span><span class="src litt">littérature</span><span class="src estim">estimation</span></td></tr>
+      <tr><td>Capteurs ICM-42688-P, BNO085, BMP390, u-blox M10, MicoAir MTF-01</td><td>mesures</td><td>bruits, biais, retards, cadences, portée du télémètre</td><td><span class="src fiche">fiche</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Les {{n:origines.n:f0}} constantes, par origine</h3>
+  <div id="g-origines"></div>
+  <div class="outils" id="origines-filtres" role="group" aria-label="Filtrer les constantes par origine"></div>
+  <div class="tab origines-tab"><table class="recalcul" id="tab-origines"><thead><tr><th>Constante</th><th class="n">Valeur</th><th>Unité</th><th>Origine</th><th>Source</th><th>Donnée</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Lecture : {{n:origines.n_cao_banc:f0}} constantes viennent du jeu principal (CAO, banc, fiches techniques, littérature, calculs et estimations déclarées) ; {{n:origines.n_provisoire:f0}} du jeu complémentaire (capteurs, vent, sol). Une source est décrite pour chaque constante ; une plage de tirage est indiquée lorsqu'elle est définie. « Calcul » : déduit d'autres constantes (par exemple l'aire du disque, la poussée maximale à 6S). « Estimation » : jugement d'ingénieur, toujours avec une plage large, et testé par la batterie U-modèle.</p>
+
+  <div class="filiation">
+    <div class="fil-texte">
+      <h3>Le pendule du banc a servi de prototype au modèle de la fusée</h3>
+      <p>Le pendule inversé à poussée vectorielle porte le même moteur, la même hélice, le même contrôleur électronique de vitesse et un servo Feetech du même firmware que le cardan. Il a été modélisé avec la même démarche (théorème du moment cinétique au pivot, projections, somme des moments, actionneurs identifiés), puis identifié sur des essais dédiés : lâchers libres, échelons de tête, paliers de poussée, consignes aléatoires du servo. Les {{n:origines.comptes.banc:f0}} constantes marquées « banc » dans le tableau en viennent directement.</p>
+      <p class="notations">Pour le bras du pendule : <span class="m">\alpha</span> angle depuis la position pendante, <span class="m">\varphi</span> angle de la tête, <span class="m">T</span> poussée, <span class="m">a</span> distance du pivot à la tête, <span class="m">G_1, G_2</span> leviers de gravité du bras et de la tête, <span class="m">J(\varphi)</span> et <span class="m">K(\varphi)</span> inertie et couplage dépendant de la tête, <span class="m">h</span> balourd de la tête, <span class="m">b, C, c_a</span> frottements visqueux, sec et aérodynamique :</p>
+      <div class="formule">\begin{aligned} J(\varphi)\,\ddot\alpha &= -G_1\sin\alpha - G_2\sin(\alpha + \varphi) - a\,T\sin\varphi \\ &\quad - K(\varphi)\,\ddot\varphi + h\sin\varphi\,\big(2\,\dot\alpha\dot\varphi + \dot\varphi^{2}\big) \\ &\quad - b\,\dot\alpha - C\tanh(\dot\alpha/\varepsilon) - c_a\,\dot\alpha\lvert\dot\alpha\rvert \end{aligned}</div>
+      <p class="sm-source">Même structure que la fusée : une poussée orientée par un servo lent (<span class="m">a\,T\sin\varphi</span> ↔ <span class="m">\mathbf r_P \times T\,\mathbf a(\delta)</span>), la réaction de la partie orientable sur le corps (<span class="m">K(\varphi)\,\ddot\varphi</span> ↔ <span class="m">\dot{\mathbf h}</span>), des frottements et une aérodynamique. Mesuré contre simulé pour ce modèle : section « Le modèle colle-t-il à la réalité&nbsp;? ».</p>
+    </div>
+    <ul class="fil-liste" id="fil-liste" aria-label="Constantes de la fusée identifiées au banc"></ul>
+  </div>
+</section>
+
+<section id="methode">
+  <h2>Un MPC expert, amorti dans un petit réseau, contre des références au même protocole</h2>
+  <ol class="etapes large" style="grid-column:1/-1">
+    <li><b>Simulateur JAX</b><span>6 DDL, vectorisé sur GPU, 111 paramètres sourcés (CAO, banc)</span></li>
+    <li class="expert"><b>MPC iLQR</b><span>l'expert : 25 Hz, horizon 0,8 s, estimation des perturbations</span></li>
+    <li><b>DAgger</b><span>l'élève vole, l'expert corrige ; randomisation de domaine</span></li>
+    <li class="eleve"><b>Réseau 48×48</b><span>{{n_param}} paramètres, {{ms_politique}} ms par décision (estimé)</span></li>
+  </ol>
+  <p><strong>Références</strong> : PID en cascade, LQR, guidage ZEM/ZEV (D'Souza 1997), avec le même estimateur, les mêmes observations, les mêmes contraintes et la même logique de toucher ; leurs versions réglées par CMA-ES (hors graines de test), un MPPI et PPO, de zéro ou affiné à partir de la politique.</p>
+  <p><strong>Évaluation</strong> : 1 000 épisodes appariés par batterie (même départ, même vent, mêmes bruits pour toutes les méthodes). Batteries vues : N (nominal) et V (variées). Non vues, figées avant l'entraînement : U-états, U-vent, U-modèle (modèle faux), U-capteurs (sans télémètre), U-tout.</p>
+</section>
+
+<section id="vols" class="large">
+  <h2>Toutes les méthodes volent exactement le même vol</h2>
+  <p style="max-width:var(--texte)">Choisissez un cas d'étude (survolez la liste pour savoir ce qui varie) et un épisode : chaque contrôleur repart du même état, sous le même vent et les mêmes bruits. Chaque fusée porte le nom de son contrôleur et laisse une traînée de style propre ; à la fin, l'issue s'affiche à côté de chacune. Survolez une méthode dans la légende pour l'isoler, cliquez pour la suivre. Les chiffres sous la scène sont ceux des 1 000 épisodes de ce cas.</p>
+  <div class="outils">
+    <div id="vols-bat"></div>
+    <div id="vols-ep"></div>
+    <label>Au premier plan <select id="vols-principal"></select></label>
+    <button type="button" id="vols-jouer">Rejouer</button>
+    <button type="button" id="vols-vitesse">Vitesse 1×</button>
+  </div>
+  <div class="legende3d claire" id="vols-legende" role="group" aria-label="Contrôleurs : survoler pour isoler, cliquer pour suivre"></div>
+  <div class="toile ratio-large"><canvas id="vols-scene" aria-label="Reconstitution 3D du vol choisi, tous contrôleurs"></canvas>
+    <span class="etiquette" id="vols-info"></span></div>
+  <div id="vols-courbes" style="margin-top:14px"></div>
+  <div class="tuiles" id="vols-tuiles"></div>
+  <p class="discret" style="font-family:var(--sans);font-size:.82rem;margin-top:8px" id="vols-source"></p>
+</section>
+
+<section id="resultats" class="large">
+  <h2>Le MPC et la politique apprise dominent les références, sauf quand l'information manque</h2>
+  <div class="outils">
+    <span>Grandeur</span>
+    <button type="button" data-g="taux" aria-pressed="true">Succès</button>
+    <button type="button" data-g="cout" aria-pressed="false">Coût J sur l'horizon</button>
+    <button type="button" data-g="violation" aria-pressed="false">Vols avec violation</button>
+  </div>
+  <div class="panneau"><div id="g-resultats"></div></div>
+  <div class="legende" id="leg-resultats"></div>
+  <figure style="margin-top:.4rem"><figcaption><strong>Sur V, la politique (graine 2, {{V_amortie}} %) dépasse le LQR de 18 points et le PID de 23 points, sans différence détectée face au MPC ({{V_mpc}} %, McNemar apparié p {{p_amortie_mpc_V}}) ; selon la batterie, l'écart aux références non réglées va de {{ecart_min}} à {{ecart_max}} points.</strong> Barres : 1 000 épisodes appariés ; traits : intervalle de Wilson à 95 %. Le coût J et la part des vols avec au moins une violation de contrainte sont mesurés sur les mêmes vols, vus et non vus.<span class="source">Résultats par épisode des campagnes d'évaluation du MPC et des références, puis des politiques apprises, 1 000 épisodes appariés par batterie ; tableau complet ci-dessous.</span></figcaption></figure>
+  <details><summary>Tableau du démonstrateur (toutes les méthodes, toutes les batteries)</summary><div class="tab" id="tableau-final"></div></details>
+</section>
+
+<section id="horizon" class="large">
+  <h2 id="horizon-titre">L'horizon compte : trop court, le MPC freine trop tard ; trop long, il se trompe</h2>
+  <div class="cao-grille">
+    <div>
+      <div class="outils">
+        <label>Horizon du MPC <input type="range" id="hz-curseur" min="0" max="4" step="1" value="1"> <output id="hz-val">0,8 s</output></label>
+        <button type="button" id="hz-jouer">Rejouer</button>
+      </div>
+      <div class="toile ratio-large"><canvas id="hz-vue" aria-label="Trajectoires des six épisodes pour l'horizon choisi, vue de côté"></canvas></div>
+      <p class="sous-toile" id="hz-info"></p>
+    </div>
+    <div><div id="g-horizon"></div></div>
+  </div>
+  <figure style="margin-top:.6rem"><figcaption><strong>Même MPC, même batterie V, seule la longueur de l'horizon change.</strong> À gauche, six vols du simulateur rejoués en vue de côté (distance horizontale à la cible, altitude) ; à droite, le succès sur 1 000 épisodes avec son intervalle de Wilson. À 0,4 s le MPC est myope ; au-delà de 1,6 s, son modèle (sans aérodynamique du fuselage) et le mode instable rendent la prédiction mal conditionnée.<span class="source">Campagne du MPC sur la batterie V, 1 000 épisodes par horizon ; les six vols sont des traces enregistrées du simulateur.</span></figcaption></figure>
+</section>
+
+<section id="cardan" class="large">
+  <h2>La politique apprise tolère un cardan quatre fois plus lent ; à 5 m/s de vent, 7 départs sur 10 échouent</h2>
+  <div class="outils">
+    <label>Vitesse max. du cardan <input type="range" id="gr-v" min="0" max="3" step="1" value="3"> <output id="gr-v-val"></output></label>
+    <label>Vent moyen <input type="range" id="gr-w" min="0" max="3" step="1" value="1"> <output id="gr-w-val"></output></label>
+    <button type="button" id="gr-jouer">Rejouer</button>
+  </div>
+  <div class="toile ratio-large" id="gr-toile"><canvas id="gr-vue" aria-label="Trois départs, trois contrôleurs, pour la case choisie"></canvas></div>
+  <p class="sous-toile" id="gr-info"></p>
+  <div style="margin-top:14px" id="g-grille"></div>
+  <figure style="margin-top:.4rem"><figcaption><strong>Grille précalculée : on ralentit les servos du cardan et on augmente le vent dans le simulateur ; les contrôleurs gardent leur modèle nominal.</strong> Dix départs de V par case et trois contrôleurs (MPC, politique apprise, LQR) : la carte compte les départs réussis sur 10 ; la vue rejoue les trois premiers. Cliquez une case pour la rejouer.<span class="source">Traces enregistrées du simulateur, 10 départs par case et par contrôleur, avec un simulateur modifié (vitesse des servos, vent moyen, turbulence = 0,15 × vent).</span></figcaption></figure>
+</section>
+
+<section id="calcul" class="large">
+  <h2>À calcul embarqué égal, aucun MPC ne bat la politique apprise</h2>
+  <p style="max-width:var(--texte)">Sur le calculateur visé (ESP32-S3, {{n:budget.mflops:f0}} MFLOP/s supposés, opérations comptées par XLA), une résolution complète du MPC prend ≈ {{ms_mpc}} ms alors qu'une décision est due toutes les 40 ms ; la politique coûte {{ms_politique}} ms. L'ESP32-S3 est le calculateur de la fusée (aucun Raspberry Pi à bord) ; sur le banc pendule, la loi de commande tournait sur un Raspberry Pi Zero 2 W. On a donc rejoué le MPC retardé de son propre temps de calcul.</p>
+  <div class="outils">
+    <label>Retard de calcul du MPC <input type="range" id="lat-curseur" min="0" max="4" step="1" value="4"> <output id="lat-val"></output></label>
+    <button type="button" data-lb="V" aria-pressed="true">Batterie V</button>
+    <button type="button" data-lb="U-modele" aria-pressed="false">U-modèle</button>
+  </div>
+  <div class="panneau"><div id="g-latence"></div></div>
+  <figure><figcaption><strong>Retardé de ses {{ms_mpc}} ms, le MPC complet tombe à {{V_mpc320}} % (compensé) ; le MPC réduit qui tient en 40 ms fait {{V_mpc40}} %, la politique {{V_amortie}} % (p {{p_40}}).</strong> Compensé : le MPC prédit l'état à l'instant où sa commande sera appliquée. Temps embarqués estimés, non mesurés sur la carte (banc de mesure ESP32-S3 fourni dans le dépôt).<span class="source">Campagne du MPC rejoué en retard de son propre temps de calcul, sur les batteries V et U-modèle.</span></figcaption></figure>
+</section>
+
+<section id="pourquoi" class="large">
+  <h2>Pourquoi pas 100 % : un atterrissage existe presque toujours, il manque surtout l'information</h2>
+  <p style="max-width:var(--texte)">Pour chacun des 7 000 épisodes, on cherche s'il existe un atterrissage réussi (un oracle qui connaît l'état, les paramètres et les perturbations exacts, puis un MPPI à modèle exact) ou une preuve d'impossibilité (le freinage vertical maximal ne suffit pas). Chaque échec du MPC est ensuite attribué en lui rendant l'information qui lui manquait.</p>
+  <div class="panneau"><div id="g-borne"></div></div>
+  <div class="legende" id="leg-borne"></div>
+  <h3>Quatre échecs rejoués</h3>
+  <div class="outils" id="echecs-choix"></div>
+  <div class="toile ratio-large"><canvas id="echecs-scene" aria-label="Reconstitution 3D d'un échec et de sa contre-épreuve"></canvas><span class="etiquette" id="echecs-info"></span></div>
+  <p id="echecs-texte" style="max-width:var(--texte);margin-top:12px"></p>
+  <figure><figcaption><strong>Sans télémètre, le MPC passe de {{Uc_mpc}} % à {{Uc_etat_vrai}} % si on lui donne l'état vrai ; les rafales à venir coûtent {{Uv_anticipation}} points sur U-vent ; la physique n'interdit que {{Ue_impossible}} % de U-états.</strong> En vert, le même MPC avec l'état vrai (sans estimateur), sur le même épisode.<span class="source">Campagne de la borne a posteriori (oracle et preuves d'impossibilité sur les 7 000 épisodes) et attribution des échecs par information rendue ; les quatre échecs sont des traces enregistrées du simulateur.</span></figcaption></figure>
+  <h3 id="info-titre">Avec le télémètre laser réellement acheté, U-capteurs passe de {{v:information.chiffres.Uc_amortie}} à {{v:information.chiffres.UcT_amortie}} % pour la politique</h3>
+  <div class="panneau"><div id="g-information"></div></div>
+  <figure><figcaption><strong>Le capteur compte plus que le contrôleur.</strong> On rend aux contrôleurs le télémètre MTF-01 (portée 8 m, bruit max(4 cm, 2 %), plus prudent que l'écart-type de 2 cm du tableau des capteurs) sur les mêmes épisodes. Barres claires : sans télémètre ; foncées : avec. Politiques : moyenne ± écart-type sur 3 graines ; gain significatif pour chaque contrôleur (McNemar apparié, p {{v:information.chiffres.p_T}}).<span class="source">Campagne U-capteurs avec et sans télémètre, mêmes épisodes pour tous les contrôleurs, 3 graines pour les politiques.</span></figcaption></figure>
+</section>
+
+<section id="etage" class="large">
+  <h2 id="etage-titre">Même méthode à l'échelle d'un étage de 4 t : la politique élargie tient là où la référence publiée tombe</h2>
+  <p style="max-width:var(--texte)">Étage réutilisable de classe CALLISTO (modèle plan, poussée 40–100 kN, cardan à 15 °/s, d'après Lee &amp; Lee 2023 et Carradori 2024). La poussée minimale dépasse le poids : pas de vol stationnaire possible, il faut allumer au bon moment et freiner jusqu'au sol.</p>
+  <div class="outils">
+    <div id="et-cas"></div>
+    <button type="button" id="et-jouer">Rejouer</button>
+  </div>
+  <div class="toile ratio-large"><canvas id="et-vue" aria-label="Vue de côté de l'atterrissage de l'étage, quatre contrôleurs"></canvas></div>
+  <p class="sous-toile" id="et-info"></p>
+  <div class="legende" id="et-legende"></div>
+  <div class="panneau" style="margin-top:16px"><div id="g-etage"></div></div>
+  <figure><figcaption><strong>La référence publiée (guidage convexe à 2 Hz + PD) réussit {{v:etage.chiffres.vu_convexe}} % du vu avec le moins d'ergols, mais {{v:etage.chiffres.Up_convexe}} % dès que la poussée manque de 5 % ; la politique élargie (DAgger, enseignant privilégié) passe de {{v:etage.chiffres.Ut_amortie}} à {{v:etage.chiffres.Ut_retenue}} % sur le non vu combiné.</strong> En haut, quatre contrôleurs rejoués sur le même cas ; en bas, le succès sur 1 000 épisodes par batterie, fond : part des épisodes prouvés possibles.<span class="source">Campagne de l'étage réutilisable, 1 000 épisodes par batterie ; les vols rejoués sont des traces enregistrées du simulateur de l'étage.</span></figcaption></figure>
+</section>
+
+<section id="banc" class="large">
+  <h2>Du simulateur au vrai engin : chaque actionneur a sa formule, ses valeurs mesurées et leur écart</h2>
+  <h3>Le banc : un pendule inversé à poussée orientable, construit avant la fusée</h3>
+  <p>Le banc est un pendule inversé : un bras pivotant sur un codeur, qui porte au bout une tête orientable par un servo. Sur cette tête tournent le même moteur EMAX ECO II 2207 et la même hélice Gemfan 51466 que sur la fusée, avec un contrôleur électronique de vitesse de la même famille, et le servo est un Feetech de la même famille et du même firmware que ceux du cardan. Le pendule a été conçu, usiné et câblé pour ce projet ; sa boucle d'acquisition et de commande des actionneurs tourne sur un ESP32-S3 à 100 Hz, comme sur la fusée, et la loi de commande elle-même est calculée sur un Raspberry Pi Zero 2 W relié en USB.</p>
+  <p>Il a servi à trois choses. D'abord à <b>mesurer</b> ce qu'aucune fiche technique ne donne : la poussée et le couple de l'hélice en fonction du régime (banc de poussée à jauge de contrainte, 39 paliers), la constante de temps et le retard du moteur (41 échelons), la réponse du servo à des consignes aléatoires (retard, vitesse maximale, saturation d'accélération) et le pas effectif de l'hélice. Ensuite à <b>valider la démarche de modélisation</b> : les équations du pendule ont été écrites comme celles de la fusée (repères, projections, moment cinétique au pivot, actionneurs identifiés), puis confrontées à des lâchers libres et à des journaux en boucle fermée que le modèle n'avait jamais vus. Enfin à <b>faire voler de vraies lois de commande</b> : une commande prédictive et une politique apprise ont redressé et tenu le pendule sur le banc, avec les mêmes retards d'actionneurs que ceux supposés pour la fusée (la loi tournait sur le Raspberry Pi, pas sur l'ESP32-S3).</p>
+  <p>Seize constantes du simulateur de la fusée viennent directement de ces mesures ; les autres viennent de la CAO, des fiches techniques des composants achetés ou de la littérature, avec une plage d'incertitude tirée à chaque épisode. Les mesures brutes (paliers, échelons, journaux du codeur) sont publiées avec le code, et un test automatique recalcule les constantes à partir d'elles. Ce que le banc ne peut pas mesurer — le rotor coaxial, l'aérodynamique du fuselage, la batterie 6S — est signalé plus bas. Le code du banc lui-même — firmware, scripts d'identification, modèle du pendule, commande prédictive et politique apprise — sont dans le <a href="{{url_depot}}/tree/main/pendule">dossier du pendule du dépôt</a>.</p>
+  <div class="cao-grille">
+    <div>
+      <div class="toile ratio-cao" id="cao-pendule"><canvas aria-label="Modèle 3D du banc pendule, navigable"></canvas>
+        <span class="etiquette sombre" id="cao-pendule-info">Banc pendule (CAO FreeCAD) ; cliquez une pièce pour la nommer.</span></div>
+      <div class="outils" style="margin-top:12px">
+        <label>Journal réel <select id="pend-journal"></select></label>
+        <button type="button" id="pend-jouer">Rejouer le journal</button>
+        <label>Vue éclatée <input type="range" id="cao-pendule-eclate" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <div id="g-pendule-journal"></div>
+    </div>
+    <div class="pieces" id="cao-pendule-pieces" aria-label="Pièces du banc"></div>
+  </div>
+
+  <h3>Ce que les mesures ont redonné, comparé à ce que le simulateur utilise</h3>
+  <div class="code-couleurs" aria-label="Code des couleurs de la section">
+    <span><i class="pt-mesure"></i>mesuré au banc</span>
+    <span><i class="tr-modele"></i>modèle du simulateur</span>
+    <span><mark class="ident">1,56</mark> valeur identifiée sur ces mesures</span>
+    <span><span class="src banc">banc</span><span class="src cao">CAO</span><span class="src fiche">fiche</span><span class="src litt">littérature</span><span class="src calcul">calcul</span><span class="src estim">estimation</span> origine de chaque valeur</span>
+  </div>
+  <div class="tab"><table class="recalcul" id="tab-recalcul"><thead><tr><th>Constante</th><th class="n">Simulateur</th><th class="n">Recalculé depuis les mesures brutes</th><th class="n">Écart</th><th>Données</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Vert : écart ≤ 10 % ; ocre : 10 à 20 % ; rouge : au-delà. Les écarts des retards sont en millisecondes. Les deux plus grands sont voulus : le simulateur garde τ<sub>m</sub> = 30 ms et un retard moteur de 10 ms, plus prudents, parce que le pendule (poussée réelle, boucle de l'ESP32 comprise) donne 39 ms et 10 ms.</p>
+
+  <article class="sous-modele" id="sm-helice">
+    <div class="sm-texte">
+      <h3>Hélice : la poussée suit le carré du régime, à {{n:banc.paliers.rms_rel:pct1}} % près</h3>
+      <p class="notations">Pour l'hélice <span class="m">i \in \{\mathrm{h}, \mathrm{b}\}</span> (haute, basse) : <span class="m">\Omega_i</span> son régime (rad/s), <span class="m">T_i</span> sa poussée (N), <span class="m">k_T</span> le coefficient de poussée (N·s²/rad²). Au banc, une seule hélice isolée :</p>
+      <div class="formule">\begin{aligned} T_i &= k_T\,\Omega_i^{2} \\ k_T &= \id{ {{n:banc.paliers.kT:te4}} }\ \mathrm{N\,s^2\,rad^{-2}} \end{aligned}</div>
+      <p class="notations">Dans le simulateur, avec <span class="m">\kappa_i</span> le facteur coaxial de l'hélice <span class="m">i</span>, <span class="m">K_{\mathrm{obs}}</span> le facteur d'obstruction et <span class="m">f_{\mathrm{in},i}</span> le facteur d'avance (rotor coaxial, plus bas) :</p>
+      <div class="formule">\begin{aligned} T_i &= k_T\,\kappa_i\,K_{\mathrm{obs}}\,\Omega_i^{2}\,f_{\mathrm{in},i} \\ k_T &= {{n:modele.kT_haut.v:te3}}\ \mathrm{N\,s^2\,rad^{-2}} \end{aligned}</div>
+      <p class="sm-source">39 paliers de 3 s, escalier DShot 0 → 100 % du 28/10, jauge de 5 kg étalonnée (19 points, résidus ≤ 3,5 g), régime par la télémétrie du contrôleur électronique de vitesse. <span class="src banc">banc</span></p>
+    </div>
+    <figure class="sm-graphe"><div id="g-poussee"></div><figcaption>Points : paliers mesurés. Trait : <span class="m">k_T\,\Omega^2</span> identifié.<span class="source">Banc de poussée, paliers du 28/10 ; mesures brutes publiées avec le code.</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-regime">
+    <div class="sm-texte">
+      <h3>Moteur en régime établi : un modèle électrique à quatre constantes prédit le régime à {{n:banc.regime.rms_rel:pct0}} % près</h3>
+      <p class="notations"><span class="m">u_i \in [0, 1]</span> commande de gaz du moteur <span class="m">i</span> ; <span class="m">d(u_i)</span> rapport cyclique appliqué par le contrôleur électronique de vitesse, nul sous le seuil <span class="m">u_s</span> ; <span class="m">V_b</span> tension de la batterie (V) ; <span class="m">I_i</span> courant du moteur (A) ; <span class="m">R</span> résistance moteur, contrôleur et fils (Ω) ; <span class="m">K_t</span> constante de couple (N·m/A) ; <span class="m">Q_0</span> couple de pertes (N·m) ; <span class="m">k_Q</span> coefficient de couple de l'hélice (N·m·s²/rad²).</p>
+      <div class="formule">\begin{aligned} d(u_i) &= d_0 + d_1\,u_i \\ d(u_i)\,V_b &= R\,I_i + K_t\,\Omega_i \\ K_t\,I_i &= Q_0 + k_Q\,\Omega_i^{2} \end{aligned}</div>
+      <p class="notations">Le régime établi <span class="m">\Omega_{\mathrm{ss},i}</span> est la racine positive de l'équation du second degré qui en découle :</p>
+      <div class="formule">\frac{R\,k_Q}{K_t}\,\Omega_{\mathrm{ss},i}^{2} + K_t\,\Omega_{\mathrm{ss},i} + \frac{R\,Q_0}{K_t} - d(u_i)\,V_b = 0</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">d_0,\ d_1</span></td><td>{{n:modele.d0_rapport_cyclique.v:f3}} ; {{n:modele.d1_rapport_cyclique.v:f3}}</td><td>213 paliers PWM du 21/10</td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">R</span></td><td>{{n:modele.R_moteur_eff.v:f2}} Ω (plage {{n:modele.R_moteur_eff.p.0:f2}}–{{n:modele.R_moteur_eff.p.1:f2}})</td><td>59 mΩ du moteur + contrôleur et fils, via τ<sub>m</sub></td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">K_t</span></td><td>{{n:modele.Kt_moteur.v:e4}} N·m/A</td><td>1/KV, KV = 1 900 tr/min/V</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td><span class="m">Q_0</span></td><td>{{n:modele.Q0_moteur.v:f3}} N·m ; recalculé <mark class="ident">{{n:banc.recalcul.2.mesure:f4}}</mark></td><td>escalier du 28/10, courant de l'alimentation</td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">k_Q</span></td><td>{{n:modele.kQ_haut.v:e3}} ; recalculé <mark class="ident">{{n:banc.recalcul.1.mesure:e3}}</mark></td><td>idem, <span class="m">K_t I = Q_0 + k_Q \Omega^2</span></td><td><span class="src banc">banc</span></td></tr>
+      </tbody></table>
+    </div>
+    <figure class="sm-graphe"><div id="g-regime"></div><div id="g-couple" style="margin-top:10px"></div><figcaption>En haut : régime établi mesuré à {{n:banc.regime.V:f1}} V (points ; creux : alimentation en limite de courant) et racine de l'équation ci-contre avec les constantes du simulateur (trait). En bas : couple <span class="m">K_t I_{\mathrm{alim}}/u</span> mesuré et <span class="m">Q_0 + k_Q \Omega^2</span>.<span class="source">Banc de poussée, paliers du 28/10 ; régime établi calculé par le modèle du simulateur.</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-dynamique">
+    <div class="sm-texte">
+      <h3>Dynamique du moteur : un premier ordre retardé ; le simulateur retient τ<sub>m</sub> = {{n:modele.tau_moteur.v:ms0}} ms</h3>
+      <p class="notations"><span class="m">\tau_m</span> constante de temps du moteur (s) ; <span class="m">t_m</span> retard entre la commande et le régime (s) :</p>
+      <div class="formule">\dot\Omega_i(t) = \frac{\Omega_{\mathrm{ss}}\big(u_i(t - t_m),\, V_b(t)\big) - \Omega_i(t)}{\tau_m}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">\tau_m</span></td><td>{{n:modele.tau_moteur.v:ms0}} ms (plage {{n:modele.tau_moteur.p.0:ms0}}–{{n:modele.tau_moteur.p.1:ms0}}) ; médiane de 41 échelons <mark class="ident">{{n:banc.echelons.tau_med:ms1}} ms</mark></td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">t_m</span></td><td>{{n:modele.retard_moteur.v:ms0}} ms (plage {{n:modele.retard_moteur.p.0:ms0}}–{{n:modele.retard_moteur.p.1:ms0}}) ; médiane <mark class="ident">{{n:banc.echelons.td_med:ms1}} ms</mark></td><td><span class="src banc">banc</span></td></tr>
+      </tbody></table>
+      <p class="sm-source">Ajustement de <span class="m">\Omega(t) = \Omega_1 + (\Omega_0 - \Omega_1)\,e^{-(t - t_0 - t_m)/\tau_m}</span> sur la télémétrie du régime (sans le filtre de la jauge), 41 échelons entre gaz non nuls du 29/10. Les grands échelons sont plus lents (τ<sub>m</sub> de 34 à 44 ms).</p>
+    </div>
+    <figure class="sm-graphe"><div id="g-echelon"></div><div id="g-taus" style="margin-top:10px"></div><figcaption>En haut : un échelon de 30 à 45 %, régime mesuré (points) et premier ordre retardé ajusté (trait). En bas : τ<sub>m</sub> des 41 échelons, valeur du simulateur en bleu.<span class="source">Banc de poussée, échelons du 29/10 ; mesures brutes publiées avec le code.</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-coax">
+    <div class="sm-texte">
+      <h3>Rotor coaxial et écoulement : non mesurés au banc, donc des plages larges</h3>
+      <p class="notations"><span class="m">s_{\mathrm{h}} = -1,\ s_{\mathrm{b}} = +1</span> sens de rotation des hélices ; <span class="m">\kappa_{Q,i}</span> facteur coaxial du couple ; <span class="m">Q_i</span> couple de l'air sur l'hélice <span class="m">i</span> (N·m) ; <span class="m">\mathbf a</span> vecteur unitaire de l'axe du bloc moteur ; <span class="m">\mathbf M_{\mathrm{roulis}}</span> couple de roulis transmis au corps :</p>
+      <div class="formule">\begin{aligned} Q_i &= k_Q\,\kappa_{Q,i}\,\Omega_i^{2} \\ \mathbf M_{\mathrm{roulis}} &= -\big(s_{\mathrm{h}}\,Q_{\mathrm{h}} + s_{\mathrm{b}}\,Q_{\mathrm{b}}\big)\,\mathbf a \end{aligned}</div>
+      <p class="notations"><span class="m">v_{\mathrm{in}}</span> vitesse de l'air le long de <span class="m">\mathbf a</span> au pivot, positive en montée (m/s) ; <span class="m">k_p</span> pas effectif de l'hélice (m/rad) ; <span class="m">\rho</span> masse volumique de l'air ; <span class="m">A</span> aire du disque ; <span class="m">v_h</span> vitesse induite en vol stationnaire ; <span class="m">v_i(v_{\mathrm{in}})</span> vitesse induite de Leishman en descente :</p>
+      <div class="formule">\begin{aligned} f_{\mathrm{in},i} &= 1 - \frac{\Delta\lambda}{k_p\,\Omega_i} \\ \Delta\lambda &= \begin{cases} v_{\mathrm{in}} & \text{si } v_{\mathrm{in}} \ge 0 \\ v_{\mathrm{in}} + v_i(v_{\mathrm{in}}) - v_h & \text{si } v_{\mathrm{in}} < 0 \end{cases} \\ v_h &= \sqrt{\frac{T_{\mathrm{h}} + T_{\mathrm{b}}}{2\,\rho\,A}} \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">\kappa_{\mathrm{h}},\ \kappa_{\mathrm{b}}</span></td><td>{{n:modele.coax_poussee_haut.v:f2}} ; {{n:modele.coax_poussee_bas.v:f3}} (plage {{n:modele.coax_poussee_bas.p.0:f2}}–{{n:modele.coax_poussee_bas.p.1:f2}})</td><td>Coleman 1997 ; tranche de Froude</td><td><span class="src litt">littérature</span><span class="src calcul">calcul</span></td></tr>
+        <tr><td><span class="m">\kappa_{Q,\mathrm{b}}</span></td><td>{{n:modele.coax_couple_bas.v:f2}} (plage {{n:modele.coax_couple_bas.p.0:f2}}–{{n:modele.coax_couple_bas.p.1:f2}})</td><td>Froude 0,91 + récupération du tourbillon</td><td><span class="src estim">estimation</span></td></tr>
+        <tr><td><span class="m">K_{\mathrm{obs}}</span></td><td>{{n:modele.K_obstruction.v:f2}} (plage {{n:modele.K_obstruction.p.0:f2}}–{{n:modele.K_obstruction.p.1:f2}})</td><td>cage du banc : −1 à −3,6 %</td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">k_p</span></td><td>{{n:modele.kp_avance.v:f4}} m/rad</td><td>pas effectif 123 mm/tr (nominal 118)</td><td><span class="src banc">pendule</span></td></tr>
+        <tr><td>bruit de poussée</td><td>± {{n:modele.vrs_bruit.v:pct0}} % au cœur de l'anneau, corrélé sur {{n:modele.vrs_bruit_tau.v:f2}} s</td><td>Leishman ; Johnson 2005</td><td><span class="src litt">littérature</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sm-graphe sm-note"><p>Le banc ne portait qu'une hélice. Les facteurs coaxiaux viennent de la littérature et d'un calcul de quantité de mouvement ; ils sont tirés dans leur plage à chaque épisode, et la batterie U-modèle les décale ensemble. En descente axiale rapide, la poussée chute et devient bruitée : les descentes du problème (6 à 30 m/s) tombent dans cette plage.</p></div>
+  </article>
+
+  <article class="sous-modele" id="sm-servo">
+    <div class="sm-texte">
+      <h3>Servo du cardan : la forme du simulateur suit la mesure à {{n:banc.servo.rms_sim_deg:f2}}° près</h3>
+      <p class="notations">Identification au pendule : <span class="m">\varphi</span> angle de l'arbre du servo (rad), <span class="m">\varphi_c</span> sa consigne, <span class="m">t_d</span> retard de la consigne à la position lue, <span class="m">\omega_s</span> pulsation et <span class="m">\zeta</span> amortissement de la boucle interne, <span class="m">A</span> accélération maximale, <span class="m">v_{\max}</span> vitesse maximale :</p>
+      <div class="formule">\ddot\varphi = \mathrm{sat}_{A}\!\Big(\omega_s^{2}\,\big(\varphi_c(t - t_d) - \varphi\big) - 2\,\zeta\,\omega_s\,\dot\varphi\Big), \qquad |\dot\varphi| \le v_{\max}</div>
+      <p class="notations">Simulateur, pour chaque axe du cardan : <span class="m">\delta</span> angle (rad), <span class="m">\delta_c</span> consigne, <span class="m">t_s</span> retard du bus, <span class="m">\tau_s</span> premier ordre équivalent, <span class="m">k_v</span> gain de vitesse, <span class="m">\dot\delta_{\max}</span> et <span class="m">\ddot\delta_{\max}</span> bornes :</p>
+      <div class="formule">\begin{aligned} \dot\delta_d &= \mathrm{sat}_{\dot\delta_{\max}}\!\Big(\frac{\delta_c(t - t_s) - \delta}{\tau_s}\Big) \\ \ddot\delta &= \mathrm{sat}_{\ddot\delta_{\max}}\!\big(k_v\,(\dot\delta_d - \dot\delta)\big) \\ |\delta_c| &\le 15^\circ, \qquad |\delta| \le 19^\circ\ (\text{butée}) \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">t_s</span></td><td>{{n:modele.servo_retard.v:ms0}} ms ; identifié <mark class="ident">{{n:banc.servo.constantes.t_d_tete:ms1}} ms</mark> de la commande à la tête</td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">\tau_s</span></td><td>{{n:modele.servo_tau.v:ms0}} ms ; identifié <span class="m">2\zeta/\omega_s</span> = <mark class="ident">{{n:banc.servo.constantes.tau_equivalent:ms1}} ms</mark> (ζ = <mark class="ident">{{n:banc.servo.constantes.zeta:f2}}</mark>)</td><td><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">\dot\delta_{\max}</span></td><td>{{n:modele.servo_vitesse_max.v:deg0}} °/s au cardan ; arbre identifié <mark class="ident">{{n:banc.servo.constantes.v_max:f1}} rad/s</mark> en charge</td><td><span class="src fiche">fiche</span><span class="src banc">banc</span></td></tr>
+        <tr><td><span class="m">\ddot\delta_{\max},\ k_v</span></td><td>{{n:modele.servo_acc_max.v:f0}} rad/s² ; {{n:modele.servo_kv.v:f0}} s⁻¹</td><td><span class="src estim">estimation</span></td></tr>
+        <tr><td>quantification, jeu</td><td>{{n:modele.servo_quantum.v:deg2}}° ; jeu de {{n:modele.servo_jeu.v:deg2}}°, d'où un désalignement tiré dans ± la moitié à chaque épisode</td><td><span class="src fiche">fiche</span><span class="src estim">estimation</span></td></tr>
+      </tbody></table>
+    </div>
+    <figure class="sm-graphe"><div id="g-servo"></div><figcaption>Six secondes de l'essai aléatoire du 14/11 (194 consignes, moteur tournant) : consigne, position lue, modèle identifié et forme du simulateur, ses constantes ramenées à l'arbre par la biellette (rapport 0,682). Le modèle identifié complet (second ordre saturé retardé, ajusté sur 20 à 45 s d'essai) suit la mesure à 0,38° rms : c'est le chiffre de l'affiche ; l'écart donné dans le titre est celui de la forme simplifiée du simulateur sur l'extrait montré.<span class="source">Pendule, essai aléatoire du servo du 14/11 ; journal publié avec le code.</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-batterie">
+    <div class="sm-texte">
+      <h3>Batterie : la tension chute avec le courant, donc la poussée maximale baisse pendant le vol</h3>
+      <p class="notations"><span class="m">\mathrm{SoC}</span> état de charge (0 à 1) ; <span class="m">\mathrm{OCV}(\mathrm{SoC})</span> tension à vide d'une cellule (table) ; <span class="m">n_c</span> nombre de cellules ; <span class="m">R_{\mathrm{int}}</span> résistance interne ; <span class="m">I_b</span> courant de la batterie ; <span class="m">I_{\mathrm{av}}</span> courant de l'avionique ; <span class="m">C</span> capacité (A·h) :</p>
+      <div class="formule">\begin{aligned} V_b &= n_c\,\mathrm{OCV}(\mathrm{SoC}) - R_{\mathrm{int}}\,I_b \\ I_b &= \frac{\sum_{i} \big(R\,I_i^{2} + K_t\,\Omega_i\,I_i\big)}{V_b} + I_{\mathrm{av}} \\ \frac{\mathrm{d}\,\mathrm{SoC}}{\mathrm{d}t} &= -\frac{I_b}{3600\,C} \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">n_c,\ C</span></td><td>{{n:modele.n_cellules.v:f0}} ; {{n:modele.capacite.v:f1}} A·h (Tattu R-Line 1300 6S)</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td><span class="m">R_{\mathrm{int}}</span></td><td>{{n:modele.r_interne.v:ms0}} mΩ (plage {{n:modele.r_interne.p.0:ms0}}–{{n:modele.r_interne.p.1:ms0}})</td><td><span class="src estim">estimation</span></td></tr>
+        <tr><td><span class="m">I_{\mathrm{av}}</span></td><td>{{n:modele.courant_avionique.v:f1}} A</td><td><span class="src estim">estimation</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sm-graphe sm-note"><p>Non mesurée : la batterie de la fusée n'a pas encore volé. Conséquence calculée : poussée sur poids de 2,31 batterie pleine, 1,98 à mi-charge, 1,87 batterie basse ; l'état de charge initial est tiré entre 0,6 et 1.</p></div>
+  </article>
+
+  <article class="sous-modele" id="sm-capteurs">
+    <div class="sm-texte">
+      <h3>Capteurs : chaque mesure est bruitée, biaisée et retardée comme celle du composant acheté</h3>
+      <p class="notations">Pour la voie <span class="m">k</span> : <span class="m">h_k</span> la grandeur mesurée, <span class="m">t_k</span> son retard, <span class="m">b_k</span> un biais tiré au début de l'épisode, <span class="m">n_k</span> un bruit gaussien d'écart-type <span class="m">\sigma_k</span> :</p>
+      <div class="formule">z_k(t) = h_k\big(x(t - t_k)\big) + b_k + n_k(t), \qquad n_k \sim \mathcal N(0, \sigma_k^{2})</div>
+      <div class="tab"><table class="valeurs capteurs"><thead><tr><th>Capteur</th><th>Écart-type σ<sub>k</sub></th><th>Biais, retard, cadence</th><th></th></tr></thead><tbody>
+        <tr><td>Gyromètre ICM-42688-P</td><td>{{n:modele.bruit_gyro.v:f3}} rad/s</td><td>biais {{n:modele.biais_gyro.v:f3}} rad/s ; 100 Hz</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td>Accéléromètre</td><td>{{n:modele.bruit_acc.v:f2}} m/s²</td><td>biais {{n:modele.biais_acc.v:f1}} m/s²</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td>Attitude du BNO085</td><td>{{n:modele.bruit_attitude.v:deg1}}°</td><td>fusion interne</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td>Baromètre BMP390</td><td>{{n:modele.bruit_baro.v:f2}} m</td><td>dérive {{n:modele.derive_baro.v:f1}} m ; 20 ms</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td>GPS u-blox M10</td><td>{{n:modele.bruit_gps_h.v:f1}} m horizontal, {{n:modele.bruit_gps_v.v:f1}} m vertical, {{n:modele.bruit_gps_vit.v:f2}} m/s</td><td>{{n:modele.retard_gps.v:ms0}} ms ; {{n:modele.periode_gps.v:ms0}} ms entre deux mesures</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td>Télémètre laser MTF-01</td><td>{{n:modele.bruit_telemetre.v:f2}} m</td><td>portée {{n:modele.portee_telemetre.v:f0}} m, inclinaison &lt; 30°</td><td><span class="src fiche">fiche</span></td></tr>
+        <tr><td>Flux optique MTF-01</td><td>{{n:modele.bruit_flux.v:f2}} m/s</td><td>{{n:modele.retard_flux.v:ms0}} ms</td><td><span class="src estim">estimation</span></td></tr>
+        <tr><td>Codeurs du cardan</td><td>{{n:modele.servo_quantum.v:deg2}}°</td><td>quantification</td><td><span class="src fiche">fiche</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="sm-graphe sm-note"><p>Un seul filtre de Kalman étendu, porté tel quel dans le firmware, reçoit ces mesures pour toutes les méthodes. Retirer le télémètre (batterie U-capteurs) coûte plus que changer de contrôleur : voir « Pourquoi pas 100 % ».</p></div>
+  </article>
+
+  <article class="sous-modele" id="sm-aero">
+    <div class="sm-texte">
+      <h3>Aérodynamique : stable en montée, instable en descente</h3>
+      <p class="notations"><span class="m">\mathbf v_{\perp,k}</span> vitesse de l'air perpendiculaire à l'axe au centre de la bande <span class="m">k</span>, rotation comprise ; <span class="m">D_k L_k</span> surface latérale de la bande ; <span class="m">C_{d,\perp}</span> coefficient de traînée transverse ; <span class="m">A_{\mathrm{ref}}</span> aire de référence ; <span class="m">C_{N\alpha,j}</span> gradient de portance du composant <span class="m">j</span> (nez, transition, culot) placé en <span class="m">z_j</span> ; <span class="m">c_{\mathrm{ram}}</span> coefficient de l'air ingéré ; <span class="m">\mathbf v_r</span> vitesse de l'air au point <span class="m">z_{\mathrm{ram}}</span> ; <span class="m">T</span> poussée totale ; <span class="m">m</span> masse ; <span class="m">g</span> pesanteur :</p>
+      <div class="formule">\begin{aligned} \mathbf F_k &= -\tfrac{1}{2}\,\rho\,C_{d,\perp}\,D_k L_k\,\|\mathbf v_{\perp,k}\|\,\mathbf v_{\perp,k} \qquad (k = 1, \dots, 24) \\ \mathbf F_j &= -\tfrac{1}{2}\,\rho\,A_{\mathrm{ref}}\,C_{N\alpha,j}\,\|\mathbf v\|\,\mathbf v_{\perp}(z_j) \\ \mathbf F_{\mathrm{ram}} &= -c_{\mathrm{ram}}\,\sqrt{T\,m\,g}\,\big(\mathbf v_r - (\mathbf v_r \cdot \mathbf a)\,\mathbf a\big) \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">C_{d,\perp}</span></td><td>{{n:modele.cd_transverse.v:f1}} (plage {{n:modele.cd_transverse.p.0:f1}}–{{n:modele.cd_transverse.p.1:f1}})</td><td>cylindre transverse, Re ≈ 10⁵</td><td><span class="src litt">littérature</span></td></tr>
+        <tr><td>traînée axiale</td><td>{{n:modele.cd_axial.v:f1}} en montée, {{n:modele.cd_axial_descente.v:f1}} en descente</td><td>Hoerner, ch. 3 et 13</td><td><span class="src estim">estimation</span></td></tr>
+        <tr><td><span class="m">C_{N\alpha}</span> des ailerons</td><td>{{n:modele.aileron_cna.v:f2}} rad⁻¹</td><td>Barrowman, marge +0,27 calibre en montée, −4,36 en descente</td><td><span class="src litt">littérature</span></td></tr>
+        <tr><td><span class="m">c_{\mathrm{ram}},\ z_{\mathrm{ram}}</span></td><td>{{n:modele.c_ram.v:f3}} s/m ; {{n:modele.z_ram.v:f2}} m (plage {{n:modele.z_ram.p.0:f2}}–{{n:modele.z_ram.p.1:f2}})</td><td>débit d'air ∝ √T</td><td><span class="src calcul">calcul</span><span class="src estim">estimation</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sm-graphe sm-note"><p>La traînée de l'air ingéré, appliquée sous le CdG, couple translation et attitude : la linéarisation du vol stationnaire a une paire de pôles réels à +1,97 s<sup>−1</sup>. La commande la stabilise sans difficulté, mais aucune méthode ne peut se permettre de lâcher le cardan.</p></div>
+  </article>
+
+  <h3>Vidéos du banc</h3>
+  <p>Deux prises du pendule réel : elles montrent le banc et son mouvement, pas un vol de la fusée. Les extraits sont sans son.</p>
+  <div class="videos" id="videos">
+    <figure>
+      <video controls preload="none" playsinline poster="media/pendule-essai.jpg" aria-labelledby="video-pendule-essai">
+        <source src="media/pendule-essai.mp4" type="video/mp4">
+        <a href="media/pendule-essai.mp4">Télécharger la vidéo de l'essai</a>
+      </video>
+      <figcaption id="video-pendule-essai"><b>Le pendule en mouvement.</b> Le bras s'incline puis revient vers la verticale lors d'un essai au banc.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="none" playsinline poster="media/pendule-tete.jpg" aria-labelledby="video-pendule-tete">
+        <source src="media/pendule-tete.mp4" type="video/mp4">
+        <a href="media/pendule-tete.mp4">Télécharger la vidéo de la tête orientable</a>
+      </video>
+      <figcaption id="video-pendule-tete"><b>La tête orientable en gros plan.</b> L'hélice et sa cage basculent par rapport au bras du pendule.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="realite" class="large">
+  <h2>Le modèle colle-t-il à la réalité&nbsp;? Sur des lâchers jamais vus, la période est prédite à {{n:validation.chiffres.per_max:f1}} % près</h2>
+  <p style="max-width:var(--texte)">La fusée n'a pas encore volé : on ne peut pas encore comparer un vol mesuré à un vol simulé. Ce qui se compare, ce sont ses actionneurs et le pendule du banc, qui porte le même moteur, la même hélice et un servo du même firmware. Deux réalités sont à distinguer :</p>
+  <dl class="deux-realites">
+    <dt>Réalité mesurée</dt><dd>des capteurs physiques (jauge, télémétrie du contrôleur électronique de vitesse, codeurs) ont enregistré ce que fait le vrai matériel ; on rejoue les mêmes entrées dans le modèle et on compare.</dd>
+    <dt>Réalité numérique</dt><dd>le simulateur est vérifié contre la physique qu'il prétend résoudre (chute libre, conservation de l'énergie, pôles) : cela prouve qu'il intègre juste ses équations, pas que ses équations sont justes.</dd>
+  </dl>
+  <div class="code-couleurs" aria-label="Code des couleurs de la section">
+    <span><i class="pt-mesure"></i>mesuré au banc</span>
+    <span><i class="tr-modele"></i>simulé (modèle identifié, entrées mesurées)</span>
+  </div>
+
+  <h3>Lâchers libres du bras : la période et l'amortissement d'essais que le modèle n'a jamais vus</h3>
+  <p style="max-width:var(--texte)">Le 14/11, moteur coupé et tête tenue dans l'axe, le bras du pendule a été lâché {{n:validation.lachers.n_trains:f0}} fois depuis des angles de 11° à 141° (trois séries : petit, moyen, grand). Le modèle du bras (gravité, frottement visqueux, sec et aérodynamique) est ajusté sur deux séries, puis prédit la troisième, qu'il n'a jamais vue : chaque oscillation part du premier extrême mesuré et se déroule seule jusqu'à l'arrêt.</p>
+  <p class="notations" style="max-width:var(--texte)"><span class="m">\alpha</span> angle depuis la position pendante, <span class="m">\omega_0</span> pulsation propre, <span class="m">\beta</span>, <span class="m">\gamma</span>, <span class="m">\kappa_a</span> frottements visqueux, sec et aérodynamique divisés par l'inertie, <span class="m">\varepsilon</span> = 0,005 rad/s :</p>
+  <div class="formule" style="max-width:var(--texte)">\begin{aligned} \ddot\alpha &= -\omega_0^{2}\sin(\alpha - \alpha_{\mathrm{eq}}) - \beta\,\dot\alpha - \gamma\tanh(\dot\alpha/\varepsilon) - \kappa_a\,\dot\alpha\lvert\dot\alpha\rvert \\ \omega_0^{2} &= \id{ {{n:validation.lachers.params_publies.w02:tf2}} }\ \mathrm{s^{-2}}\ \text{(ajusté sur les trois séries)} \end{aligned}</div>
+  <div class="trois-graphes">
+    <figure class="sm-graphe"><div id="g-lacher-petit"></div></figure>
+    <figure class="sm-graphe"><div id="g-lacher-moyen"></div></figure>
+    <figure class="sm-graphe"><div id="g-lacher-grand"></div></figure>
+  </div>
+  <div class="tab"><table class="recalcul" id="tab-lachers"><thead><tr><th>Série</th><th class="n">Oscillations</th><th class="n">Amplitude au lâcher</th><th class="n">Erreur rms, ajusté sur tout</th><th class="n">Erreur rms, jamais vu</th><th class="n">rapportée à l'amplitude</th><th class="n">Écart de période</th><th class="n">Écart d'amplitude à 10 s</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Erreurs médianes par oscillation (validation croisée : ajusté sur les deux autres séries). L'erreur rms en degrés croît avec l'amplitude, mais reste près de {{n:validation.chiffres.rel_petit:f0}} à {{n:validation.chiffres.rel_grand:f0}} % de l'amplitude ; une bonne part vient d'un léger glissement de phase accumulé sur 20 à 40 s d'oscillation (écart de période d'au plus {{n:validation.chiffres.per_max:f1}} %), l'amplitude après 10 s restant juste à quelques pour cent près. Données : journaux du codeur du pendule à 500 Hz, publiés avec le code ; la validation croisée se recalcule depuis le dépôt.</p>
+
+  <h3>Journaux d'essais en boucle fermée : le modèle prédit le bras à {{n:validation.chiffres.pred_nmpc_05:f1}}° près à 0,5 s, contre {{n:validation.chiffres.pred_nmpc_05_naif:f0}}° pour une extrapolation</h3>
+  <p style="max-width:var(--texte)">Sur des essais que l'identification n'a pas utilisés (la commande prédictive du 15/11 qui redresse le pendule, la politique apprise du 14/11 au soir), on part de l'état mesuré, on impose l'angle de tête et le gaz réellement envoyés, et le modèle identifié prédit seul l'angle du bras. On ne garde que les départs où le bras bouge de plus de 2° pendant l'horizon. Référence naïve : prolonger la vitesse mesurée.</p>
+  <figure class="large"><div class="panneau"><div id="g-prediction"></div></div>
+    <figcaption><strong>Six secondes du journal de la commande prédictive (redressement et passage par le haut) : la mesure (points) et une prédiction de 1 s lancée toutes les 0,5 s depuis l'état mesuré (traits).</strong> Près de la position haute, instable, de petites erreurs d'état initial grossissent vite : la prédiction à 1 s s'y dégrade, ce qui est attendu d'un système instable, et c'est pourquoi la commande se recalcule en boucle. Les prédictions qui retombent toutes du même côté révèlent aussi un écart systématique du modèle du 14/11, que l'identification suivante du pendule a attribué au levier de la tête et au frottement du pivot.<span class="source">Journal de l'essai en boucle fermée du 15/11 (commande prédictive, moteur en poussée), publié avec le code ; prédictions recalculées depuis le dépôt.</span></figcaption></figure>
+  <div class="tab"><table class="recalcul" id="tab-predictions"><thead><tr><th>Journal</th><th class="n">Horizon</th><th class="n">Départs retenus</th><th class="n">Le bras bouge de</th><th class="n">Erreur médiane du modèle</th><th class="n">90ᵉ centile</th><th class="n">Extrapolation naïve</th><th class="n">Modèle meilleur</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>Toutes les comparaisons mesuré contre simulé</h3>
+  <div class="tab"><table class="recalcul" id="tab-bilan"><thead><tr><th>Grandeur</th><th>Mesuré (banc)</th><th>Simulé</th><th class="n">Écart</th><th>Où</th></tr></thead><tbody></tbody></table></div>
+  <h3>Réalité numérique : le simulateur résout bien ses propres équations</h3>
+  <div class="tab"><table class="recalcul" id="tab-numerique"><thead><tr><th>Vérification</th><th class="n">Résultat</th><th>Test</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Ce qui n'est pas encore validé contre une mesure : le rotor coaxial (le banc n'avait qu'une hélice), l'aérodynamique du fuselage, la batterie 6S en vol et le vol complet de la fusée. Ces termes sont tirés dans des plages larges, et la batterie U-modèle les décale ensemble.</p>
+</section>
+
+<section id="demonstrateur">
+  <h2>Le démonstrateur embarque la politique telle quelle ; il n'a pas encore volé</h2>
+  <p>Le firmware de vol (ESP32-S3, PlatformIO) porte ligne à ligne l'estimateur de Kalman et embarque le réseau 28-48-48-3, exporté en C depuis l'entraînement et copié tel quel. Sur 34 épisodes du simulateur rejoués en boucle (39 879 pas à 100 Hz), l'écart maximal entre les commandes du firmware et celles de Python est de 8,3·10<sup>−6</sup> (seuil 10<sup>−4</sup>). Rien n'est encore flashé : le matériel a été commandé en novembre.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Fonction</th><th>Composant</th></tr></thead>
+    <tbody>
+      <tr><td>propulsion</td><td>2 moteurs EMAX ECO II 2207 1900KV coaxiaux contrarotatifs, hélices Gemfan 51466, contrôleur électronique de vitesse T-Motor F55A PRO II</td></tr>
+      <tr><td>cardan</td><td>2 axes, 2 servos Feetech STS3032 sur bus série, biellettes</td></tr>
+      <tr><td>énergie</td><td>LiPo 6S 1300 mAh</td></tr>
+      <tr><td>calcul</td><td>ESP32-S3 (boucle de commande à 100 Hz, journal microSD 442 octets par pas)</td></tr>
+      <tr><td>capteurs</td><td>centrales inertielles BNO085 et ICM-42688-P, baromètre BMP390, GPS u-blox M10, flux optique et télémètre MicoAir MTF-01</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="verification">
+  <h2>Chaque chiffre se vérifie : tests, résultats publiés reproduits, épisodes appariés</h2>
+  <ul>
+    <li><strong>{{n_tests}} tests</strong> (<code>make tests</code> ; {{n_tests_rapides}} rapides : <code>pytest -m "not lent"</code>) : chute libre, équilibre, énergie, pôles, estimateur, MPC, apprentissage, données du banc, latence, étage (Tsiolkovski, bornes).</li>
+    <li><strong>Résultats publiés reproduits</strong> : Açıkmeşe &amp; Ploen 2007 (ergols : 399,5 kg publiés, 398,9 kg ici) ; Lee &amp; Lee 2023 (247,4 kg, 247,0 kg ici en 3 DDL) ; le contrôleur DR/DV de Gaudet et al. 2020 sur 10 000 épisodes (279 ± 14 kg publiés, 241 ± 15 kg ici, écart expliqué par un paramètre non publié).</li>
+    <li><strong>Épisodes appariés</strong> : 1 000 par batterie et par méthode, graine de test 20261203 + indice, batteries non vues figées avant l'entraînement ; IC de Wilson à 95 % ; McNemar exact sur les paires ; 3 graines d'entraînement ({{V_graines}} % sur V).</li>
+    <li><strong>Simulateur action-réponse</strong> plutôt que des journaux : chaque méthode est jouée dans le même simulateur, dont les paramètres viennent de la CAO et du banc ; U-modèle teste un modèle faux.</li>
+    <li><strong>Traces de cette page</strong> : rejouées avec les mêmes contrôleurs sur les mêmes épisodes ; {{coherence}}</li>
+  </ul>
+  <details class="exigences" id="exigences"><summary>Exigences du cours (page des projets IFT6162) et où les trouver sur cette page</summary>
+    <div class="tab"><table class="recalcul">
+      <thead><tr><th>Exigence</th><th>Où</th></tr></thead>
+      <tbody>
+        <tr><td>Un vrai système, tiré de la littérature, avec un modèle ou des données et des chiffres de référence ; pas de jouet Gym ou MuJoCo</td><td><a href="#engin">L'engin</a> (CAO réelle), <a href="#origines">D'où viennent les chiffres</a>, <a href="#banc">Banc réel</a>, <a href="#realite">Mesuré contre simulé</a>, <a href="#etage">Étage réutilisable</a> (Lee &amp; Lee 2023, Carradori 2024), <a href="#verification">résultats publiés reproduits</a></td></tr>
+        <tr><td>Formulation : ce que la politique observe, ce qu'elle change et quand, comment l'action change l'état et l'information, objectif sur l'horizon, contraintes</td><td><a href="#probleme">Le problème</a> (schéma du système, état, observation, commande et cadence, perturbations, contraintes, objectif), <a href="#dynamique">La dynamique complète</a></td></tr>
+        <tr><td>Pourquoi décider pas à pas, sans horizon, raterait quelque chose</td><td><a href="#probleme">Le problème</a>, <a href="#horizon">Horizon</a> (curseur : le MPC myope à 0,4 s)</td></tr>
+        <tr><td>Référence : contrôleur publié, PID, règle ou politique myope, mêmes observations et contraintes ; borne a posteriori</td><td><a href="#methode">La méthode</a>, <a href="#resultats">Résultats</a> (PID, LQR, ZEM/ZEV sur chaque graphique), <a href="#pourquoi">Pourquoi pas 100 %</a> (oracle qui connaît l'avenir)</td></tr>
+        <tr><td>L'apprentissage change les décisions, évalué sur des trajectoires complètes</td><td><a href="#vols">Rejouer un vol</a>, <a href="#resultats">Résultats</a>, <a href="#calcul">Calcul embarqué</a></td></tr>
+        <tr><td>Chiffres dignes de confiance : unités, cas limites, résultat reproduit ; coût sur l'horizon et violations de contraintes sur des conditions non vues</td><td><a href="#verification">Vérification</a>, <a href="#resultats">Résultats</a> (boutons « Coût J » et « Vols avec violation », batteries non vues)</td></tr>
+        <tr><td>Simulateur justifié pour les actions jamais prises dans les journaux, hypothèses explicites</td><td><a href="#dynamique">La dynamique complète</a> (hypothèses), <a href="#realite">Le modèle colle-t-il à la réalité ?</a>, <a href="#limites">Limites</a></td></tr>
+        <tr><td>Site d'une page, au moins une figure interactive (perturbation, horizon ou poids du coût) sur les vrais résultats ; la référence à côté de la méthode ; comment les chiffres ont été vérifiés</td><td><a href="#horizon">Horizon</a>, <a href="#cardan">Cardan et vent</a>, <a href="#calcul">Retard de calcul</a>, <a href="#vols">Rejouer un vol</a> : traces enregistrées du simulateur ; <a href="#verification">Vérification</a></td></tr>
+        <tr><td>Publié depuis le dépôt, lié par le code QR de l'affiche</td><td><a href="#reproduire">Reproduire</a> (même adresse que le code QR de l'affiche)</td></tr>
+        <tr><td>Dépôt de code avec README et tests</td><td><a href="#reproduire">Reproduire</a>, <a href="#verification">{{n_tests}} tests</a></td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <h3 id="methode-travail">Méthode de travail</h3>
+  <p>Le code de ce dépôt a été écrit avec un assistant d'intelligence artificielle. La formulation du problème, les choix de modélisation, le protocole expérimental, la vérification des résultats et leur interprétation relèvent de l'auteur, qui en répond ligne par ligne. Les données du banc viennent d'essais réels sur ce banc.</p>
+</section>
+
+<section id="limites">
+  <h2>Limites</h2>
+  <ul>
+    <li>Tout est simulé : le MPC et le simulateur partagent la même famille d'équations (paramètres nominaux dans le MPC) ; U-modèle est le seul test de modèle faux. Le démonstrateur n'a pas encore volé.</li>
+    <li>Coût embarqué estimé, pas mesuré (FLOP comptés par XLA, débit supposé de l'ESP32-S3). Si la carte est deux fois plus lente, le MPC réduit tombe à {{V_mpc_N7}} % sur V.</li>
+    <li>31 grandeurs du simulateur viennent d'un jeu complémentaire (capteurs, vent, sol) ; le banc a une hélice isolée (pas coaxiale), sous 12 V au lieu de 6S, et un servo ST3025 au lieu du STS3032.</li>
+    <li>Hygiène vu / non vu : trois entorses documentées (horizon du MPC changé après un regard sur les batteries non vues, détection du choc au toucher, expert de l'étage v2) ; les deux versions sont rapportées.</li>
+    <li>Étage en modèle plan, sans aérodynamique fine ni ailerons. Réductions GPU non déterministes : ±1 à 2 points d'une relance à l'autre.</li>
+  </ul>
+</section>
+
+<section id="reproduire">
+  <h2>Reproduire</h2>
+  <p>Dépôt public : <a href="{{url_depot}}">{{url_depot}}</a> — code (Python/JAX), tests, paramètres sourcés, données brutes du banc, résultats par épisode, affiche et cette page (README en anglais, résumé en français ; licences MIT et CC BY 4.0). Les commandes ci-dessous s'y lancent.</p>
+  <div class="commandes-make">
+    <code>make figures</code><span>figures, tableaux et données de cette page depuis les résultats bruts (CPU, ≈ 2 min)</span>
+    <code>make tout</code><span>tout recalculer depuis zéro : campagnes, entraînements, évaluation (≈ 6–8 h sur RTX 5090)</span>
+    <code>make tests</code><span>{{n_tests}} tests (≈ 8 min sur GPU ; <code>make tests-rapides</code>  : CPU, ≈ 2 min)</span>
+    <code>make site</code><span>données de cette page seules ; <code>make tester-site</code> : test de bout en bout dans Chromium</span>
+    <code>make traces-site</code><span>traces 3D rejouées pour cette page (mêmes contrôleurs et mêmes épisodes, GPU, ≈ 50 min)</span>
+  </div>
+  <div class="qr"><img src="qr.png" alt="Code QR vers {{url_site}}" width="132" height="132"><span>Même adresse que le code QR de l'affiche :<br><a href="{{url_site}}">{{url_site}}</a></span></div>
+  <footer>Projet du cours IFT6162, Mila / Université de Montréal, automne 2026. Page statique, sans traqueur ni requête externe. three.js et KaTeX (licence MIT), polices Archivo et Source Serif 4 (SIL Open Font License), éclairage « Studio Small 09 » de Poly Haven (CC0), embarqués.</footer>
+</section>
+
+</main>
+
+<script src="vendor/three.min.js"></script>
+<script src="donnees/index.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/traductions.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/cas.js"></script>
+<script src="js/scene3d.js"></script>
+<script src="js/cao.js"></script>
+<script src="js/graphes.js"></script>
+<script src="js/vue2d.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/corps_libre.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+{
+ "geometrie": {
+  "r_bas": 0.08259999999999999,
+  "r_tube": 0.03270000000000001,
+  "z_bas": -0.088,
+  "z_transition_bas": 0.0985,
+  "z_transition_haut": 0.1665,
+  "z_nez_base": 0.3545,
+  "z_nez_pointe": 0.4865,
+  "L_nez": 0.132,
+  "L_totale": 0.5745
+ },
+ "z_cg_m": 0.14152,
+ "surfaces": {
+  "A_laterale_enveloppe_m2": 0.05809,
+  "A_laterale_matiere_m2": 0.03634,
+  "z_centre_A_laterale_m": 0.1234,
+  "A_un_aileron_m2": 0.00297,
+  "fraction_pleine_bas_moyenne": 0.458,
+  "A_frontale_m2": 0.02143
+ },
+ "ailerons_barrowman": {
+  "s": 0.06739999999999999,
+  "cr": 0.062,
+  "ct": 0.025999999999999995,
+  "lm": 0.07549013180542208,
+  "cna_ailerons_seuls": 0.6689812000487285,
+  "K_interference": 1.5506666666666669
+ },
+ "barrowman": {
+  "montee_nez_en_avant": {
+   "composantes": [
+    [
+     "nez (ogive Ø65)",
+     0.313,
+     0.425
+    ],
+    [
+     "transition Ø65->Ø164",
+     1.687,
+     0.1276
+    ],
+    [
+     "3 ailerons",
+     1.037,
+     -0.0521
+    ]
+   ],
+   "C_N_alpha_total_par_rad": 3.037,
+   "z_cp_m": 0.0969,
+   "marge_statique_calibres": 0.27,
+   "statiquement_stable": true,
+   "C_m_alpha_ref_dref_par_rad": 0.82,
+   "somme_CNa_dz_m": -0.1355,
+   "somme_CNa_dz2_m2": 0.06439
+  },
+  "descente_culot_en_avant": {
+   "composantes": [
+    [
+     "culot ouvert Ø164 (« nez » plat)",
+     2.0,
+     -0.088
+    ],
+    [
+     "rétreint Ø164->Ø65",
+     -1.687,
+     0.1276
+    ],
+    [
+     "nez (rétreint Ø65->0)",
+     -0.313,
+     0.4205
+    ],
+    [
+     "3 ailerons",
+     1.037,
+     -0.0753
+    ]
+   ],
+   "C_N_alpha_total_par_rad": 1.037,
+   "z_cp_m": -0.5795,
+   "marge_statique_calibres": -4.36,
+   "statiquement_stable": false,
+   "C_m_alpha_ref_dref_par_rad": -4.527,
+   "somme_CNa_dz_m": -0.7479,
+   "somme_CNa_dz2_m2": 0.17885
+  }
+ },
+ "reference": {
+  "d_ref_m": 0.1652,
+  "A_ref_m2": 0.02143
+ },
+ "trainee": {
+  "axiale_CD_ref_Aref": {
+   "montee": 0.9,
+   "descente_culot": 1.1,
+   "plage": [
+    0.6,
+    1.4
+   ],
+   "source": "estimation : corps court L/d ≈ 3.5, culot ouvert Ø164, coques ajourées ~54 % (traînée de culot + de frottement + interne ; Hoerner, Fluid-Dynamic Drag ch. 3 et 13)"
+  },
+  "transverse_Cd_cylindre": {
+   "valeur": 1.0,
+   "plage": [
+    0.7,
+    1.2
+   ],
+   "surface": "A_laterale_enveloppe",
+   "note": "cylindre en écoulement transversal Re ~ 1e5 (Cd 1,0-1,2) ; partie basse ajourée et pleine d'hélices/moteurs -> 0,7-1,0",
+   "z_application_m": 0.1234
+  },
+  "ailerons_CD0": 0.02,
+  "quantite_de_mouvement": {
+   "mdot_vol_kg_s": 0.317,
+   "modele": "F_perp = −k_md · v_perp,air (corps), k_md ≈ ṁ = ρ A v_i ∝ sqrt(T) ; appliquée près du plan des hélices / admission (z ≈ 0..0,10 m)",
+   "k_md_vol_N_s_m": 0.317,
+   "plage": [
+    0.159,
+    0.381
+   ],
+   "source": "quantité de mouvement (ram drag), cf. Martin & Salaün 2010 (ICRA) « rotor drag » ; ordre de grandeur, à identifier"
+  }
+ },
+ "amortissement_tangage": {
+  "V_m_s": [
+   0.0,
+   5.0,
+   10.0,
+   20.0
+  ],
+  "c_barrowman_Nms_rad": [
+   0.0,
+   0.00423,
+   0.00845,
+   0.01691
+  ],
+  "c_quantite_mouvement_Nms_rad": 0.00266,
+  "k_rotation_quadratique_Nms2_rad2": 0.000181,
+  "modele": "M_q = −(½ρ V A_ref Σ|C_Nα,i|(z_i − z_cg)² + k_md (z_rot − z_cg)²) q − k_rot |q| q",
+  "temps_caracteristique_a_10m_s_s": 2.9
+ },
+ "comparaison_moments": {
+  "bras_de_levier_TVC_m": 0.1415,
+  "M_TVC_15deg_vol_stationnaire_Nm": 0.464,
+  "M_TVC_15deg_poussee_max_Nm": 0.918,
+  "incidence": [
+   {
+    "V": 5.0,
+    "alpha_deg": 5.0,
+    "M_montee_Nm": -0.004,
+    "M_descente_Nm": -0.021,
+    "ratio_descente_sur_TVC_vol": 0.05
+   },
+   {
+    "V": 5.0,
+    "alpha_deg": 10.0,
+    "M_montee_Nm": -0.008,
+    "M_descente_Nm": -0.043,
+    "ratio_descente_sur_TVC_vol": 0.09
+   },
+   {
+    "V": 5.0,
+    "alpha_deg": 20.0,
+    "M_montee_Nm": -0.016,
+    "M_descente_Nm": -0.086,
+    "ratio_descente_sur_TVC_vol": 0.18
+   },
+   {
+    "V": 10.0,
+    "alpha_deg": 5.0,
+    "M_montee_Nm": -0.016,
+    "M_descente_Nm": -0.086,
+    "ratio_descente_sur_TVC_vol": 0.18
+   },
+   {
+    "V": 10.0,
+    "alpha_deg": 10.0,
+    "M_montee_Nm": -0.031,
+    "M_descente_Nm": -0.171,
+    "ratio_descente_sur_TVC_vol": 0.37
+   },
+   {
+    "V": 10.0,
+    "alpha_deg": 20.0,
+    "M_montee_Nm": -0.062,
+    "M_descente_Nm": -0.343,
+    "ratio_descente_sur_TVC_vol": 0.74
+   },
+   {
+    "V": 15.0,
+    "alpha_deg": 5.0,
+    "M_montee_Nm": -0.035,
+    "M_descente_Nm": -0.193,
+    "ratio_descente_sur_TVC_vol": 0.42
+   },
+   {
+    "V": 15.0,
+    "alpha_deg": 10.0,
+    "M_montee_Nm": -0.07,
+    "M_descente_Nm": -0.386,
+    "ratio_descente_sur_TVC_vol": 0.83
+   },
+   {
+    "V": 15.0,
+    "alpha_deg": 20.0,
+    "M_montee_Nm": -0.14,
+    "M_descente_Nm": -0.771,
+    "ratio_descente_sur_TVC_vol": 1.66
+   },
+   {
+    "V": 20.0,
+    "alpha_deg": 5.0,
+    "M_montee_Nm": -0.062,
+    "M_descente_Nm": -0.343,
+    "ratio_descente_sur_TVC_vol": 0.74
+   },
+   {
+    "V": 20.0,
+    "alpha_deg": 10.0,
+    "M_montee_Nm": -0.124,
+    "M_descente_Nm": -0.685,
+    "ratio_descente_sur_TVC_vol": 1.48
+   },
+   {
+    "V": 20.0,
+    "alpha_deg": 20.0,
+    "M_montee_Nm": -0.248,
+    "M_descente_Nm": -1.371,
+    "ratio_descente_sur_TVC_vol": 2.95
+   }
+  ],
+  "vent_lateral": [
+   {
+    "V_vent": 2.0,
+    "F_transverse_N": 0.14,
+    "F_quantite_mvt_N": 0.63,
+    "M_au_cdg_Nm": -0.061,
+    "ratio_M_sur_TVC_vol": 0.13,
+    "inclinaison_equilibre_deg": 3.5
+   },
+   {
+    "V_vent": 5.0,
+    "F_transverse_N": 0.89,
+    "F_quantite_mvt_N": 1.58,
+    "M_au_cdg_Nm": -0.161,
+    "ratio_M_sur_TVC_vol": 0.35,
+    "inclinaison_equilibre_deg": 11.0
+   },
+   {
+    "V_vent": 10.0,
+    "F_transverse_N": 3.56,
+    "F_quantite_mvt_N": 3.17,
+    "M_au_cdg_Nm": -0.354,
+    "ratio_M_sur_TVC_vol": 0.76,
+    "inclinaison_equilibre_deg": 28.0
+   },
+   {
+    "V_vent": 15.0,
+    "F_transverse_N": 8.01,
+    "F_quantite_mvt_N": 4.75,
+    "M_au_cdg_Nm": -0.58,
+    "ratio_M_sur_TVC_vol": 1.25,
+    "inclinaison_equilibre_deg": 45.2
+   }
+  ]
+ }
+}

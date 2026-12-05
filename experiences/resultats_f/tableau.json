@@ -1,0 +1,1860 @@
+{
+ "borne": {
+  "N": {
+   "faisables": 1000,
+   "impossibles": 0,
+   "indetermines": 0,
+   "preuves": {
+    "methodes": 1000,
+    "cascade_priv": 997,
+    "mpc_priv": 1000,
+    "mppi_exact": 0,
+    "mppi_tentes": 0
+   }
+  },
+  "V": {
+   "faisables": 1000,
+   "impossibles": 0,
+   "indetermines": 0,
+   "preuves": {
+    "methodes": 988,
+    "cascade_priv": 796,
+    "mpc_priv": 966,
+    "mppi_exact": 4,
+    "mppi_tentes": 6
+   }
+  },
+  "U-etats": {
+   "faisables": 820,
+   "impossibles": 43,
+   "indetermines": 137,
+   "preuves": {
+    "methodes": 798,
+    "cascade_priv": 500,
+    "mpc_priv": 756,
+    "mppi_exact": 2,
+    "mppi_tentes": 146
+   }
+  },
+  "U-vent": {
+   "faisables": 746,
+   "impossibles": 0,
+   "indetermines": 254,
+   "preuves": {
+    "methodes": 295,
+    "cascade_priv": 63,
+    "mpc_priv": 238,
+    "mppi_exact": 311,
+    "mppi_tentes": 596
+   }
+  },
+  "U-modele": {
+   "faisables": 972,
+   "impossibles": 0,
+   "indetermines": 28,
+   "preuves": {
+    "methodes": 795,
+    "cascade_priv": 603,
+    "mpc_priv": 808,
+    "mppi_exact": 23,
+    "mppi_tentes": 61
+   }
+  },
+  "U-capteurs": {
+   "faisables": 992,
+   "impossibles": 0,
+   "indetermines": 8,
+   "preuves": {
+    "methodes": 220,
+    "cascade_priv": 823,
+    "mpc_priv": 971,
+    "mppi_exact": 7,
+    "mppi_tentes": 15
+   }
+  },
+  "U-tout": {
+   "faisables": 285,
+   "impossibles": 16,
+   "indetermines": 699,
+   "preuves": {
+    "methodes": 15,
+    "cascade_priv": 29,
+    "mpc_priv": 118,
+    "mppi_exact": 141,
+    "mppi_tentes": 840
+   }
+  }
+ },
+ "methodes": {
+  "cascade": {
+   "N": {
+    "brut": 0.989,
+    "sur_faisables": 0.9890000000000001,
+    "ic": [
+     0.9804104032716243,
+     0.9938468899108858
+    ],
+    "borne_basse": 0.989,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 11,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.692,
+    "sur_faisables": 0.6919999999999998,
+    "ic": [
+     0.6626962009056211,
+     0.7198342700372047
+    ],
+    "borne_basse": 0.692,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 308,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.446,
+    "sur_faisables": 0.5439024390243903,
+    "ic": [
+     0.5096857763611443,
+     0.5777096647042256
+    ],
+    "borne_basse": 0.4660397074190178,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 374,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.059,
+    "sur_faisables": 0.07908847184986595,
+    "ic": [
+     0.06180802573281685,
+     0.10068175877633817
+    ],
+    "borne_basse": 0.059,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 687,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.329,
+    "sur_faisables": 0.338477366255144,
+    "ic": [
+     0.3094168772180268,
+     0.36880958904453065
+    ],
+    "borne_basse": 0.329,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 643,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.049,
+    "sur_faisables": 0.04939516129032258,
+    "ic": [
+     0.03756294215201562,
+     0.0647039243857952
+    ],
+    "borne_basse": 0.049,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 943,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  },
+  "cascade_cmaes_gains": {
+   "N": {
+    "brut": 0.997,
+    "sur_faisables": 0.997,
+    "ic": [
+     0.9912168282105721,
+     0.9989792345945557
+    ],
+    "borne_basse": 0.997,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 3,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.865,
+    "sur_faisables": 0.865,
+    "ic": [
+     0.842417404170765,
+     0.88478895986117
+    ],
+    "borne_basse": 0.865,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 135,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.56,
+    "sur_faisables": 0.6829268292682927,
+    "ic": [
+     0.6502862555837217,
+     0.7138614155219862
+    ],
+    "borne_basse": 0.5851619644723093,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 260,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.074,
+    "sur_faisables": 0.09919571045576409,
+    "ic": [
+     0.0797547897983101,
+     0.12274344449543943
+    ],
+    "borne_basse": 0.074,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 672,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.313,
+    "sur_faisables": 0.3220164609053498,
+    "ic": [
+     0.29339206206032475,
+     0.35204219694236594
+    ],
+    "borne_basse": 0.313,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 659,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.055,
+    "sur_faisables": 0.055443548387096774,
+    "ic": [
+     0.042841923441749474,
+     0.07147505227005045
+    ],
+    "borne_basse": 0.055,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 937,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  },
+  "cascade_cmaes_gains_ref": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.959,
+    "sur_faisables": 0.959,
+    "ic": [
+     0.9448517110985959,
+     0.9696351959990976
+    ],
+    "borne_basse": 0.959,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 41,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.478,
+    "sur_faisables": 0.5829268292682926,
+    "ic": [
+     0.5488675892588177,
+     0.616212688309103
+    ],
+    "borne_basse": 0.4994775339602926,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 342,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.139,
+    "sur_faisables": 0.18632707774798932,
+    "ic": [
+     0.16001797488935954,
+     0.2158502084709662
+    ],
+    "borne_basse": 0.139,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 607,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.562,
+    "sur_faisables": 0.5781893004115226,
+    "ic": [
+     0.5468943406978048,
+     0.6088686437865622
+    ],
+    "borne_basse": 0.562,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 410,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.1,
+    "sur_faisables": 0.10080645161290322,
+    "ic": [
+     0.08358352247108108,
+     0.1211092720456372
+    ],
+    "borne_basse": 0.1,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 892,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  },
+  "lqr": {
+   "N": {
+    "brut": 0.99,
+    "sur_faisables": 0.99,
+    "ic": [
+     0.981690334694608,
+     0.9945593046907295
+    ],
+    "borne_basse": 0.99,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 10,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.743,
+    "sur_faisables": 0.743,
+    "ic": [
+     0.715021683033996,
+     0.7691184442530183
+    ],
+    "borne_basse": 0.743,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 257,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.379,
+    "sur_faisables": 0.4621951219512195,
+    "ic": [
+     0.4283254867490043,
+     0.4964173278891495
+    ],
+    "borne_basse": 0.3960292580982236,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 441,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.049,
+    "sur_faisables": 0.06568364611260054,
+    "ic": [
+     0.05003811789275474,
+     0.08577936676000396
+    ],
+    "borne_basse": 0.049,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 697,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.15,
+    "sur_faisables": 0.15432098765432098,
+    "ic": [
+     0.132974655070558,
+     0.1783889924722399
+    ],
+    "borne_basse": 0.15,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 822,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.075,
+    "sur_faisables": 0.07560483870967742,
+    "ic": [
+     0.060740910859177044,
+     0.09374309543258663
+    ],
+    "borne_basse": 0.075,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 917,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  },
+  "lqr_i_q0.1": {
+   "N": {
+    "brut": 0.991,
+    "sur_faisables": 0.991,
+    "ic": [
+     0.982983992177176,
+     0.9952579934109884
+    ],
+    "borne_basse": 0.991,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 9,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.802,
+    "sur_faisables": 0.802,
+    "ic": [
+     0.7761657052655129,
+     0.8255228479883074
+    ],
+    "borne_basse": 0.802,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 198,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.347,
+    "sur_faisables": 0.423170731707317,
+    "ic": [
+     0.3897893717724574,
+     0.45726860636314526
+    ],
+    "borne_basse": 0.3625914315569488,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 473,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.067,
+    "sur_faisables": 0.08981233243967829,
+    "ic": [
+     0.07134152559262047,
+     0.11248609880165164
+    ],
+    "borne_basse": 0.067,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 679,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.372,
+    "sur_faisables": 0.38271604938271603,
+    "ic": [
+     0.3526779606309195,
+     0.4136775626425299
+    ],
+    "borne_basse": 0.372,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 600,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.101,
+    "sur_faisables": 0.10181451612903226,
+    "ic": [
+     0.0845055652625903,
+     0.12219558078312621
+    ],
+    "borne_basse": 0.101,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 891,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  },
+  "guidage": {
+   "N": {
+    "brut": 0.95,
+    "sur_faisables": 0.95,
+    "ic": [
+     0.9346858639155304,
+     0.9618699273567182
+    ],
+    "borne_basse": 0.95,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 50,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.497,
+    "sur_faisables": 0.49700000000000005,
+    "ic": [
+     0.46608106950682215,
+     0.5279418918846964
+    ],
+    "borne_basse": 0.497,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 503,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.112,
+    "sur_faisables": 0.13658536585365855,
+    "ic": [
+     0.11476865930944713,
+     0.16179130076054693
+    ],
+    "borne_basse": 0.11703239289446186,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 708,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.022,
+    "sur_faisables": 0.029490616621983913,
+    "ic": [
+     0.019554407238716376,
+     0.04424786780177217
+    ],
+    "borne_basse": 0.022,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 724,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.181,
+    "sur_faisables": 0.1862139917695473,
+    "ic": [
+     0.16299344519098596,
+     0.21190510391780393
+    ],
+    "borne_basse": 0.181,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 791,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.038,
+    "sur_faisables": 0.038306451612903226,
+    "ic": [
+     0.028034116421537292,
+     0.052140883297293474
+    ],
+    "borne_basse": 0.038,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 954,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  },
+  "mpc": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.929,
+    "sur_faisables": 0.929,
+    "ic": [
+     0.9113859810064908,
+     0.9433305400063863
+    ],
+    "borne_basse": 0.929,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 71,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.73,
+    "sur_faisables": 0.8902439024390244,
+    "ic": [
+     0.867001417681786,
+     0.9098469473437238
+    ],
+    "borne_basse": 0.7628004179728317,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 90,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.131,
+    "sur_faisables": 0.17560321715817692,
+    "ic": [
+     0.1499808683136069,
+     0.2045494751616018
+    ],
+    "borne_basse": 0.131,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 615,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.642,
+    "sur_faisables": 0.660493827160494,
+    "ic": [
+     0.6301437900287107,
+     0.6895802307549904
+    ],
+    "borne_basse": 0.642,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 330,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.09,
+    "sur_faisables": 0.0907258064516129,
+    "ic": [
+     0.07439577450826663,
+     0.11021350471846982
+    ],
+    "borne_basse": 0.09,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 902,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.004,
+    "sur_faisables": 0.014035087719298244,
+    "ic": [
+     0.005471059684129111,
+     0.0355258050334185
+    ],
+    "borne_basse": 0.0040650406504065045,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 281,
+    "echecs_indetermines": 699
+   }
+  },
+  "mpc_tlqr_N20": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.933,
+    "sur_faisables": 0.9330000000000002,
+    "ic": [
+     0.9157875981239373,
+     0.9468983077002487
+    ],
+    "borne_basse": 0.933,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 67,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.739,
+    "sur_faisables": 0.901219512195122,
+    "ic": [
+     0.8788884821870273,
+     0.919808743104825
+    ],
+    "borne_basse": 0.7722048066875653,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 81,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.131,
+    "sur_faisables": 0.17560321715817692,
+    "ic": [
+     0.1499808683136069,
+     0.2045494751616018
+    ],
+    "borne_basse": 0.131,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 615,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.632,
+    "sur_faisables": 0.6502057613168725,
+    "ic": [
+     0.6196860853158846,
+     0.6795428059303997
+    ],
+    "borne_basse": 0.632,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 340,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.083,
+    "sur_faisables": 0.08366935483870969,
+    "ic": [
+     0.06800288365399924,
+     0.10254793486974992
+    ],
+    "borne_basse": 0.083,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 909,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.005,
+    "sur_faisables": 0.017543859649122806,
+    "ic": [
+     0.007516270385932087,
+     0.040404804694665716
+    ],
+    "borne_basse": 0.00508130081300813,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 280,
+    "echecs_indetermines": 699
+   }
+  },
+  "mpc_refcmaes": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.965,
+    "sur_faisables": 0.965,
+    "ic": [
+     0.9517130967996695,
+     0.9747278875149873
+    ],
+    "borne_basse": 0.965,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 35,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.564,
+    "sur_faisables": 0.6878048780487805,
+    "ic": [
+     0.6552738584246623,
+     0.7185844172438642
+    ],
+    "borne_basse": 0.5893416927899686,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 256,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.122,
+    "sur_faisables": 0.16353887399463807,
+    "ic": [
+     0.13873348261077484,
+     0.19179179099367713
+    ],
+    "borne_basse": 0.122,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 624,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.647,
+    "sur_faisables": 0.6656378600823045,
+    "ic": [
+     0.6353784578919834,
+     0.6945931276604259
+    ],
+    "borne_basse": 0.647,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 325,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.094,
+    "sur_faisables": 0.09475806451612905,
+    "ic": [
+     0.07806351209135734,
+     0.11457917325137185
+    ],
+    "borne_basse": 0.094,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 898,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.003,
+    "sur_faisables": 0.010526315789473684,
+    "ic": [
+     0.003586167089764842,
+     0.030486487264732565
+    ],
+    "borne_basse": 0.003048780487804878,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 282,
+    "echecs_indetermines": 699
+   }
+  },
+  "mppi_K1024_N15_s0.4": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.822,
+    "sur_faisables": 0.8219999999999998,
+    "ic": [
+     0.7970726977903041,
+     0.8444627795200604
+    ],
+    "borne_basse": 0.822,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 178,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.682,
+    "sur_faisables": 0.8317073170731707,
+    "ic": [
+     0.8045660577218495,
+     0.8557550525498336
+    ],
+    "borne_basse": 0.7126436781609196,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 138,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.072,
+    "sur_faisables": 0.09651474530831099,
+    "ic": [
+     0.0773447579406149,
+     0.11981901638185535
+    ],
+    "borne_basse": 0.072,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 674,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.481,
+    "sur_faisables": 0.4948559670781893,
+    "ic": [
+     0.46350628996128784,
+     0.5262461452700039
+    ],
+    "borne_basse": 0.481,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 491,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.064,
+    "sur_faisables": 0.06451612903225806,
+    "ic": [
+     0.05084531978201186,
+     0.08154681969077177
+    ],
+    "borne_basse": 0.064,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 928,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.001,
+    "sur_faisables": 0.003508771929824561,
+    "ic": [
+     0.0006196372126949703,
+     0.019604596415702044
+    ],
+    "borne_basse": 0.0010162601626016261,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 284,
+    "echecs_indetermines": 699
+   }
+  },
+  "amortie48": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.923,
+    "sur_faisables": 0.9230000000000002,
+    "ic": [
+     0.9048101038917084,
+     0.9379523399042055
+    ],
+    "borne_basse": 0.923,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 77,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.724,
+    "sur_faisables": 0.8829268292682927,
+    "ic": [
+     0.8591141495885444,
+     0.9031683085927371
+    ],
+    "borne_basse": 0.7565308254963428,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 96,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.123,
+    "sur_faisables": 0.16487935656836464,
+    "ic": [
+     0.1399807575247254,
+     0.19321174606536615
+    ],
+    "borne_basse": 0.123,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 623,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.679,
+    "sur_faisables": 0.698559670781893,
+    "ic": [
+     0.6689755896579199,
+     0.7265804104142229
+    ],
+    "borne_basse": 0.679,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 293,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.089,
+    "sur_faisables": 0.08971774193548387,
+    "ic": [
+     0.07348045564550008,
+     0.1091204720522382
+    ],
+    "borne_basse": 0.089,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 903,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.006,
+    "sur_faisables": 0.021052631578947368,
+    "ic": [
+     0.009683342154903914,
+     0.045161943288744094
+    ],
+    "borne_basse": 0.006097560975609756,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 279,
+    "echecs_indetermines": 699
+   }
+  },
+  "ppo": {
+   "N": {
+    "brut": 1.0,
+    "sur_faisables": 1.0,
+    "ic": [
+     0.9961731014136095,
+     1.0
+    ],
+    "borne_basse": 1.0,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 0,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.916,
+    "sur_faisables": 0.916,
+    "ic": [
+     0.8971745741872943,
+     0.931641446188829
+    ],
+    "borne_basse": 0.916,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 84,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.728,
+    "sur_faisables": 0.8878048780487805,
+    "ic": [
+     0.8643691752453683,
+     0.9076238874987319
+    ],
+    "borne_basse": 0.7607105538140021,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 92,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.124,
+    "sur_faisables": 0.16621983914209115,
+    "ic": [
+     0.14122865462483078,
+     0.19463107895090043
+    ],
+    "borne_basse": 0.124,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 622,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.677,
+    "sur_faisables": 0.6965020576131686,
+    "ic": [
+     0.666870796067036,
+     0.7245861780976236
+    ],
+    "borne_basse": 0.677,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 295,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.085,
+    "sur_faisables": 0.08568548387096774,
+    "ic": [
+     0.06982593834284162,
+     0.1047415832389039
+    ],
+    "borne_basse": 0.085,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 907,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.008,
+    "sur_faisables": 0.02807017543859649,
+    "ic": [
+     0.014290654088661963,
+     0.05440305208108644
+    ],
+    "borne_basse": 0.008130081300813009,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 277,
+    "echecs_indetermines": 699
+   }
+  },
+  "ppo_zero": {
+   "N": {
+    "brut": 0.93,
+    "sur_faisables": 0.93,
+    "ic": [
+     0.912484997993282,
+     0.9442238692224224
+    ],
+    "borne_basse": 0.93,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 70,
+    "echecs_indetermines": 0
+   },
+   "V": {
+    "brut": 0.663,
+    "sur_faisables": 0.6629999999999999,
+    "ic": [
+     0.6331283628721408,
+     0.691624068188696
+    ],
+    "borne_basse": 0.663,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 337,
+    "echecs_indetermines": 0
+   },
+   "U-etats": {
+    "brut": 0.344,
+    "sur_faisables": 0.41951219512195126,
+    "ic": [
+     0.3861875052286776,
+     0.4535875194848109
+    ],
+    "borne_basse": 0.3594566353187043,
+    "echecs_impossibles": 43,
+    "echecs_faisables": 476,
+    "echecs_indetermines": 137
+   },
+   "U-vent": {
+    "brut": 0.018,
+    "sur_faisables": 0.024128686327077747,
+    "ic": [
+     0.015316008465767859,
+     0.03781734663216215
+    ],
+    "borne_basse": 0.018,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 728,
+    "echecs_indetermines": 254
+   },
+   "U-modele": {
+    "brut": 0.283,
+    "sur_faisables": 0.2911522633744856,
+    "ic": [
+     0.2634587664671006,
+     0.3204901039233398
+    ],
+    "borne_basse": 0.283,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 689,
+    "echecs_indetermines": 28
+   },
+   "U-capteurs": {
+    "brut": 0.073,
+    "sur_faisables": 0.07358870967741936,
+    "ic": [
+     0.05893351593350851,
+     0.0915337873002588
+    ],
+    "borne_basse": 0.073,
+    "echecs_impossibles": 0,
+    "echecs_faisables": 919,
+    "echecs_indetermines": 8
+   },
+   "U-tout": {
+    "brut": 0.0,
+    "sur_faisables": 0.0,
+    "ic": [
+     0.0,
+     0.013300023265346819
+    ],
+    "borne_basse": 0.0,
+    "echecs_impossibles": 16,
+    "echecs_faisables": 285,
+    "echecs_indetermines": 699
+   }
+  }
+ },
+ "decomposition": {
+  "N__mpc": {
+   "succes": 1.0,
+   "impossible": 0.0,
+   "indetermine": 0.0,
+   "estimation": 0.0,
+   "modele": 0.0,
+   "structure": 0.0
+  },
+  "N__cascade": {
+   "succes": 0.989,
+   "impossible": 0.0,
+   "indetermine": 0.0,
+   "estimation": 0.008,
+   "modele": 0.0,
+   "structure": 0.003
+  },
+  "V__mpc": {
+   "succes": 0.929,
+   "impossible": 0.0,
+   "indetermine": 0.0,
+   "estimation": 0.028,
+   "modele": 0.017,
+   "structure": 0.026
+  },
+  "V__cascade": {
+   "succes": 0.692,
+   "impossible": 0.0,
+   "indetermine": 0.0,
+   "estimation": 0.103,
+   "modele": 0.05,
+   "structure": 0.155
+  },
+  "U-etats__mpc": {
+   "succes": 0.73,
+   "impossible": 0.043,
+   "indetermine": 0.137,
+   "estimation": 0.029,
+   "modele": 0.024,
+   "structure": 0.037
+  },
+  "U-etats__cascade": {
+   "succes": 0.446,
+   "impossible": 0.043,
+   "indetermine": 0.137,
+   "estimation": 0.063,
+   "modele": 0.051,
+   "structure": 0.26
+  },
+  "U-vent__mpc": {
+   "succes": 0.131,
+   "impossible": 0.0,
+   "indetermine": 0.254,
+   "estimation": 0.042,
+   "modele": 0.128,
+   "structure": 0.445
+  },
+  "U-vent__cascade": {
+   "succes": 0.059,
+   "impossible": 0.0,
+   "indetermine": 0.254,
+   "estimation": 0.017,
+   "modele": 0.024,
+   "structure": 0.646
+  },
+  "U-modele__mpc": {
+   "succes": 0.642,
+   "impossible": 0.0,
+   "indetermine": 0.028,
+   "estimation": 0.079,
+   "modele": 0.184,
+   "structure": 0.067
+  },
+  "U-modele__cascade": {
+   "succes": 0.329,
+   "impossible": 0.0,
+   "indetermine": 0.028,
+   "estimation": 0.092,
+   "modele": 0.242,
+   "structure": 0.309
+  },
+  "U-capteurs__mpc": {
+   "succes": 0.09,
+   "impossible": 0.0,
+   "indetermine": 0.008,
+   "estimation": 0.859,
+   "modele": 0.023,
+   "structure": 0.02
+  },
+  "U-capteurs__cascade": {
+   "succes": 0.049,
+   "impossible": 0.0,
+   "indetermine": 0.008,
+   "estimation": 0.727,
+   "modele": 0.079,
+   "structure": 0.137
+  },
+  "U-tout__mpc": {
+   "succes": 0.004,
+   "impossible": 0.016,
+   "indetermine": 0.699,
+   "estimation": 0.033,
+   "modele": 0.097,
+   "structure": 0.151
+  },
+  "U-tout__cascade": {
+   "succes": 0.0,
+   "impossible": 0.016,
+   "indetermine": 0.699,
+   "estimation": 0.011,
+   "modele": 0.024,
+   "structure": 0.25
+  }
+ },
+ "mcnemar": {
+  "N__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 8,
+   "reference_seule": 0,
+   "p": 0.0078125
+  },
+  "N__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 11,
+   "reference_seule": 0,
+   "p": 0.0009765625
+  },
+  "N__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 6,
+   "reference_seule": 5,
+   "p": 1.0
+  },
+  "N__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 3,
+   "p": 0.25
+  },
+  "N__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 9,
+   "p": 0.00390625
+  },
+  "V__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 53,
+   "reference_seule": 17,
+   "p": 1.919969240032143e-05
+  },
+  "V__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 191,
+   "reference_seule": 18,
+   "p": 1.1411301607267424e-37
+  },
+  "V__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 277,
+   "reference_seule": 10,
+   "p": 7.438173902879245e-69
+  },
+  "V__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 115,
+   "reference_seule": 56,
+   "p": 7.551730187471966e-06
+  },
+  "V__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 8,
+   "reference_seule": 4,
+   "p": 0.3876953125
+  },
+  "V__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 13,
+   "reference_seule": 120,
+   "p": 7.33836423851677e-23
+  },
+  "V__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 28,
+   "reference_seule": 92,
+   "p": 3.767158136686958e-09
+  },
+  "V__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 54,
+   "reference_seule": 24,
+   "p": 0.0009010035205219422
+  },
+  "V__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 29,
+   "reference_seule": 156,
+   "p": 3.115510193733257e-22
+  },
+  "U-etats__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 47,
+   "reference_seule": 213,
+   "p": 2.0278313324900432e-26
+  },
+  "U-etats__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 139,
+   "reference_seule": 25,
+   "p": 2.2898526238721025e-20
+  },
+  "U-etats__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 155,
+   "reference_seule": 123,
+   "p": 0.06279646828439824
+  },
+  "U-etats__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 65,
+   "reference_seule": 97,
+   "p": 0.014612363079529685
+  },
+  "U-etats__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 24,
+   "reference_seule": 15,
+   "p": 0.19959086691960692
+  },
+  "U-etats__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 37,
+   "reference_seule": 85,
+   "p": 1.6489647149772912e-05
+  },
+  "U-etats__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 23,
+   "reference_seule": 193,
+   "p": 1.217847395525372e-34
+  },
+  "U-etats__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 38,
+   "reference_seule": 290,
+   "p": 3.466496113497576e-49
+  },
+  "U-etats__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 17,
+   "reference_seule": 400,
+   "p": 4.344914393458993e-96
+  },
+  "U-vent__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 77,
+   "reference_seule": 86,
+   "p": 0.5310454494607927
+  },
+  "U-vent__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 48,
+   "reference_seule": 33,
+   "p": 0.11927366831176445
+  },
+  "U-vent__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 111,
+   "reference_seule": 31,
+   "p": 9.170379890439555e-12
+  },
+  "U-vent__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 42,
+   "reference_seule": 24,
+   "p": 0.03558272445223169
+  },
+  "U-vent__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 24,
+   "reference_seule": 24,
+   "p": 1.0
+  },
+  "U-vent__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 42,
+   "reference_seule": 101,
+   "p": 8.743063477348694e-07
+  },
+  "U-vent__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 38,
+   "reference_seule": 95,
+   "p": 8.249999988962805e-07
+  },
+  "U-vent__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 83,
+   "reference_seule": 75,
+   "p": 0.5777428358653729
+  },
+  "U-vent__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 35,
+   "reference_seule": 99,
+   "p": 2.8898922372571275e-08
+  },
+  "U-modele__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 76,
+   "reference_seule": 71,
+   "p": 0.7415919424461604
+  },
+  "U-modele__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 159,
+   "reference_seule": 175,
+   "p": 0.4118195740869511
+  },
+  "U-modele__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 346,
+   "reference_seule": 113,
+   "p": 1.5397003407138538e-28
+  },
+  "U-modele__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 254,
+   "reference_seule": 32,
+   "p": 4.628643341028036e-44
+  },
+  "U-modele__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 17,
+   "reference_seule": 27,
+   "p": 0.17417114727072658
+  },
+  "U-modele__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 43,
+   "reference_seule": 204,
+   "p": 2.919497199637246e-26
+  },
+  "U-modele__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 26,
+   "reference_seule": 355,
+   "p": 5.765590312979032e-75
+  },
+  "U-modele__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 107,
+   "reference_seule": 187,
+   "p": 3.577915801256916e-06
+  },
+  "U-modele__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 64,
+   "reference_seule": 334,
+   "p": 3.5047199251322135e-45
+  },
+  "U-capteurs__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 60,
+   "reference_seule": 56,
+   "p": 0.7807391284762694
+  },
+  "U-capteurs__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 34,
+   "reference_seule": 28,
+   "p": 0.5257733601756501
+  },
+  "U-capteurs__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 82,
+   "reference_seule": 31,
+   "p": 1.730004378500178e-06
+  },
+  "U-capteurs__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 53,
+   "reference_seule": 27,
+   "p": 0.004868154149559423
+  },
+  "U-capteurs__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 3,
+   "reference_seule": 10,
+   "p": 0.09228515625
+  },
+  "U-capteurs__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 21,
+   "reference_seule": 47,
+   "p": 0.0021862431776861705
+  },
+  "U-capteurs__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 20,
+   "reference_seule": 55,
+   "p": 6.494900196551853e-05
+  },
+  "U-capteurs__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 57,
+   "reference_seule": 47,
+   "p": 0.37758392329809853
+  },
+  "U-capteurs__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 68,
+   "reference_seule": 57,
+   "p": 0.3711606948508096
+  },
+  "U-tout__mpc_refcmaes_vs_mpc": {
+   "methode_seule": 3,
+   "reference_seule": 4,
+   "p": 1.0
+  },
+  "U-tout__cascade_cmaes_gains_vs_cascade": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "U-tout__cascade_cmaes_gains_ref_vs_cascade": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "U-tout__lqr_i_q0.1_vs_lqr": {
+   "methode_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "U-tout__mpc_tlqr_N20_vs_mpc": {
+   "methode_seule": 2,
+   "reference_seule": 1,
+   "p": 1.0
+  },
+  "U-tout__mppi_K1024_N15_s0.4_vs_mpc": {
+   "methode_seule": 1,
+   "reference_seule": 4,
+   "p": 0.375
+  },
+  "U-tout__cascade_cmaes_gains_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 4,
+   "p": 0.125
+  },
+  "U-tout__cascade_cmaes_gains_ref_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 4,
+   "p": 0.125
+  },
+  "U-tout__lqr_i_q0.1_vs_mpc": {
+   "methode_seule": 0,
+   "reference_seule": 4,
+   "p": 0.125
+  }
+ },
+ "alertes": [],
+ "gaudet": {
+  "publie": {
+   "source": "Gaudet, Linares & Furfaro 2020, tableau 7 (10 000 épisodes)",
+   "carburant_moy": 279.0,
+   "carburant_std": 14.0,
+   "carburant_min": 251.0,
+   "carburant_max": 335.0
+  },
+  "variantes": {
+   "reference : [2 ; 15] kN, passage 15 m, g_tgo = g": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 241.13751192125656,
+    "carburant_std": 15.352425103751887,
+    "carburant_min": 206.07893492030672,
+    "carburant_max": 302.64991826898813,
+    "succes": 1.0,
+    "r_moy": 0.006901989660043378,
+    "r_std": 0.0036674580166124768,
+    "r_max": 0.02550037550361184,
+    "v_moy": 0.9643377145689243,
+    "vz_moy": -0.9593712070488124,
+    "vz_std": 0.06159848582768595,
+    "touche": 1.0,
+    "options": {
+     "passage": true
+    },
+    "duree_s": 95.38809204101562
+   },
+   "sans point de passage": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 230.54103197509372,
+    "carburant_std": 15.144042816762326,
+    "carburant_min": 196.4356426824641,
+    "carburant_max": 291.4800378280188,
+    "succes": 1.0,
+    "r_moy": 0.00847187798411615,
+    "r_std": 0.004694594492937719,
+    "r_max": 0.031621735658669214,
+    "v_moy": 0.9044075645612498,
+    "vz_moy": -0.8938123415628497,
+    "vz_std": 0.12438589319706991,
+    "touche": 1.0,
+    "options": {
+     "passage": false
+    },
+    "duree_s": 80.90633630752563
+   },
+   "4 moteurs [4 ; 20] kN, passage 15 m": {
+    "n": 10000,
+    "Tmax_N": 20000.0,
+    "carburant_moy": 242.6317982349036,
+    "carburant_std": 15.325428158243598,
+    "carburant_min": 206.57335150563114,
+    "carburant_max": 301.82480469051416,
+    "succes": 0.9998,
+    "r_moy": 0.015913981437700172,
+    "r_std": 0.030189933574042208,
+    "r_max": 0.28540277762348976,
+    "v_moy": 0.9066191062755055,
+    "vz_moy": -0.8390068323056421,
+    "vz_std": 0.225063366338648,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "Tmin": 4000.0
+    },
+    "duree_s": 90.17270684242249
+   },
+   "passage 15 m, v_f = -1 / -0,5 m/s": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 242.61611825742153,
+    "carburant_std": 15.282701229049756,
+    "carburant_min": 207.9329673433054,
+    "carburant_max": 303.89513490664217,
+    "succes": 1.0,
+    "r_moy": 0.007808020554578027,
+    "r_std": 0.0040319209902840636,
+    "r_max": 0.027936254487568774,
+    "v_moy": 0.5209634196166423,
+    "vz_moy": -0.48599248522715677,
+    "vz_std": 0.03996336798308587,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "vp": -1.0,
+     "vsol": -0.5
+    },
+    "duree_s": 88.22939991950989
+   },
+   "g_tgo = 0,5 g": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 284.38037529580487,
+    "carburant_std": 22.373398876797623,
+    "carburant_min": 239.82226712603338,
+    "carburant_max": 397.67567338010275,
+    "succes": 1.0,
+    "r_moy": 0.007389147406468553,
+    "r_std": 0.0040976021233567195,
+    "r_max": 0.036463773080256105,
+    "v_moy": 0.6431542712349432,
+    "vz_moy": -0.6401230015280904,
+    "vz_std": 0.2267404433235969,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "kg": 0.5
+    },
+    "duree_s": 95.68836569786072
+   },
+   "g_tgo = 0,7 g": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 261.01551797329483,
+    "carburant_std": 17.543640210888565,
+    "carburant_min": 223.1284699358583,
+    "carburant_max": 337.7855396840682,
+    "succes": 1.0,
+    "r_moy": 0.006986444393579811,
+    "r_std": 0.0037399494736165763,
+    "r_max": 0.032435767439901016,
+    "v_moy": 0.7286466640259665,
+    "vz_moy": -0.7250643427625321,
+    "vz_std": 0.23853297942569082,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "kg": 0.7
+    },
+    "duree_s": 86.21063208580017
+   },
+   "g_tgo = 1,5 g": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 221.30824104865292,
+    "carburant_std": 16.00398180571277,
+    "carburant_min": 185.55288324339418,
+    "carburant_max": 279.5921872172196,
+    "succes": 0.9516,
+    "r_moy": 0.027611738904557575,
+    "r_std": 0.16089652377877417,
+    "r_max": 3.179291202862145,
+    "v_moy": 1.4230595225300657,
+    "vz_moy": -1.412055718546369,
+    "vz_std": 1.0403597857084057,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "kg": 1.5
+    },
+    "duree_s": 88.84953188896179
+   },
+   "g_tgo = 2 g": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 187.68557105645067,
+    "carburant_std": 21.20319462543937,
+    "carburant_min": 148.16957748763608,
+    "carburant_max": 272.27506081748146,
+    "succes": 0.0209,
+    "r_moy": 5.45862321361051,
+    "r_std": 2.6353220205532755,
+    "r_max": 12.970092760248736,
+    "v_moy": 18.47729991762697,
+    "vz_moy": -17.129285307323787,
+    "vz_std": 6.788391429000853,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "kg": 2.0
+    },
+    "duree_s": 101.43255925178528
+   },
+   "Gamma = 1": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 237.8655003523536,
+    "carburant_std": 15.140676197087668,
+    "carburant_min": 203.17626633021297,
+    "carburant_max": 297.8388343667971,
+    "succes": 1.0,
+    "r_moy": 0.006647005404114782,
+    "r_std": 0.003651367072513797,
+    "r_max": 0.027319524890517317,
+    "v_moy": 0.9445951713866543,
+    "vz_moy": -0.9386141821247364,
+    "vz_std": 0.0671241748925349,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "Gam": 1.0
+    },
+    "duree_s": 108.802663564682
+   },
+   "Gamma = 5": {
+    "n": 10000,
+    "Tmax_N": 15000.0,
+    "carburant_moy": 228.5352279981871,
+    "carburant_std": 14.934864016434505,
+    "carburant_min": 193.7293544951679,
+    "carburant_max": 285.91611388222304,
+    "succes": 1.0,
+    "r_moy": 0.006883321697451308,
+    "r_std": 0.0036028959639422538,
+    "r_max": 0.0239337968517669,
+    "v_moy": 1.0361831477646213,
+    "vz_moy": -1.0290546303128456,
+    "vz_std": 0.03826898677006393,
+    "touche": 1.0,
+    "options": {
+     "passage": true,
+     "Gam": 5.0
+    },
+    "duree_s": 109.85142588615417
+   }
+  }
+ }
+}

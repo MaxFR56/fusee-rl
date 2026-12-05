@@ -1,0 +1,1160 @@
+{
+ "meta": {
+  "version": "v1, 22/11/2026",
+  "repere": "corps : origine = centre du cardan, z = axe vers le nez, x/y = axes des pivots (cadre autour de x par rapport au corps, bloc autour de y par rapport au cadre), cardan au neutre",
+  "unites": "SI",
+  "source_cao": {
+   "source": "fusee-tvc cad/assemblages/Fusée.FCStd",
+   "commit_fusee_tvc": "8916f31",
+   "date": "2026-11-21T23:14:29"
+  },
+  "chaine": "params/extraire_cad.py + extraire_profil.py (FreeCAD) -> masses_cad.py, propulsion.py, aero.py -> construire_params.py",
+  "compatibilite": "mêmes noms que params/fusee_params_provisoire.json + ajouts",
+  "detail": {
+   "masses": "params/masses_cad.json",
+   "propulsion": "params/propulsion.json",
+   "aero": "params/aero.json"
+  }
+ },
+ "parametres": {
+  "masse": {
+   "valeur": 1.29297,
+   "unite": "kg",
+   "type_source": "CAO",
+   "source": "masses_cad.py : volume CAO x matériau par pièce, catalogue, câblage V2l",
+   "plage": [
+    1.2283214999999998,
+    1.3576185
+   ],
+   "note": "MC 95 % : 1.266-1.319 kg (σ = 13.8 g) ; plage élargie à ±5 % (biais de modèle : remplissage, colle, fils) tant que la fusée n'est pas pesée"
+  },
+  "cdg": {
+   "valeur": [
+    0.00049,
+    0.00234,
+    0.14152
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "masses_cad.py (cardan au neutre)",
+   "plage": null,
+   "note": "σ MC : x 0.05 mm, y 0.06 mm, z 0.90 mm"
+  },
+  "inertie_cdg": {
+   "valeur": [
+    [
+     0.0321209,
+     -4.08151e-05,
+     0.000307224
+    ],
+    [
+     -4.08151e-05,
+     0.0323254,
+     0.000881408
+    ],
+    [
+     0.000307224,
+     0.000881408,
+     0.00304012
+    ]
+   ],
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "masses_cad.py, au CdG, axes corps",
+   "plage": null,
+   "note": "σ MC : Ixx 1.1 %, Iyy 1.1 %, Izz 1.4 %",
+   "incertitude_rel": 0.08
+  },
+  "inerties_principales": {
+   "valeur": [
+    0.00301035,
+    0.0321199,
+    0.0323562
+   ],
+   "unite": "kg.m2",
+   "type_source": "calcul",
+   "source": "valeurs propres de inertie_cdg",
+   "plage": null
+  },
+  "incertitude_cdg_z": {
+   "valeur": 0.005,
+   "unite": "m",
+   "type_source": "estimation",
+   "source": "MC σ_z 0.9 mm x ~2 + remplissage/colle/peinture non modélisés",
+   "plage": [
+    0.002,
+    0.01
+   ]
+  },
+  "incertitude_cdg_xy": {
+   "valeur": 0.002,
+   "unite": "m",
+   "type_source": "estimation",
+   "source": "balourd latéral (CdG CAO à (0.5, 2.3) mm de l'axe) ; fils et cartes réels",
+   "plage": [
+    0.0,
+    0.004
+   ]
+  },
+  "masse_mobile": {
+   "valeur": 0.17369,
+   "unite": "kg",
+   "type_source": "CAO",
+   "source": "bloc moteur (147.9 g) + cadre de cardan (25.8 g)",
+   "plage": [
+    0.1650055,
+    0.18237450000000002
+   ]
+  },
+  "cdg_mobile": {
+   "valeur": [
+    0.00039,
+    0.00038,
+    -0.00033
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "bloc + cadre, par rapport au centre du cardan (équilibré à < 1 mm)",
+   "plage": null
+  },
+  "masse_bloc_moteur": {
+   "valeur": 0.14785,
+   "unite": "kg",
+   "type_source": "CAO",
+   "source": "sous-assemblage Bloc moteur + rotule/vis du levier Y + ½ biellette Y + fils de phase mobiles",
+   "plage": [
+    0.1404575,
+    0.1552425
+   ]
+  },
+  "cdg_bloc_moteur": {
+   "valeur": [
+    -9e-05,
+    0.00039,
+    -0.00076
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "repère corps, cardan au neutre",
+   "plage": null
+  },
+  "inertie_bloc_moteur_cdg": {
+   "valeur": [
+    [
+     0.000162787,
+     2.14541e-07,
+     -9.70957e-07
+    ],
+    [
+     2.14541e-07,
+     0.000161909,
+     -1.47204e-06
+    ],
+    [
+     -9.70957e-07,
+     -1.47204e-06,
+     2.79932e-05
+    ]
+   ],
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "au CdG du bloc, axes corps (rotors à l'arrêt)",
+   "plage": null,
+   "note": "±15 %"
+  },
+  "masse_cadre": {
+   "valeur": 0.02584,
+   "unite": "kg",
+   "type_source": "CAO",
+   "source": "cadre + roulements Y + vis pivots Y + inserts + rotule X + ½ biellette X",
+   "plage": [
+    0.0237728,
+    0.0279072
+   ]
+  },
+  "cdg_cadre": {
+   "valeur": [
+    0.00313,
+    0.00031,
+    0.00214
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "",
+   "plage": null
+  },
+  "inertie_cadre_cdg": {
+   "valeur": [
+    [
+     1.12586e-05,
+     -2.20545e-07,
+     -1.40988e-06
+    ],
+    [
+     -2.20545e-07,
+     1.08415e-05,
+     -1.60032e-07
+    ],
+    [
+     -1.40988e-06,
+     -1.60032e-07,
+     1.97325e-05
+    ]
+   ],
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "au CdG du cadre, axes corps",
+   "plage": null,
+   "note": "±15 %"
+  },
+  "inertie_mobile_x": {
+   "valeur": 0.000174274,
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "bloc + cadre autour de l'axe X des pivots (servo X)",
+   "plage": [
+    0.0001481329,
+    0.0002004151
+   ]
+  },
+  "inertie_mobile_y": {
+   "valeur": 0.000161995,
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "bloc seul autour de l'axe Y des pivots (servo Y)",
+   "plage": [
+    0.00013769575,
+    0.00018629425
+   ]
+  },
+  "masse_corps": {
+   "valeur": 1.11928,
+   "unite": "kg",
+   "type_source": "CAO",
+   "source": "fusée sans bloc ni cadre",
+   "plage": [
+    1.0857016,
+    1.1528584000000002
+   ]
+  },
+  "cdg_corps": {
+   "valeur": [
+    0.00051,
+    0.00264,
+    0.16354
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "",
+   "plage": null
+  },
+  "inertie_corps_cdg": {
+   "valeur": [
+    [
+     0.0279086,
+     -4.07733e-05,
+     0.000312784
+    ],
+    [
+     -4.07733e-05,
+     0.0281149,
+     0.000938848
+    ],
+    [
+     0.000312784,
+     0.000938848,
+     0.00299139
+    ]
+   ],
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "corps seul, à son CdG",
+   "plage": null,
+   "note": "±6 %"
+  },
+  "pivot_cardan": {
+   "valeur": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "les 2 axes se coupent au centre ; paliers X à ±37,5 mm, Y à ±25 mm (684ZZ)",
+   "plage": null
+  },
+  "cdg_au_dessus_du_cardan": {
+   "valeur": 0.14152,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "bras de levier de la poussée vectorisée",
+   "plage": [
+    0.136743,
+    0.146237
+   ]
+  },
+  "J_rotor": {
+   "valeur": 4.808e-06,
+   "unite": "kg.m2",
+   "type_source": "CAO",
+   "source": "rotor moteur 1.6e-06 (estimé : cloche/aimants/arbre 14 g) + hélice 3.2e-06 (STEP Gemfan à 4,3 g) + écrou",
+   "plage": [
+    3.6060000000000003e-06,
+    6.01e-06
+   ],
+   "note": "inertie réelle pour gyroscopie et couple de réaction ; à ne pas confondre avec J_r_eff (8,6e-6) qui reproduit τ au banc"
+  },
+  "J_rotor_eff_dynamique": {
+   "valeur": 8.6e-06,
+   "unite": "kg.m2",
+   "type_source": "mesure pendule",
+   "source": "banc 29/10 : τ ≈ 34 ms (J_r et R non séparables)",
+   "plage": [
+    6.02e-06,
+    1.1180000000000001e-05
+   ]
+  },
+  "masse_tournante_rotor": {
+   "valeur": 0.02079,
+   "unite": "kg",
+   "type_source": "estimation",
+   "source": "rotor 14 g + hélice 4,3 g + écrou 2,5 g",
+   "plage": [
+    0.0176715,
+    0.0239085
+   ]
+  },
+  "kT_haut": {
+   "valeur": 1.57e-06,
+   "unite": "N.s2/rad2",
+   "type_source": "mesure pendule",
+   "source": "banc 21/10, 213 paliers, T = k_T Ω² (hélice isolée)",
+   "plage": [
+    1.4444e-06,
+    1.6956000000000001e-06
+   ],
+   "note": "plus κ_T,haut = 0.98 et K_obstruction = 0.96 dans le simulateur"
+  },
+  "kQ_haut": {
+   "valeur": 1.62e-08,
+   "unite": "N.m.s2/rad2",
+   "type_source": "mesure pendule",
+   "source": "banc (courant ESC, K_t I = Q_0 + k_Q Ω²)",
+   "plage": [
+    1.296e-08,
+    1.9439999999999997e-08
+   ]
+  },
+  "Q0_moteur": {
+   "valeur": 0.01,
+   "unite": "N.m",
+   "type_source": "mesure pendule",
+   "source": "pertes à tout régime (banc)",
+   "plage": [
+    0.006999999999999999,
+    0.013000000000000001
+   ]
+  },
+  "coax_poussee_haut": {
+   "valeur": 0.98,
+   "unite": "-",
+   "type_source": "littérature",
+   "source": "h/D = 0,77 : effet de la basse sur la haute faible (Coleman 1997)",
+   "plage": [
+    0.93,
+    1.0
+   ]
+  },
+  "coax_poussee_bas": {
+   "valeur": 0.747,
+   "unite": "-",
+   "type_source": "calcul",
+   "source": "tranche de Froude + avance du pendule ; littérature 0,7-0,85",
+   "plage": [
+    0.65,
+    0.85
+   ]
+  },
+  "coax_couple_bas": {
+   "valeur": 0.95,
+   "unite": "-",
+   "type_source": "estimation",
+   "source": "Froude seul 0.91, + récupération du tourbillon contrarotatif",
+   "plage": [
+    0.85,
+    1.05
+   ]
+  },
+  "K_obstruction": {
+   "valeur": 0.96,
+   "unite": "-",
+   "type_source": "mesure pendule",
+   "source": "cage du banc −1 à −3,6 % ; moyeu, moteur bas, cadre dans le flux",
+   "plage": [
+    0.92,
+    1.0
+   ]
+  },
+  "sens_haut": {
+   "valeur": -1.0,
+   "unite": "-",
+   "type_source": "CAO",
+   "source": "hélice haute CW vue de dessus : Ω_haut selon −z",
+   "plage": null
+  },
+  "sens_bas": {
+   "valeur": 1.0,
+   "unite": "-",
+   "type_source": "CAO",
+   "source": "hélice basse CCW vue de dessus : Ω_bas selon +z",
+   "plage": null
+  },
+  "Kt_moteur": {
+   "valeur": 0.005025945571323011,
+   "unite": "N.m/A",
+   "type_source": "fiche",
+   "source": "1/KV, KV = 1900 tr/min/V",
+   "plage": null
+  },
+  "R_moteur_eff": {
+   "valeur": 0.11,
+   "unite": "ohm",
+   "type_source": "mesure pendule",
+   "source": "moteur 59 mΩ (fiche) + ESC + fils, via τ au banc",
+   "plage": [
+    0.08,
+    0.13
+   ]
+  },
+  "d0_rapport_cyclique": {
+   "valeur": 0.037,
+   "unite": "-",
+   "type_source": "mesure pendule",
+   "source": "d(u) = d0 + d1 u, 213 paliers",
+   "plage": [
+    0.025899999999999996,
+    0.0481
+   ]
+  },
+  "d1_rapport_cyclique": {
+   "valeur": 0.905,
+   "unite": "-",
+   "type_source": "mesure pendule",
+   "source": "idem",
+   "plage": [
+    0.85975,
+    0.95025
+   ]
+  },
+  "u_seuil_demarrage": {
+   "valeur": 0.04,
+   "unite": "-",
+   "type_source": "mesure pendule",
+   "source": "d = 0 sous 2,5-5 %",
+   "plage": [
+    0.025,
+    0.05
+   ]
+  },
+  "kp_avance": {
+   "valeur": 0.0195,
+   "unite": "m/rad",
+   "type_source": "mesure pendule",
+   "source": "T = T_ss max(0, 1 − V_in/(k_p Ω)) ; pas effectif 123 mm/tr (nominal 118)",
+   "plage": [
+    0.013649999999999999,
+    0.02535
+   ]
+  },
+  "tau_moteur": {
+   "valeur": 0.03,
+   "unite": "s",
+   "type_source": "mesure pendule",
+   "source": "banc 29/10 (τ 17-53 ms selon la transition, t_d 9-72 ms jauge filtrée ; régime : retard 2-5 ms, τ 20-30 ms) ; pendule 14/11 (τ_m 39 ms + t_d 10 ms, 12 V) ; à 6S Ω plus grand -> τ un peu plus court (2 k_Q Ω)",
+   "plage": [
+    0.02,
+    0.045
+   ]
+  },
+  "retard_moteur": {
+   "valeur": 0.01,
+   "unite": "s",
+   "type_source": "mesure pendule",
+   "source": "pendule t_d 10 ms ; régime 2-5 ms au banc",
+   "plage": [
+    0.005,
+    0.02
+   ]
+  },
+  "kv_eff": {
+   "valeur": 198.96753472735358,
+   "unite": "rad/s/V",
+   "type_source": "fiche",
+   "source": "KV à vide (le régime en charge suit du modèle physique)",
+   "plage": [
+    189.0191579909859,
+    208.91591146372127
+   ]
+  },
+  "rayon_helice": {
+   "valeur": 0.0647,
+   "unite": "m",
+   "type_source": "fiche",
+   "source": "Gemfan 51466 : 5,1\"",
+   "plage": null
+  },
+  "A_disque": {
+   "valeur": 0.012949927661435948,
+   "unite": "m2",
+   "type_source": "calcul",
+   "source": "π (R² − R_moyeu²), moyeu 8 mm",
+   "plage": null
+  },
+  "z_helice_haut": {
+   "valeur": 0.0496,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "repère bloc moteur (tourne avec le cardan)",
+   "plage": null
+  },
+  "z_helice_bas": {
+   "valeur": -0.0496,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "idem",
+   "plage": null
+  },
+  "rpm_max_6S": {
+   "valeur": 31832.0,
+   "unite": "tr/min",
+   "type_source": "calcul",
+   "source": "modèle physique à 22,2 V, plein gaz",
+   "plage": [
+    30240.399999999998,
+    33423.6
+   ]
+  },
+  "poussee_max_totale": {
+   "valeur": 25.07,
+   "unite": "N",
+   "type_source": "calcul",
+   "source": "plein gaz, SoC 50 %, chute de tension et pertes coaxiales comprises",
+   "plage": [
+    21.804000000000002,
+    30.765
+   ]
+  },
+  "poussee_sur_poids_max": {
+   "valeur": 1.98,
+   "unite": "-",
+   "type_source": "calcul",
+   "source": "idem (pleine : 2.31, basse : 1.87)",
+   "plage": [
+    1.683,
+    2.4255
+   ]
+  },
+  "gaz_vol_stationnaire": {
+   "valeur": [
+    0.605,
+    0.619
+   ],
+   "unite": "-",
+   "type_source": "calcul",
+   "source": "u (haut, bas) à SoC 50 %, couple de lacet nul",
+   "plage": [
+    0.541,
+    0.644
+   ]
+  },
+  "courant_vol_stationnaire": {
+   "valeur": 21.1,
+   "unite": "A",
+   "type_source": "calcul",
+   "source": "batterie, 2 moteurs + 0,6 A avionique",
+   "plage": [
+    17.935000000000002,
+    24.265
+   ]
+  },
+  "autonomie_vol_stationnaire": {
+   "valeur": 177.0,
+   "unite": "s",
+   "type_source": "calcul",
+   "source": "80 % de 1300 mAh",
+   "plage": [
+    141.6,
+    212.4
+   ]
+  },
+  "I_moteur_max": {
+   "valeur": 45.0,
+   "unite": "A",
+   "type_source": "fiche",
+   "source": "EMAX crête 6S ; ESC Tekko32 65 A continus/voie",
+   "plage": null
+  },
+  "rapport_trim_lacet": {
+   "valeur": 1.025978352085154,
+   "unite": "-",
+   "type_source": "calcul",
+   "source": "Ω_bas/Ω_haut pour couple de lacet nul",
+   "plage": [
+    0.9759000729485332,
+    1.0846522890932808
+   ]
+  },
+  "dN_lacet_d_epsilon": {
+   "valeur": 0.3085,
+   "unite": "N.m",
+   "type_source": "calcul",
+   "source": "couple de lacet par unité de ΔΩ/Ω antisymétrique (vol stationnaire)",
+   "plage": [
+    0.231375,
+    0.385625
+   ]
+  },
+  "n_cellules": {
+   "valeur": 6.0,
+   "unite": "-",
+   "type_source": "fiche",
+   "source": "Tattu R-Line V4 1300 6S 130C",
+   "plage": null
+  },
+  "capacite": {
+   "valeur": 1.3,
+   "unite": "A.h",
+   "type_source": "fiche",
+   "source": "nominale",
+   "plage": [
+    1.1,
+    1.3
+   ]
+  },
+  "r_interne": {
+   "valeur": 0.039,
+   "unite": "ohm",
+   "type_source": "estimation",
+   "source": "6 x 5,5 mΩ (4-8 mΩ relevés, neuf) + 6 mΩ connectique",
+   "plage": [
+    0.025,
+    0.065
+   ],
+   "note": "le jeu de base avait 0,12 Ω (trop pessimiste pour une 130C) ; vieillissement/froid : x2"
+  },
+  "ocv_soc": {
+   "valeur": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "unite": "-",
+   "type_source": "littérature",
+   "source": "grille de SoC pour ocv_cellule",
+   "plage": null
+  },
+  "ocv_cellule": {
+   "valeur": [
+    3.3,
+    3.5,
+    3.6,
+    3.68,
+    3.73,
+    3.77,
+    3.81,
+    3.86,
+    3.92,
+    4.0,
+    4.08,
+    4.2
+   ],
+   "unite": "V",
+   "type_source": "littérature",
+   "source": "courbe OCV LiPo typique au repos",
+   "plage": null,
+   "note": "±30 mV"
+  },
+  "ocv_vide": {
+   "valeur": 3.5,
+   "unite": "V/cellule",
+   "type_source": "littérature",
+   "source": "SoC ~5 %",
+   "plage": null
+  },
+  "ocv_plein": {
+   "valeur": 4.2,
+   "unite": "V/cellule",
+   "type_source": "fiche",
+   "source": "",
+   "plage": null
+  },
+  "cardan_course_cmd": {
+   "valeur": 0.2617993877991494,
+   "unite": "rad",
+   "type_source": "CAO",
+   "source": "±15° en commande (CAO, THETA)",
+   "plage": null
+  },
+  "cardan_butee": {
+   "valeur": 0.33161255787892263,
+   "unite": "rad",
+   "type_source": "CAO",
+   "source": "butée mécanique ≥ 19° (mesure sur la CAO : premier contact 20-26°)",
+   "plage": null
+  },
+  "biellette_rapport": {
+   "valeur": 1.4666666666666666,
+   "unite": "-",
+   "type_source": "CAO",
+   "source": "sin φ_servo = (Z_biel/R_bras) sin θ_cardan, levier 22 mm / bras 15 mm",
+   "plage": null,
+   "note": "PAS 1:1 : le servo tourne de 22.3° pour 15° de cardan (28.5° pour 19°)"
+  },
+  "servo_vitesse_vide": {
+   "valeur": 11.635528346628863,
+   "unite": "rad/s",
+   "type_source": "fiche",
+   "source": "STS3032 : 0,09 s/60° à 6 V (667°/s, arbre du servo)",
+   "plage": [
+    10.471975511965978,
+    12.79908118129175
+   ]
+  },
+  "servo_vitesse_max": {
+   "valeur": 6.346651825433927,
+   "unite": "rad/s",
+   "type_source": "calcul",
+   "source": "au cardan : vitesse à vide x (15/22) x 0,8 (charge, PD)",
+   "plage": [
+    4.5590504972632315,
+    7.933314781792408
+   ],
+   "note": "364°/s au neutre ; rapport dθ/dφ = 0.682 au neutre, 0.653 à 15°"
+  },
+  "servo_couple_bloque": {
+   "valeur": 0.44129925,
+   "unite": "N.m",
+   "type_source": "fiche",
+   "source": "4,5 kg·cm à 6 V (1,2 A)",
+   "plage": null
+  },
+  "cardan_couple_max": {
+   "valeur": 0.6472389,
+   "unite": "N.m",
+   "type_source": "calcul",
+   "source": "couple bloqué ramené au cardan (x 22/15)",
+   "plage": [
+    0.5177911199999999,
+    0.77668668
+   ]
+  },
+  "servo_acc_max": {
+   "valeur": 1500.0,
+   "unite": "rad/s2",
+   "type_source": "estimation",
+   "source": "couple bloqué/J = 3714 rad/s² ; pendule (ST3025) A = 2140 ; marge pour frottement et courant",
+   "plage": [
+    800.0,
+    3000.0
+   ]
+  },
+  "servo_omega": {
+   "valeur": 195.0,
+   "unite": "rad/s",
+   "type_source": "mesure pendule",
+   "source": "ω_s du PD interne Feetech (ST3025 identifié sur le pendule) ; STS3032 même firmware",
+   "plage": [
+    140.0,
+    250.0
+   ]
+  },
+  "servo_tau": {
+   "valeur": 0.02,
+   "unite": "s",
+   "type_source": "mesure pendule",
+   "source": "1er ordre équivalent (2ζ/ω_s ~ 10-20 ms + saturation de vitesse)",
+   "plage": [
+    0.012,
+    0.035
+   ]
+  },
+  "servo_kv": {
+   "valeur": 200.0,
+   "unite": "1/s",
+   "type_source": "mesure pendule",
+   "source": "gain P en vitesse (≈ ω_s) — compatibilité avec le jeu de base",
+   "plage": [
+    140.0,
+    250.0
+   ]
+  },
+  "servo_retard": {
+   "valeur": 0.015,
+   "unite": "s",
+   "type_source": "mesure pendule",
+   "source": "pendule : 23 ms commande→tête dont ~10 ms de période de l'ESP32 ; bus 1 Mbit/s",
+   "plage": [
+    0.008,
+    0.03
+   ]
+  },
+  "servo_quantum": {
+   "valeur": 0.00104589599174021,
+   "unite": "rad",
+   "type_source": "fiche",
+   "source": "4096 pas/tr (0,088°) x 15/22 -> 0.060° au cardan",
+   "plage": null
+  },
+  "servo_jeu": {
+   "valeur": 0.005949986086344306,
+   "unite": "rad",
+   "type_source": "estimation",
+   "source": "jeu réducteur 0,3-1,3° (STS3215, pendule) x 15/22 + rotules",
+   "plage": [
+    0.0,
+    0.015469963824495196
+   ]
+  },
+  "H_net_rotors_vol": {
+   "valeur": 0.0002728929797775057,
+   "unite": "N.m.s",
+   "type_source": "calcul",
+   "source": "J_rotor (Ω_bas − Ω_haut) au trim ; gyroscopie ≈ H x ω_corps (≈ 0.0008 N·m à 3 rad/s)",
+   "plage": [
+    0.0,
+    0.0005457859595550114
+   ]
+  },
+  "reaction_cardan_typique": {
+   "valeur": 0.261411,
+   "unite": "N.m",
+   "type_source": "calcul",
+   "source": "J_mobile x servo_acc_max : couple de réaction sur le corps, à modéliser (vs M_TVC 15° = 0.46 N·m)",
+   "plage": [
+    0.1307055,
+    0.3921165
+   ]
+  },
+  "troncons": {
+   "valeur": [
+    [
+     -0.088,
+     0.0985,
+     0.16519999999999999
+    ],
+    [
+     0.0985,
+     0.1665,
+     0.1153
+    ],
+    [
+     0.1665,
+     0.3545,
+     0.06540000000000001
+    ],
+    [
+     0.3545,
+     0.4865,
+     0.03270000000000001
+    ]
+   ],
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "[z_bas, z_haut, Ø moyen] : jupe+cage Ø164, cône d'admission, tubes Ø65, nez (profil_ext.json)",
+   "plage": null
+  },
+  "d_ref": {
+   "valeur": 0.1652,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "Ø de référence aéro (bas)",
+   "plage": null
+  },
+  "A_ref": {
+   "valeur": 0.02143,
+   "unite": "m2",
+   "type_source": "calcul",
+   "source": "π d_ref²/4",
+   "plage": null
+  },
+  "A_laterale": {
+   "valeur": 0.05809,
+   "unite": "m2",
+   "type_source": "CAO",
+   "source": "surface projetée latérale (enveloppe, sans ailerons)",
+   "plage": null
+  },
+  "z_A_laterale": {
+   "valeur": 0.1234,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "centre de la surface latérale",
+   "plage": null
+  },
+  "cd_transverse": {
+   "valeur": 1.0,
+   "unite": "-",
+   "type_source": "littérature",
+   "source": "cylindre en écoulement transversal Re ~ 1e5 (Cd 1,0-1,2) ; partie basse ajourée et pleine d'hélices/moteurs -> 0,7-1,0",
+   "plage": [
+    0.7,
+    1.2
+   ]
+  },
+  "cd_axial": {
+   "valeur": 0.9,
+   "unite": "-",
+   "type_source": "estimation",
+   "source": "estimation : corps court L/d ≈ 3.5, culot ouvert Ø164, coques ajourées ~54 % (traînée de culot + de frottement + interne ; Hoerner, Fluid-Dynamic Drag ch. 3 et 13)",
+   "plage": [
+    0.6,
+    1.4
+   ],
+   "note": "descente culot en avant : 1.1"
+  },
+  "aileron_n": {
+   "valeur": 3.0,
+   "unite": "-",
+   "type_source": "CAO",
+   "source": "",
+   "plage": null
+  },
+  "aileron_angles": {
+   "valeur": [
+    1.3962634015954636,
+    3.490658503988659,
+    5.585053606381854
+   ],
+   "unite": "rad",
+   "type_source": "CAO",
+   "source": "",
+   "plage": null
+  },
+  "aileron_aire": {
+   "valeur": 0.00297,
+   "unite": "m2",
+   "type_source": "CAO",
+   "source": "trapèze racine 62 / saumon 26 mm, envergure 67 mm",
+   "plage": null
+  },
+  "aileron_centre": {
+   "valeur": [
+    0.1163,
+    -0.0521
+   ],
+   "unite": "m",
+   "type_source": "calcul",
+   "source": "[rayon, z] du centre de poussée des ailerons (Barrowman, montée)",
+   "plage": null
+  },
+  "aileron_cna": {
+   "valeur": 1.0373668475422284,
+   "unite": "1/rad",
+   "type_source": "littérature",
+   "source": "Barrowman, 3 ailerons + interférence, réf. A_ref",
+   "plage": [
+    0.7780251356566713,
+    1.2967085594277856
+   ]
+  },
+  "CN_alpha_montee": {
+   "valeur": 3.037,
+   "unite": "1/rad",
+   "type_source": "littérature",
+   "source": "Barrowman (réf. A_ref) : nez (ogive Ø65) 0.31@z=0.425, transition Ø65->Ø164 1.69@z=0.128, 3 ailerons 1.04@z=-0.052",
+   "plage": [
+    2.1258999999999997,
+    3.9481
+   ]
+  },
+  "z_cp_montee": {
+   "valeur": 0.0969,
+   "unite": "m",
+   "type_source": "littérature",
+   "source": "centre de poussée aéro, Barrowman",
+   "plage": null,
+   "note": "marge statique 0.27 calibre(s), STABLE"
+  },
+  "somme_CNa_dz_montee": {
+   "valeur": -0.1355,
+   "unite": "m",
+   "type_source": "calcul",
+   "source": "M_aéro = q A_ref α Σ C_Nα,i (z_i − z_cg)",
+   "plage": [
+    -0.1897,
+    -0.0813
+   ]
+  },
+  "CN_alpha_descente": {
+   "valeur": 1.037,
+   "unite": "1/rad",
+   "type_source": "littérature",
+   "source": "Barrowman (réf. A_ref) : culot ouvert Ø164 (« nez » plat) 2.00@z=-0.088, rétreint Ø164->Ø65 -1.69@z=0.128, nez (rétreint Ø65->0) -0.31@z=0.420, 3 ailerons 1.04@z=-0.075",
+   "plage": [
+    0.4148,
+    1.6592
+   ]
+  },
+  "z_cp_descente": {
+   "valeur": -0.5795,
+   "unite": "m",
+   "type_source": "littérature",
+   "source": "centre de poussée aéro, Barrowman",
+   "plage": null,
+   "note": "marge statique -4.36 calibre(s), INSTABLE"
+  },
+  "somme_CNa_dz_descente": {
+   "valeur": -0.7479,
+   "unite": "m",
+   "type_source": "calcul",
+   "source": "M_aéro = q A_ref α Σ C_Nα,i (z_i − z_cg)",
+   "plage": [
+    -1.27143,
+    -0.22437000000000004
+   ]
+  },
+  "amort_tangage_aero": {
+   "valeur": 0.0008451750912500002,
+   "unite": "kg/m",
+   "type_source": "calcul",
+   "source": "M_q = −c V q avec c = ½ρ A_ref Σ|C_Nα,i|Δz_i² (0.0084 N·m·s/rad à 10 m/s)",
+   "plage": [
+    0.0004225875456250001,
+    0.0012677626368750002
+   ]
+  },
+  "amort_tangage_quadratique": {
+   "valeur": 0.000181,
+   "unite": "N.m.s2/rad2",
+   "type_source": "calcul",
+   "source": "traînée transverse en rotation pure : −k |q| q",
+   "plage": [
+    9.05e-05,
+    0.00027150000000000004
+   ]
+  },
+  "c_ram": {
+   "valeur": 0.025000583115927153,
+   "unite": "s/m",
+   "type_source": "calcul",
+   "source": "traînée de quantité de mouvement : F = −c_ram T v_perp (k_md = ṁ = 0.317 N·s/m en stationnaire)",
+   "plage": [
+    0.012539724654360937,
+    0.030048019454789417
+   ],
+   "note": "forme linéaire en T de le jeu de base ; plus fidèle : ∝ sqrt(T)"
+  },
+  "z_ram": {
+   "valeur": 0.05,
+   "unite": "m",
+   "type_source": "estimation",
+   "source": "entre le plan des hélices (z = 0) et l'admission (z ≈ 0,10)",
+   "plage": [
+    0.0,
+    0.1
+   ]
+  },
+  "v_h": {
+   "valeur": 20.0,
+   "unite": "m/s",
+   "type_source": "calcul",
+   "source": "vitesse induite idéale du coaxial en stationnaire (charge du disque ~960 N/m²)",
+   "plage": [
+    18.0,
+    22.0
+   ]
+  },
+  "vrs_plage_descente": {
+   "valeur": [
+    6.0,
+    30.0
+   ],
+   "unite": "m/s",
+   "type_source": "littérature",
+   "source": "anneau tourbillonnaire : descente axiale 0,3-1,5 v_h (Leishman ; Johnson 2005)",
+   "plage": null,
+   "note": "les descentes visées (10-20 m/s) sont DANS cette plage"
+  },
+  "vrs_leishman_k": {
+   "valeur": [
+    1.15,
+    -1.125,
+    -1.372,
+    -1.718,
+    -0.655
+   ],
+   "unite": "-",
+   "type_source": "littérature",
+   "source": "v_i/v_h = κ + k1 x + … + k4 x⁴, x = V_c/v_h ∈ [−2, 0]",
+   "plage": null
+  },
+  "rho_air": {
+   "valeur": 1.225,
+   "unite": "kg/m3",
+   "type_source": "littérature",
+   "source": "ISA niveau de la mer",
+   "plage": [
+    1.1,
+    1.25
+   ]
+  },
+  "pied_rayon": {
+   "valeur": 0.15,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "axe du fuseau de saumon des ailerons (patins)",
+   "plage": null
+  },
+  "pied_z": {
+   "valeur": -0.106,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "petit plat d'appui au sol (z = −106 mm)",
+   "plage": null
+  },
+  "jupe_rayon": {
+   "valeur": 0.0826,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "rayon extérieur de la jupe",
+   "plage": null
+  },
+  "jupe_z": {
+   "valeur": -0.088,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "bas de la jupe",
+   "plage": null
+  },
+  "nez_z": {
+   "valeur": 0.4865,
+   "unite": "m",
+   "type_source": "CAO",
+   "source": "pointe du nez (caméra)",
+   "plage": null
+  },
+  "gravite": {
+   "valeur": 9.80665,
+   "unite": "m/s2",
+   "type_source": "littérature",
+   "source": "standard",
+   "plage": null
+  },
+  "angle_basculement_sol": {
+   "valeur": 0.2942121389605058,
+   "unite": "rad",
+   "type_source": "calcul",
+   "source": "3 patins à r = 150 mm, CdG à 248 mm du sol",
+   "plage": null
+  }
+ }
+}

@@ -1,0 +1,6458 @@
+{
+ "_lisez_moi": "Manifeste des modèles 3D du site (générés par cao/outils/). Unités : mètres, axe haut +Y. Compression meshopt (EXT_meshopt_compression + KHR_mesh_quantization) : charger avec GLTFLoader.setMeshoptDecoder(MeshoptDecoder) (three/examples/jsm/libs/meshopt_decoder.module.js). Les nœuds listés dans « pieces » sont des ancêtres des maillages : remonter du maillage cliqué au premier nœud listé.",
+ "fusee": {
+  "fichier": "fusee.glb",
+  "unites": "m",
+  "axe_haut": "+Y",
+  "origine": "centre du cardan (pivot de poussée)",
+  "compression": "meshopt",
+  "boite_min": [
+   -0.1455,
+   -0.106,
+   -0.1522
+  ],
+  "boite_max": [
+   0.1194,
+   0.487,
+   0.1009
+  ],
+  "hauteur_m": 0.593,
+  "cdg": [
+   0.0008,
+   0.143,
+   -0.0025
+  ],
+  "cdg_note": "export CAO du 25/11/2026 (centrage du modèle 3D) ; masses et CdG du simulateur : 1,293 kg, 141,5 mm au-dessus du cardan",
+  "triangles": {
+   "uniques": 467282,
+   "affiches": 852926
+  },
+  "instances_exportees": 454,
+  "hierarchie": "fusee > cardan_mobile > cardan_x > cardan_y > {helice_haut, helice_bas}",
+  "pivots": {
+   "cardan_mobile": {
+    "noeud": "cardan_mobile",
+    "origine": [
+     0,
+     0,
+     0
+    ],
+    "note": "groupe de tout ce qui bouge avec le cardan ; tourner autour de X et Z oriente la poussée"
+   },
+   "cardan_x": {
+    "noeud": "cardan_x",
+    "origine": [
+     0,
+     0,
+     0
+    ],
+    "axe": [
+     1,
+     0,
+     0
+    ],
+    "note": "étage EXTÉRIEUR (cadre de cardan) : rotation autour de X glTF (= X FreeCAD, servo X), débattement visé ±15°"
+   },
+   "cardan_y": {
+    "noeud": "cardan_y",
+    "origine": [
+     0,
+     0,
+     0
+    ],
+    "axe": [
+     0,
+     0,
+     -1
+    ],
+    "note": "étage INTÉRIEUR (bloc moteur coaxial), imbriqué dans cardan_x : rotation autour de -Z glTF (= +Y FreeCAD, servo Y), débattement visé ±15°"
+   },
+   "helice_haut": {
+    "noeud": "helice_haut",
+    "axe": [
+     0,
+     1,
+     0
+    ],
+    "note": "hélice Gemfan 51466 CW : rotation autour de Y local, sens horaire vu de dessus (rotation.y < 0)"
+   },
+   "helice_bas": {
+    "noeud": "helice_bas",
+    "axe": [
+     0,
+     1,
+     0
+    ],
+    "note": "hélice Gemfan 51466 CCW : rotation autour de Y local, sens anti-horaire vu de dessus (rotation.y > 0)"
+   }
+  },
+  "pieces": [
+   {
+    "nom_noeud": "Bati",
+    "nom_lisible_fr": "Bâti du cardan (TVC)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0807,
+     -0.01,
+     -0.0807
+    ],
+    "boite_max": [
+     0.0807,
+     0.01,
+     0.0807
+    ],
+    "eclate": {
+     "direction": [
+      0,
+      1,
+      0
+     ],
+     "distance_m": 0.0
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M3_TVC",
+    "nom_lisible_fr": "Insert laiton à chaud M3 (TVC)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 8,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.0,
+     -0.0004
+    ],
+    "boite_min": [
+     -0.0765,
+     -0.0073,
+     -0.0807
+    ],
+    "boite_max": [
+     0.0766,
+     0.0073,
+     0.0799
+    ],
+    "eclate": {
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "distance_m": 0.05
+    }
+   },
+   {
+    "nom_noeud": "Cadre",
+    "nom_lisible_fr": "Cadre de cardan (anneau extérieur)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0,
+     0.01,
+     0.0
+    ],
+    "boite_min": [
+     -0.0315,
+     -0.006,
+     -0.027
+    ],
+    "boite_max": [
+     0.0315,
+     0.026,
+     0.027
+    ],
+    "eclate": {
+     "direction": [
+      0.9889,
+      0.1483,
+      0.0
+     ],
+     "distance_m": 0.0303
+    }
+   },
+   {
+    "nom_noeud": "Demi_moyeu_haut",
+    "nom_lisible_fr": "Demi-moyeu haut (bloc moteur)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.01,
+     -0.0035
+    ],
+    "boite_min": [
+     -0.017,
+     -0.0059,
+     -0.026
+    ],
+    "boite_max": [
+     0.017,
+     0.026,
+     0.019
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0045
+    }
+   },
+   {
+    "nom_noeud": "Demi_moyeu_bas",
+    "nom_lisible_fr": "Demi-moyeu bas (bloc moteur)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     -0.015,
+     0.0
+    ],
+    "boite_min": [
+     -0.017,
+     -0.026,
+     -0.017
+    ],
+    "boite_max": [
+     0.017,
+     -0.004,
+     0.017
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0067
+    }
+   },
+   {
+    "nom_noeud": "Moteur_haut",
+    "nom_lisible_fr": "Moteur EMAX ECO II 2207 1900 KV (haut)",
+    "groupe": "propulsion",
+    "couleur": "#29292e",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.0421,
+     0.0
+    ],
+    "boite_min": [
+     -0.0137,
+     0.026,
+     -0.0137
+    ],
+    "boite_max": [
+     0.0137,
+     0.0581,
+     0.0137
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0189
+    }
+   },
+   {
+    "nom_noeud": "Moteur_bas",
+    "nom_lisible_fr": "Moteur EMAX ECO II 2207 1900 KV (bas)",
+    "groupe": "propulsion",
+    "couleur": "#29292e",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     -0.0421,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0137,
+     -0.0581,
+     -0.0137
+    ],
+    "boite_max": [
+     0.0137,
+     -0.026,
+     0.0137
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0189
+    }
+   },
+   {
+    "nom_noeud": "Helice_haut_CW",
+    "nom_lisible_fr": "Hélice Gemfan 51466 (CW)",
+    "groupe": "propulsion",
+    "couleur": "#121214",
+    "instances": 1,
+    "parent": "helice_haut",
+    "centre": [
+     0.015,
+     0.0496,
+     0.0
+    ],
+    "boite_min": [
+     -0.0336,
+     0.0451,
+     -0.056
+    ],
+    "boite_max": [
+     0.0635,
+     0.0541,
+     0.056
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0223
+    }
+   },
+   {
+    "nom_noeud": "Helice_bas_CCW",
+    "nom_lisible_fr": "Hélice Gemfan 51466 (CCW)",
+    "groupe": "propulsion",
+    "couleur": "#121214",
+    "instances": 1,
+    "parent": "helice_bas",
+    "centre": [
+     0.015,
+     -0.0496,
+     0.0
+    ],
+    "boite_min": [
+     -0.0336,
+     -0.0541,
+     -0.056
+    ],
+    "boite_max": [
+     0.0635,
+     -0.0451,
+     0.056
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0223
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_helice_haut",
+    "nom_lisible_fr": "Écrou d'hélice M5 nylstop (haut)",
+    "groupe": "propulsion",
+    "couleur": "#40ff14",
+    "instances": 1,
+    "parent": "helice_haut",
+    "centre": [
+     -0.0,
+     0.0548,
+     0.0
+    ],
+    "boite_min": [
+     -0.0059,
+     0.0517,
+     -0.0059
+    ],
+    "boite_max": [
+     0.0059,
+     0.0579,
+     0.0059
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0247
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_helice_bas",
+    "nom_lisible_fr": "Écrou d'hélice M5 nylstop (bas)",
+    "groupe": "propulsion",
+    "couleur": "#40ff14",
+    "instances": 1,
+    "parent": "helice_bas",
+    "centre": [
+     -0.0,
+     -0.0548,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0059,
+     -0.0579,
+     -0.0059
+    ],
+    "boite_max": [
+     0.0059,
+     -0.0517,
+     0.0059
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0247
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M3x8_bloc_moteur",
+    "nom_lisible_fr": "Vis ISO 4762 M3x8 (bloc moteur)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 8,
+    "parent": "cardan_y",
+    "centre": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "boite_min": [
+     -0.0108,
+     -0.0287,
+     -0.0107
+    ],
+    "boite_max": [
+     0.0107,
+     0.0287,
+     0.0107
+    ],
+    "eclate": {
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "distance_m": 0.05
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M3_bloc_moteur",
+    "nom_lisible_fr": "Insert laiton à chaud M3 (bloc moteur)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 6,
+    "parent": "cardan_y",
+    "centre": [
+     -0.0,
+     -0.0009,
+     0.0
+    ],
+    "boite_min": [
+     -0.0154,
+     -0.004,
+     -0.019
+    ],
+    "boite_max": [
+     0.0154,
+     0.0023,
+     0.019
+    ],
+    "eclate": {
+     "direction": [
+      1.0,
+      -0.0081,
+      0.0
+     ],
+     "distance_m": 0.05
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M3x25_bloc_moteur",
+    "nom_lisible_fr": "Vis ISO 4762 M3x25 (bloc moteur)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 4,
+    "parent": "cardan_y",
+    "centre": [
+     -0.0,
+     -0.015,
+     0.0
+    ],
+    "boite_min": [
+     -0.0159,
+     -0.029,
+     -0.0159
+    ],
+    "boite_max": [
+     0.0159,
+     -0.001,
+     0.0159
+    ],
+    "eclate": {
+     "direction": [
+      0.991,
+      -0.1338,
+      0.0
+     ],
+     "distance_m": 0.0505
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M2_bloc_moteur",
+    "nom_lisible_fr": "Insert laiton à chaud M2 (bloc moteur)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.022,
+     -0.024
+    ],
+    "boite_min": [
+     -0.0019,
+     0.0201,
+     -0.026
+    ],
+    "boite_max": [
+     0.0019,
+     0.0239,
+     -0.022
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.1942,
+      -0.981
+     ],
+     "distance_m": 0.051
+    }
+   },
+   {
+    "nom_noeud": "Roulement_plusY",
+    "nom_lisible_fr": "Roulement 684ZZ (pivot plusY)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#dbdee3",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0,
+     0.0,
+     -0.025
+    ],
+    "boite_min": [
+     -0.0045,
+     -0.0045,
+     -0.027
+    ],
+    "boite_max": [
+     0.0045,
+     0.0045,
+     -0.023
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "distance_m": 0.03
+    }
+   },
+   {
+    "nom_noeud": "Vis_epaulee_ISO_7379_M3_l8_bloc_moteur",
+    "nom_lisible_fr": "Vis épaulée ISO 7379 M3 l8 (bloc moteur)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 2,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "boite_min": [
+     -0.0035,
+     -0.0035,
+     -0.03
+    ],
+    "boite_max": [
+     0.0035,
+     0.0035,
+     0.03
+    ],
+    "eclate": {
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "distance_m": 0.05
+    }
+   },
+   {
+    "nom_noeud": "Roulement_moinsY",
+    "nom_lisible_fr": "Roulement 684ZZ (pivot moinsY)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#dbdee3",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0,
+     0.0,
+     0.025
+    ],
+    "boite_min": [
+     -0.0045,
+     -0.0045,
+     0.023
+    ],
+    "boite_max": [
+     0.0045,
+     0.0045,
+     0.027
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "distance_m": 0.03
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M3_cadre_de_cardan",
+    "nom_lisible_fr": "Insert laiton à chaud M3 (cadre de cardan)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 2,
+    "parent": "cardan_x",
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "boite_min": [
+     -0.0315,
+     -0.0023,
+     -0.0023
+    ],
+    "boite_max": [
+     0.0315,
+     0.0023,
+     0.0023
+    ],
+    "eclate": {
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "distance_m": 0.05
+    }
+   },
+   {
+    "nom_noeud": "Roulement_plusX",
+    "nom_lisible_fr": "Roulement 684ZZ (pivot plusX)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#dbdee3",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0375,
+     -0.0,
+     0.0
+    ],
+    "boite_min": [
+     0.0355,
+     -0.0045,
+     -0.0045
+    ],
+    "boite_max": [
+     0.0395,
+     0.0045,
+     0.0045
+    ],
+    "eclate": {
+     "direction": [
+      0,
+      1,
+      0
+     ],
+     "distance_m": 0.0
+    }
+   },
+   {
+    "nom_noeud": "Vis_epaulee_ISO_7379_M3_l8_cadre_de_cardan",
+    "nom_lisible_fr": "Vis épaulée ISO 7379 M3 l8 (cadre de cardan)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 2,
+    "parent": "cardan_x",
+    "centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "boite_min": [
+     -0.0425,
+     -0.0035,
+     -0.0035
+    ],
+    "boite_max": [
+     0.0425,
+     0.0035,
+     0.0035
+    ],
+    "eclate": {
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "distance_m": 0.05
+    }
+   },
+   {
+    "nom_noeud": "Roulement_moinsX",
+    "nom_lisible_fr": "Roulement 684ZZ (pivot moinsX)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#dbdee3",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0375,
+     0.0,
+     0.0
+    ],
+    "boite_min": [
+     -0.0395,
+     -0.0045,
+     -0.0045
+    ],
+    "boite_max": [
+     -0.0355,
+     0.0045,
+     0.0045
+    ],
+    "eclate": {
+     "direction": [
+      0,
+      1,
+      0
+     ],
+     "distance_m": 0.0
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M2_cadre_de_cardan",
+    "nom_lisible_fr": "Insert laiton à chaud M2 (cadre de cardan)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0265,
+     0.022,
+     0.0
+    ],
+    "boite_min": [
+     0.0245,
+     0.0201,
+     -0.0019
+    ],
+    "boite_max": [
+     0.0285,
+     0.0239,
+     0.0019
+    ],
+    "eclate": {
+     "direction": [
+      0.981,
+      0.1942,
+      0.0
+     ],
+     "distance_m": 0.051
+    }
+   },
+   {
+    "nom_noeud": "Servo_Y",
+    "nom_lisible_fr": "Servo Feetech STS3032 (cardan Y)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#c7c9d1",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0342,
+     -0.0018,
+     -0.043
+    ],
+    "boite_min": [
+     -0.0502,
+     -0.0157,
+     -0.049
+    ],
+    "boite_max": [
+     -0.0182,
+     0.012,
+     -0.037
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0008
+    }
+   },
+   {
+    "nom_noeud": "Palonnier_Y",
+    "nom_lisible_fr": "Palonnier Feetech 25T (cardan Y)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#9ea8bd",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.04,
+     0.0143,
+     -0.043
+    ],
+    "boite_min": [
+     -0.049,
+     0.012,
+     -0.052
+    ],
+    "boite_max": [
+     -0.031,
+     0.0165,
+     -0.034
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0064
+    }
+   },
+   {
+    "nom_noeud": "Bras_Y",
+    "nom_lisible_fr": "Bras de servo imprimé (cardan Y)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.04,
+     0.017,
+     -0.038
+    ],
+    "boite_min": [
+     -0.049,
+     0.014,
+     -0.052
+    ],
+    "boite_max": [
+     -0.0311,
+     0.02,
+     -0.0241
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0077
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M2_TVC",
+    "nom_lisible_fr": "Insert laiton à chaud M2 (TVC)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 6,
+    "parent": "fusee",
+    "centre": [
+     -0.0044,
+     0.0111,
+     -0.0352
+    ],
+    "boite_min": [
+     -0.0561,
+     0.0022,
+     -0.0571
+    ],
+    "boite_max": [
+     0.0474,
+     0.02,
+     -0.0134
+    ],
+    "eclate": {
+     "direction": [
+      -0.1234,
+      0.0994,
+      -0.9874
+     ],
+     "distance_m": 0.0502
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x5_TVC",
+    "nom_lisible_fr": "Vis ISO 4762 M2x5 (TVC)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 8,
+    "parent": "fusee",
+    "centre": [
+     0.0028,
+     0.0155,
+     -0.042
+    ],
+    "boite_min": [
+     -0.0461,
+     0.012,
+     -0.0491
+    ],
+    "boite_max": [
+     0.0516,
+     0.019,
+     -0.0349
+    ],
+    "eclate": {
+     "direction": [
+      0.0659,
+      0.1382,
+      -0.9882
+     ],
+     "distance_m": 0.0505
+    }
+   },
+   {
+    "nom_noeud": "Bride_Y",
+    "nom_lisible_fr": "Bride de servo (cardan Y)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0342,
+     0.0078,
+     -0.043
+    ],
+    "boite_min": [
+     -0.0579,
+     0.0063,
+     -0.0518
+    ],
+    "boite_max": [
+     -0.0106,
+     0.0093,
+     -0.0343
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0035
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x6_TVC",
+    "nom_lisible_fr": "Vis ISO 4762 M2x6 (TVC)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 4,
+    "parent": "fusee",
+    "centre": [
+     -0.0044,
+     0.0073,
+     -0.0352
+    ],
+    "boite_min": [
+     -0.0561,
+     0.0033,
+     -0.0571
+    ],
+    "boite_max": [
+     0.0474,
+     0.0113,
+     -0.0133
+    ],
+    "eclate": {
+     "direction": [
+      -0.1238,
+      0.0656,
+      -0.9901
+     ],
+     "distance_m": 0.0501
+    }
+   },
+   {
+    "nom_noeud": "Servo_X",
+    "nom_lisible_fr": "Servo Feetech STS3032 (cardan X)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#c7c9d1",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0455,
+     -0.0018,
+     -0.0352
+    ],
+    "boite_min": [
+     0.0395,
+     -0.0157,
+     -0.0512
+    ],
+    "boite_max": [
+     0.0515,
+     0.012,
+     -0.0192
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0008
+    }
+   },
+   {
+    "nom_noeud": "Palonnier_X",
+    "nom_lisible_fr": "Palonnier Feetech 25T (cardan X)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#9ea8bd",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0455,
+     0.0143,
+     -0.041
+    ],
+    "boite_min": [
+     0.0365,
+     0.012,
+     -0.05
+    ],
+    "boite_max": [
+     0.0545,
+     0.0165,
+     -0.032
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0064
+    }
+   },
+   {
+    "nom_noeud": "Bras_X",
+    "nom_lisible_fr": "Bras de servo imprimé (cardan X)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0405,
+     0.017,
+     -0.041
+    ],
+    "boite_min": [
+     0.0266,
+     0.014,
+     -0.05
+    ],
+    "boite_max": [
+     0.0545,
+     0.02,
+     -0.0321
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0077
+    }
+   },
+   {
+    "nom_noeud": "Bride_X",
+    "nom_lisible_fr": "Bride de servo (cardan X)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0455,
+     0.0078,
+     -0.0352
+    ],
+    "boite_min": [
+     0.0367,
+     0.0063,
+     -0.0589
+    ],
+    "boite_max": [
+     0.0542,
+     0.0093,
+     -0.0116
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0035
+    }
+   },
+   {
+    "nom_noeud": "Rotule_cardan_Y",
+    "nom_lisible_fr": "Embout à rotule M2 (rotule cardan y)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#bf1f1a",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     -0.0052,
+     0.022,
+     -0.028
+    ],
+    "boite_min": [
+     -0.015,
+     0.0175,
+     -0.03
+    ],
+    "boite_max": [
+     0.0045,
+     0.0265,
+     -0.026
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0099
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x8_bloc_moteur",
+    "nom_lisible_fr": "Vis ISO 4762 M2x8 (bloc moteur)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.022,
+     -0.027
+    ],
+    "boite_min": [
+     -0.0019,
+     0.0201,
+     -0.032
+    ],
+    "boite_max": [
+     0.0019,
+     0.0239,
+     -0.022
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.1942,
+      -0.981
+     ],
+     "distance_m": 0.051
+    }
+   },
+   {
+    "nom_noeud": "Rotule_servo_Y",
+    "nom_lisible_fr": "Embout à rotule M2 (rotule servo y)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#bf1f1a",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0348,
+     0.022,
+     -0.028
+    ],
+    "boite_min": [
+     -0.0445,
+     0.02,
+     -0.0325
+    ],
+    "boite_max": [
+     -0.025,
+     0.024,
+     -0.0235
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0099
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x8_TVC",
+    "nom_lisible_fr": "Vis ISO 4762 M2x8 (TVC)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 2,
+    "parent": "fusee",
+    "centre": [
+     -0.0048,
+     0.021,
+     -0.0345
+    ],
+    "boite_min": [
+     -0.0419,
+     0.016,
+     -0.0429
+    ],
+    "boite_max": [
+     0.0324,
+     0.026,
+     -0.0261
+    ],
+    "eclate": {
+     "direction": [
+      -0.1354,
+      0.1857,
+      -0.9732
+     ],
+     "distance_m": 0.0509
+    }
+   },
+   {
+    "nom_noeud": "Tige_Y",
+    "nom_lisible_fr": "Biellette (tige filetée M2 L22)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#b8b8bd",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.02,
+     0.022,
+     -0.028
+    ],
+    "boite_min": [
+     -0.031,
+     0.021,
+     -0.029
+    ],
+    "boite_max": [
+     -0.009,
+     0.023,
+     -0.027
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0099
+    }
+   },
+   {
+    "nom_noeud": "Rotule_cardan_X",
+    "nom_lisible_fr": "Embout à rotule M2 (rotule cardan x)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#bf1f1a",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0305,
+     0.022,
+     -0.0052
+    ],
+    "boite_min": [
+     0.0285,
+     0.0175,
+     -0.015
+    ],
+    "boite_max": [
+     0.0325,
+     0.0265,
+     0.0045
+    ],
+    "eclate": {
+     "direction": [
+      0.9361,
+      0.3134,
+      -0.1596
+     ],
+     "distance_m": 0.0316
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x8_cadre_de_cardan",
+    "nom_lisible_fr": "Vis ISO 4762 M2x8 (cadre de cardan)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0295,
+     0.022,
+     0.0
+    ],
+    "boite_min": [
+     0.0245,
+     0.0201,
+     -0.0019
+    ],
+    "boite_max": [
+     0.0345,
+     0.0239,
+     0.0019
+    ],
+    "eclate": {
+     "direction": [
+      0.981,
+      0.1942,
+      0.0
+     ],
+     "distance_m": 0.051
+    }
+   },
+   {
+    "nom_noeud": "Rotule_servo_X",
+    "nom_lisible_fr": "Embout à rotule M2 (rotule servo x)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#bf1f1a",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0305,
+     0.022,
+     -0.0358
+    ],
+    "boite_min": [
+     0.026,
+     0.02,
+     -0.0455
+    ],
+    "boite_max": [
+     0.035,
+     0.024,
+     -0.026
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0099
+    }
+   },
+   {
+    "nom_noeud": "Tige_X",
+    "nom_lisible_fr": "Biellette (tige filetée M2 L23)",
+    "groupe": "actionneurs du cardan",
+    "couleur": "#b8b8bd",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0305,
+     0.022,
+     -0.0205
+    ],
+    "boite_min": [
+     0.0295,
+     0.021,
+     -0.032
+    ],
+    "boite_max": [
+     0.0315,
+     0.023,
+     -0.009
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0099
+    }
+   },
+   {
+    "nom_noeud": "Jupe_basse",
+    "nom_lisible_fr": "Jupe basse",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     -0.0441,
+     -0.0002
+    ],
+    "boite_min": [
+     -0.0825,
+     -0.088,
+     -0.0826
+    ],
+    "boite_max": [
+     0.0826,
+     -0.0002,
+     0.0823
+    ],
+    "eclate": {
+     "direction": [
+      0.996,
+      -0.0898,
+      0.0
+     ],
+     "distance_m": 0.2209
+    }
+   },
+   {
+    "nom_noeud": "Cage_dadmission",
+    "nom_lisible_fr": "Cage d'admission d'air",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.0909,
+     -0.0001
+    ],
+    "boite_min": [
+     -0.0825,
+     0.0002,
+     -0.0826
+    ],
+    "boite_max": [
+     0.0825,
+     0.1816,
+     0.0825
+    ],
+    "eclate": {
+     "direction": [
+      0.9832,
+      0.1828,
+      0.0
+     ],
+     "distance_m": 0.2238
+    }
+   },
+   {
+    "nom_noeud": "Cone_dentree",
+    "nom_lisible_fr": "Cône d'entrée d'air",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0005,
+     0.1211,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0315,
+     0.0782,
+     -0.0301
+    ],
+    "boite_max": [
+     0.0305,
+     0.164,
+     0.0301
+    ],
+    "eclate": {
+     "direction": [
+      0.9707,
+      0.2404,
+      0.0
+     ],
+     "distance_m": 0.2266
+    }
+   },
+   {
+    "nom_noeud": "Tube_batterie",
+    "nom_lisible_fr": "Tube batterie",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.214,
+     0.0
+    ],
+    "boite_min": [
+     -0.0327,
+     0.172,
+     -0.0327
+    ],
+    "boite_max": [
+     0.0327,
+     0.256,
+     0.0327
+    ],
+    "eclate": {
+     "direction": [
+      0.9161,
+      0.401,
+      0.0
+     ],
+     "distance_m": 0.2402
+    }
+   },
+   {
+    "nom_noeud": "Tube_electronique",
+    "nom_lisible_fr": "Tube électronique",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2915,
+     0.0
+    ],
+    "boite_min": [
+     -0.0326,
+     0.241,
+     -0.0327
+    ],
+    "boite_max": [
+     0.0326,
+     0.342,
+     0.0327
+    ],
+    "eclate": {
+     "direction": [
+      0.8589,
+      0.5121,
+      0.0
+     ],
+     "distance_m": 0.2561
+    }
+   },
+   {
+    "nom_noeud": "Chassis_electronique",
+    "nom_lisible_fr": "Châssis électronique",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.3491,
+     0.0
+    ],
+    "boite_min": [
+     -0.0293,
+     0.2515,
+     -0.0148
+    ],
+    "boite_max": [
+     0.0293,
+     0.4466,
+     0.0149
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.1571
+    }
+   },
+   {
+    "nom_noeud": "Nez",
+    "nom_lisible_fr": "Nez",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0002,
+     0.4064,
+     0.0001
+    ],
+    "boite_min": [
+     -0.0322,
+     0.327,
+     -0.0322
+    ],
+    "boite_max": [
+     0.0325,
+     0.4859,
+     0.0324
+    ],
+    "eclate": {
+     "direction": [
+      0.769,
+      0.6392,
+      0.0
+     ],
+     "distance_m": 0.2861
+    }
+   },
+   {
+    "nom_noeud": "Pack",
+    "nom_lisible_fr": "Batterie LiPo 6S Tattu R-Line V4 1300 mAh",
+    "groupe": "batterie",
+    "couleur": "#b800ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.211,
+     0.0033
+    ],
+    "boite_min": [
+     -0.0195,
+     0.172,
+     -0.0158
+    ],
+    "boite_max": [
+     0.0195,
+     0.25,
+     0.0225
+    ],
+    "eclate": {
+     "direction": [
+      0.5342,
+      0.8454,
+      0.0
+     ],
+     "distance_m": 0.1123
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M3_fuselage",
+    "nom_lisible_fr": "Insert laiton à chaud M3 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 29,
+    "parent": "fusee",
+    "centre": [
+     -0.0054,
+     0.1252,
+     -0.0106
+    ],
+    "boite_min": [
+     -0.0806,
+     -0.0863,
+     -0.0824
+    ],
+    "boite_max": [
+     0.0698,
+     0.3368,
+     0.0611
+    ],
+    "eclate": {
+     "direction": [
+      -0.3013,
+      0.7479,
+      -0.5914
+     ],
+     "distance_m": 0.0753
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_7380_M3x8_fuselage",
+    "nom_lisible_fr": "Vis ISO 7380 M3x8 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 30,
+    "parent": "fusee",
+    "centre": [
+     -0.0023,
+     0.1252,
+     -0.0016
+    ],
+    "boite_min": [
+     -0.0843,
+     -0.0868,
+     -0.0864
+    ],
+    "boite_max": [
+     0.0796,
+     0.3373,
+     0.0832
+    ],
+    "eclate": {
+     "direction": [
+      0.6638,
+      0.7479,
+      0.0
+     ],
+     "distance_m": 0.0753
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_7380_M3x12_fuselage",
+    "nom_lisible_fr": "Vis ISO 7380 M3x12 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 3,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.1659,
+     -0.0066
+    ],
+    "boite_min": [
+     -0.026,
+     0.1581,
+     -0.0295
+    ],
+    "boite_max": [
+     0.0261,
+     0.1736,
+     0.0162
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.8309,
+      -0.5565
+     ],
+     "distance_m": 0.0899
+    }
+   },
+   {
+    "nom_noeud": "ESC",
+    "nom_lisible_fr": "ESC T-Motor F55A Pro II",
+    "groupe": "électronique",
+    "couleur": "#1a1a1c",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.3012,
+     0.0148
+    ],
+    "boite_min": [
+     -0.0225,
+     0.2806,
+     0.0111
+    ],
+    "boite_max": [
+     0.0225,
+     0.3218,
+     0.0184
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9144,
+      0.4048
+     ],
+     "distance_m": 0.1482
+    }
+   },
+   {
+    "nom_noeud": "microSD",
+    "nom_lisible_fr": "Lecteur microSD Adafruit",
+    "groupe": "électronique",
+    "couleur": "#1a1a1c",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0158,
+     0.3115,
+     -0.0002
+    ],
+    "boite_min": [
+     0.0023,
+     0.2988,
+     -0.0019
+    ],
+    "boite_max": [
+     0.0293,
+     0.3242,
+     0.0016
+    ],
+    "eclate": {
+     "direction": [
+      0.3935,
+      0.9193,
+      -0.005
+     ],
+     "distance_m": 0.1525
+    }
+   },
+   {
+    "nom_noeud": "Insert_laiton_a_chaud_M2_fuselage",
+    "nom_lisible_fr": "Insert laiton à chaud M2 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#dba83d",
+    "instances": 29,
+    "parent": "fusee",
+    "centre": [
+     0.0256,
+     0.1945,
+     -0.0316
+    ],
+    "boite_min": [
+     -0.0219,
+     -0.0815,
+     -0.0731
+    ],
+    "boite_max": [
+     0.0731,
+     0.4705,
+     0.01
+    ],
+    "eclate": {
+     "direction": [
+      0.3122,
+      0.8683,
+      -0.3854
+     ],
+     "distance_m": 0.1008
+    }
+   },
+   {
+    "nom_noeud": "IMU",
+    "nom_lisible_fr": "IMU BNO085",
+    "groupe": "électronique",
+    "couleur": "#731a8c",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.412,
+     0.0114
+    ],
+    "boite_min": [
+     -0.0129,
+     0.4043,
+     0.01
+    ],
+    "boite_max": [
+     0.0129,
+     0.4198,
+     0.0127
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9514,
+      0.3079
+     ],
+     "distance_m": 0.1949
+    }
+   },
+   {
+    "nom_noeud": "Bus_servo",
+    "nom_lisible_fr": "Adaptateur bus servo Waveshare",
+    "groupe": "électronique",
+    "couleur": "#1a479e",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0005,
+     0.415,
+     -0.0049
+    ],
+    "boite_min": [
+     -0.0173,
+     0.394,
+     -0.0114
+    ],
+    "boite_max": [
+     0.0162,
+     0.436,
+     0.0016
+    ],
+    "eclate": {
+     "direction": [
+      -0.0311,
+      0.9521,
+      -0.3043
+     ],
+     "distance_m": 0.1962
+    }
+   },
+   {
+    "nom_noeud": "ESP32",
+    "nom_lisible_fr": "ESP32-S3 Waveshare DEV-KIT N8R8 (contrôleur de vol)",
+    "groupe": "électronique",
+    "couleur": "#1a1a1c",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.3611,
+     -0.0028
+    ],
+    "boite_min": [
+     -0.0127,
+     0.3296,
+     -0.0051
+    ],
+    "boite_max": [
+     0.0127,
+     0.3927,
+     -0.0004
+    ],
+    "eclate": {
+     "direction": [
+      0.3464,
+      0.9381,
+      0.0
+     ],
+     "distance_m": 0.1732
+    }
+   },
+   {
+    "nom_noeud": "Barometre",
+    "nom_lisible_fr": "Baromètre BMP390",
+    "groupe": "électronique",
+    "couleur": "#1a479e",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.388,
+     0.0137
+    ],
+    "boite_min": [
+     -0.016,
+     0.378,
+     0.01
+    ],
+    "boite_max": [
+     0.016,
+     0.398,
+     0.0173
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9457,
+      0.325
+     ],
+     "distance_m": 0.1846
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M3x8_fuselage",
+    "nom_lisible_fr": "Vis ISO 4762 M3x8 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 4,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.303,
+     0.0123
+    ],
+    "boite_min": [
+     -0.018,
+     0.285,
+     0.0068
+    ],
+    "boite_max": [
+     0.018,
+     0.321,
+     0.0178
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9389,
+      0.3443
+     ],
+     "distance_m": 0.1452
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x5_fuselage",
+    "nom_lisible_fr": "Vis ISO 4762 M2x5 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 17,
+    "parent": "fusee",
+    "centre": [
+     0.0285,
+     0.1941,
+     -0.0298
+    ],
+    "boite_min": [
+     -0.0161,
+     -0.0813,
+     -0.0731
+    ],
+    "boite_max": [
+     0.0731,
+     0.4695,
+     0.0136
+    ],
+    "eclate": {
+     "direction": [
+      0.3434,
+      0.8679,
+      -0.359
+     ],
+     "distance_m": 0.1006
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x8_fuselage",
+    "nom_lisible_fr": "Vis ISO 4762 M2x8 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 6,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.3306,
+     -0.0099
+    ],
+    "boite_min": [
+     -0.0159,
+     0.2521,
+     -0.0354
+    ],
+    "boite_max": [
+     0.0159,
+     0.409,
+     0.0156
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9479,
+      -0.3186
+     ],
+     "distance_m": 0.1569
+    }
+   },
+   {
+    "nom_noeud": "Nacelle_ICM",
+    "nom_lisible_fr": "Nacelle IMU ICM-42688-P",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2591,
+     0.003
+    ],
+    "boite_min": [
+     -0.0188,
+     0.2565,
+     -0.0061
+    ],
+    "boite_max": [
+     0.0188,
+     0.2617,
+     0.0121
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.1166
+    }
+   },
+   {
+    "nom_noeud": "ICM",
+    "nom_lisible_fr": "IMU ICM-42688-P",
+    "groupe": "électronique",
+    "couleur": "#0f6b2e",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2604,
+     0.003
+    ],
+    "boite_min": [
+     -0.011,
+     0.2591,
+     -0.0055
+    ],
+    "boite_max": [
+     0.011,
+     0.2616,
+     0.0115
+    ],
+    "eclate": {
+     "direction": [
+      0.4558,
+      0.8901,
+      0.0
+     ],
+     "distance_m": 0.1316
+    }
+   },
+   {
+    "nom_noeud": "Silentbloc_ICM_1",
+    "nom_lisible_fr": "Silentbloc M2 (IMU) 1",
+    "groupe": "électronique",
+    "couleur": "#2666f2",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.016,
+     0.2573,
+     -0.0035
+    ],
+    "boite_min": [
+     0.0138,
+     0.2545,
+     -0.0057
+    ],
+    "boite_max": [
+     0.0182,
+     0.2601,
+     -0.0013
+    ],
+    "eclate": {
+     "direction": [
+      0.4495,
+      0.8879,
+      -0.0983
+     ],
+     "distance_m": 0.1304
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x10_fuselage",
+    "nom_lisible_fr": "Vis ISO 4762 M2x10 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 8,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.3139,
+     0.0068
+    ],
+    "boite_min": [
+     -0.0179,
+     0.2515,
+     -0.0054
+    ],
+    "boite_max": [
+     0.0179,
+     0.3763,
+     0.019
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9427,
+      0.3337
+     ],
+     "distance_m": 0.1498
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_ISO_4032_M2_fuselage",
+    "nom_lisible_fr": "Écrou ISO 4032 M2 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 4,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2609,
+     0.003
+    ],
+    "boite_min": [
+     -0.0183,
+     0.2601,
+     -0.0055
+    ],
+    "boite_max": [
+     0.0183,
+     0.2617,
+     0.0115
+    ],
+    "eclate": {
+     "direction": [
+      0.3918,
+      0.92,
+      0.0
+     ],
+     "distance_m": 0.1276
+    }
+   },
+   {
+    "nom_noeud": "Silentbloc_ICM_2",
+    "nom_lisible_fr": "Silentbloc M2 (IMU) 2",
+    "groupe": "électronique",
+    "couleur": "#2666f2",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.016,
+     0.2573,
+     -0.0035
+    ],
+    "boite_min": [
+     -0.0182,
+     0.2545,
+     -0.0057
+    ],
+    "boite_max": [
+     -0.0138,
+     0.2601,
+     -0.0013
+    ],
+    "eclate": {
+     "direction": [
+      -0.4495,
+      0.8879,
+      -0.0983
+     ],
+     "distance_m": 0.1304
+    }
+   },
+   {
+    "nom_noeud": "Silentbloc_ICM_3",
+    "nom_lisible_fr": "Silentbloc M2 (IMU) 3",
+    "groupe": "électronique",
+    "couleur": "#2666f2",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.016,
+     0.2573,
+     0.0095
+    ],
+    "boite_min": [
+     -0.0182,
+     0.2545,
+     0.0073
+    ],
+    "boite_max": [
+     -0.0138,
+     0.2601,
+     0.0117
+    ],
+    "eclate": {
+     "direction": [
+      -0.3956,
+      0.8879,
+      0.2349
+     ],
+     "distance_m": 0.1304
+    }
+   },
+   {
+    "nom_noeud": "Silentbloc_ICM_4",
+    "nom_lisible_fr": "Silentbloc M2 (IMU) 4",
+    "groupe": "électronique",
+    "couleur": "#2666f2",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.016,
+     0.2573,
+     0.0095
+    ],
+    "boite_min": [
+     0.0138,
+     0.2545,
+     0.0073
+    ],
+    "boite_max": [
+     0.0182,
+     0.2601,
+     0.0117
+    ],
+    "eclate": {
+     "direction": [
+      0.3956,
+      0.8879,
+      0.2349
+     ],
+     "distance_m": 0.1304
+    }
+   },
+   {
+    "nom_noeud": "Aileron_80",
+    "nom_lisible_fr": "Aileron 80°",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0155,
+     -0.058,
+     -0.115
+    ],
+    "boite_min": [
+     0.0004,
+     -0.106,
+     -0.1522
+    ],
+    "boite_max": [
+     0.0305,
+     -0.01,
+     -0.0778
+    ],
+    "eclate": {
+     "direction": [
+      0.1318,
+      -0.161,
+      -0.9781
+     ],
+     "distance_m": 0.1621
+    }
+   },
+   {
+    "nom_noeud": "Aileron_200",
+    "nom_lisible_fr": "Aileron 200°",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.1086,
+     -0.058,
+     0.0353
+    ],
+    "boite_min": [
+     -0.1455,
+     -0.106,
+     0.0148
+    ],
+    "boite_max": [
+     -0.0717,
+     -0.01,
+     0.0558
+    ],
+    "eclate": {
+     "direction": [
+      -0.9386,
+      -0.161,
+      0.3051
+     ],
+     "distance_m": 0.1621
+    }
+   },
+   {
+    "nom_noeud": "Aileron_320",
+    "nom_lisible_fr": "Aileron 320°",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0864,
+     -0.058,
+     0.0713
+    ],
+    "boite_min": [
+     0.0534,
+     -0.106,
+     0.0417
+    ],
+    "boite_max": [
+     0.1194,
+     -0.01,
+     0.1009
+    ],
+    "eclate": {
+     "direction": [
+      0.7612,
+      -0.161,
+      0.6282
+     ],
+     "distance_m": 0.1621
+    }
+   },
+   {
+    "nom_noeud": "BEC",
+    "nom_lisible_fr": "BEC Matek PM12S-4A",
+    "groupe": "électronique",
+    "couleur": "#2e52bf",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.351,
+     0.0135
+    ],
+    "boite_min": [
+     -0.0165,
+     0.3259,
+     0.01
+    ],
+    "boite_max": [
+     0.0165,
+     0.3761,
+     0.017
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9348,
+      0.3551
+     ],
+     "distance_m": 0.169
+    }
+   },
+   {
+    "nom_noeud": "Capteur_hauteur",
+    "nom_lisible_fr": "Capteur de hauteur MTF-01 (flux optique + lidar)",
+    "groupe": "électronique",
+    "couleur": "#141417",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0584,
+     -0.0804,
+     -0.0584
+    ],
+    "boite_min": [
+     0.0429,
+     -0.0875,
+     -0.0739
+    ],
+    "boite_max": [
+     0.0739,
+     -0.0732,
+     -0.0429
+    ],
+    "eclate": {
+     "direction": [
+      0.6055,
+      -0.5164,
+      -0.6055
+     ],
+     "distance_m": 0.0701
+    }
+   },
+   {
+    "nom_noeud": "GPS",
+    "nom_lisible_fr": "GPS Foxeer M10Q",
+    "groupe": "électronique",
+    "couleur": "#d9ccb3",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.4426,
+     0.0
+    ],
+    "boite_min": [
+     -0.009,
+     0.4386,
+     -0.009
+    ],
+    "boite_max": [
+     0.009,
+     0.4466,
+     0.009
+    ],
+    "eclate": {
+     "direction": [
+      0.2884,
+      0.9575,
+      0.0
+     ],
+     "distance_m": 0.208
+    }
+   },
+   {
+    "nom_noeud": "Camera_FPV",
+    "nom_lisible_fr": "Caméra FPV Caddx Baby Ratel 2",
+    "groupe": "électronique",
+    "couleur": "#1a1a1c",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.4767,
+     0.0
+    ],
+    "boite_min": [
+     -0.007,
+     0.4665,
+     -0.007
+    ],
+    "boite_max": [
+     0.007,
+     0.487,
+     0.007
+    ],
+    "eclate": {
+     "direction": [
+      0.2694,
+      0.963,
+      0.0
+     ],
+     "distance_m": 0.2227
+    }
+   },
+   {
+    "nom_noeud": "Traineau_baie_video",
+    "nom_lisible_fr": "Traîneau de la baie vidéo",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.131,
+     -0.0007
+    ],
+    "boite_min": [
+     -0.0255,
+     0.098,
+     -0.0114
+    ],
+    "boite_max": [
+     0.0255,
+     0.164,
+     0.0099
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.059
+    }
+   },
+   {
+    "nom_noeud": "VTX",
+    "nom_lisible_fr": "Émetteur vidéo Rush Tank Tiny",
+    "groupe": "électronique",
+    "couleur": "#bf9e1a",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.134,
+     0.0034
+    ],
+    "boite_min": [
+     -0.0063,
+     0.1255,
+     0.001
+    ],
+    "boite_max": [
+     0.0063,
+     0.1425,
+     0.0057
+    ],
+    "eclate": {
+     "direction": [
+      0.7053,
+      0.7089,
+      0.0
+     ],
+     "distance_m": 0.0851
+    }
+   },
+   {
+    "nom_noeud": "Antenne_video",
+    "nom_lisible_fr": "Antenne vidéo Foxeer Lollipop 4",
+    "groupe": "électronique",
+    "couleur": "#121214",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.1046,
+     0.0035
+    ],
+    "boite_min": [
+     -0.0087,
+     0.0948,
+     -0.0052
+    ],
+    "boite_max": [
+     0.0087,
+     0.1143,
+     0.0122
+    ],
+    "eclate": {
+     "direction": [
+      0.7868,
+      0.6172,
+      0.0
+     ],
+     "distance_m": 0.0763
+    }
+   },
+   {
+    "nom_noeud": "Recepteur_ELRS",
+    "nom_lisible_fr": "Récepteur ELRS RadioMaster RP4TD",
+    "groupe": "électronique",
+    "couleur": "#1a1a1c",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.01,
+     0.31,
+     0.0015
+    ],
+    "boite_min": [
+     -0.0219,
+     0.3019,
+     -0.0005
+    ],
+    "boite_max": [
+     0.0019,
+     0.3181,
+     0.0035
+    ],
+    "eclate": {
+     "direction": [
+      -0.3907,
+      0.9186,
+      0.0586
+     ],
+     "distance_m": 0.1519
+    }
+   },
+   {
+    "nom_noeud": "Pont_UART",
+    "nom_lisible_fr": "Pont UART SC16IS752",
+    "groupe": "électronique",
+    "couleur": "#1f4cb8",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0085,
+     0.278,
+     0.0009
+    ],
+    "boite_min": [
+     -0.0217,
+     0.2644,
+     -0.0017
+    ],
+    "boite_max": [
+     0.0047,
+     0.2916,
+     0.0035
+    ],
+    "eclate": {
+     "direction": [
+      -0.43,
+      0.9017,
+      0.0455
+     ],
+     "distance_m": 0.1387
+    }
+   },
+   {
+    "nom_noeud": "Adhesif_pont_UART",
+    "nom_lisible_fr": "Adhésif mousse (pont uart)",
+    "groupe": "électronique",
+    "couleur": "#f0f0eb",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0085,
+     0.278,
+     0.004
+    ],
+    "boite_min": [
+     -0.0205,
+     0.2655,
+     0.0035
+    ],
+    "boite_max": [
+     0.0035,
+     0.2905,
+     0.0046
+    ],
+    "eclate": {
+     "direction": [
+      -0.3913,
+      0.9017,
+      0.1841
+     ],
+     "distance_m": 0.1387
+    }
+   },
+   {
+    "nom_noeud": "Condensateur_ESC",
+    "nom_lisible_fr": "Condensateur d'ESC 35 V",
+    "groupe": "électronique",
+    "couleur": "#1f2973",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0015,
+     0.271,
+     0.0139
+    ],
+    "boite_min": [
+     -0.013,
+     0.266,
+     0.0089
+    ],
+    "boite_max": [
+     0.01,
+     0.276,
+     0.0189
+    ],
+    "eclate": {
+     "direction": [
+      -0.0474,
+      0.8973,
+      0.4389
+     ],
+     "distance_m": 0.1359
+    }
+   },
+   {
+    "nom_noeud": "Buzzer_de_detresse",
+    "nom_lisible_fr": "Buzzer de détresse VIFLY Finder 2",
+    "groupe": "électronique",
+    "couleur": "#333338",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.1344,
+     -0.0075
+    ],
+    "boite_min": [
+     -0.008,
+     0.1214,
+     -0.014
+    ],
+    "boite_max": [
+     0.008,
+     0.1474,
+     -0.001
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.7099,
+      -0.7043
+     ],
+     "distance_m": 0.0852
+    }
+   },
+   {
+    "nom_noeud": "Bride_baie_video",
+    "nom_lisible_fr": "Bride VTX",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.134,
+     0.0055
+    ],
+    "boite_min": [
+     -0.0149,
+     0.1307,
+     0.0045
+    ],
+    "boite_max": [
+     0.0149,
+     0.1373,
+     0.0065
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0603
+    }
+   },
+   {
+    "nom_noeud": "Vis_ISO_4762_M2x6_fuselage",
+    "nom_lisible_fr": "Vis ISO 4762 M2x6 (fuselage)",
+    "groupe": "visserie",
+    "couleur": "#40ff14",
+    "instances": 4,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.1501,
+     0.0003
+    ],
+    "boite_min": [
+     -0.0219,
+     0.1321,
+     -0.0079
+    ],
+    "boite_max": [
+     0.0219,
+     0.168,
+     0.0085
+    ],
+    "eclate": {
+     "direction": [
+      0.595,
+      0.8037,
+      0.0
+     ],
+     "distance_m": 0.084
+    }
+   },
+   {
+    "nom_noeud": "Patte_retenue_d",
+    "nom_lisible_fr": "Patte de retenue du traîneau",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0202,
+     0.1643,
+     -0.0033
+    ],
+    "boite_min": [
+     0.0158,
+     0.1625,
+     -0.009
+    ],
+    "boite_max": [
+     0.0245,
+     0.166,
+     0.0025
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0739
+    }
+   },
+   {
+    "nom_noeud": "Patte_retenue_g",
+    "nom_lisible_fr": "Patte de retenue du traîneau",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0202,
+     0.1643,
+     0.0033
+    ],
+    "boite_min": [
+     -0.0245,
+     0.1625,
+     -0.0025
+    ],
+    "boite_max": [
+     -0.0158,
+     0.166,
+     0.009
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0739
+    }
+   },
+   {
+    "nom_noeud": "Adhesif_recepteur",
+    "nom_lisible_fr": "Adhésif mousse (récepteur)",
+    "groupe": "électronique",
+    "couleur": "#f0f0eb",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.01,
+     0.31,
+     0.004
+    ],
+    "boite_min": [
+     -0.017,
+     0.2995,
+     0.0035
+    ],
+    "boite_max": [
+     -0.003,
+     0.3205,
+     0.0046
+    ],
+    "eclate": {
+     "direction": [
+      -0.3669,
+      0.9186,
+      0.1467
+     ],
+     "distance_m": 0.1519
+    }
+   },
+   {
+    "nom_noeud": "Antenne_radio_A",
+    "nom_lisible_fr": "Antenne ELRS A",
+    "groupe": "électronique",
+    "couleur": "#1a1a1a",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.024,
+     0.36,
+     -0.0054
+    ],
+    "boite_min": [
+     0.0225,
+     0.3325,
+     -0.0098
+    ],
+    "boite_max": [
+     0.0255,
+     0.3875,
+     -0.001
+    ],
+    "eclate": {
+     "direction": [
+      0.3388,
+      0.9377,
+      -0.0762
+     ],
+     "distance_m": 0.1728
+    }
+   },
+   {
+    "nom_noeud": "Antenne_radio_B",
+    "nom_lisible_fr": "Antenne ELRS B",
+    "groupe": "électronique",
+    "couleur": "#1a1a1a",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2965,
+     -0.0094
+    ],
+    "boite_min": [
+     -0.0275,
+     0.295,
+     -0.0138
+    ],
+    "boite_max": [
+     0.0275,
+     0.298,
+     -0.005
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.912,
+      -0.4101
+     ],
+     "distance_m": 0.1463
+    }
+   },
+   {
+    "nom_noeud": "Bride_GPS",
+    "nom_lisible_fr": "Bride GPS",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.4474,
+     0.0
+    ],
+    "boite_min": [
+     -0.0165,
+     0.4466,
+     -0.0105
+    ],
+    "boite_max": [
+     0.0165,
+     0.4482,
+     0.0105
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.2013
+    }
+   },
+   {
+    "nom_noeud": "Bouchon_camera",
+    "nom_lisible_fr": "Bouchon caméra",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.4655,
+     0.0
+    ],
+    "boite_min": [
+     -0.0145,
+     0.4645,
+     -0.0144
+    ],
+    "boite_max": [
+     0.0145,
+     0.4665,
+     0.0144
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.2095
+    }
+   },
+   {
+    "nom_noeud": "Porte_trappe_batterie",
+    "nom_lisible_fr": "Porte de trappe batterie",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2122,
+     -0.0252
+    ],
+    "boite_min": [
+     -0.0261,
+     0.1687,
+     -0.0335
+    ],
+    "boite_max": [
+     0.0261,
+     0.2558,
+     -0.0169
+    ],
+    "eclate": {
+     "direction": [
+      0.9173,
+      0.3982,
+      0.0
+     ],
+     "distance_m": 0.2398
+    }
+   },
+   {
+    "nom_noeud": "Coaxiaux_antennes",
+    "nom_lisible_fr": "Câbles coaxiaux des antennes",
+    "groupe": "électronique",
+    "couleur": "#1f1f21",
+    "instances": 6,
+    "parent": "fusee",
+    "centre": [
+     0.0059,
+     0.2374,
+     0.0067
+    ],
+    "boite_min": [
+     -0.0127,
+     0.1143,
+     -0.0077
+    ],
+    "boite_max": [
+     0.0246,
+     0.3606,
+     0.021
+    ],
+    "eclate": {
+     "direction": [
+      0.3236,
+      0.8719,
+      0.3675
+     ],
+     "distance_m": 0.1225
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_9_Moteur_haut",
+    "nom_lisible_fr": "Câblage — Moteur haut",
+    "groupe": "câblage",
+    "couleur": "#121212",
+    "instances": 9,
+    "parent": "fusee",
+    "centre": [
+     0.0448,
+     0.1471,
+     0.0081
+    ],
+    "boite_min": [
+     0.006,
+     -0.007,
+     -0.0029
+    ],
+    "boite_max": [
+     0.0836,
+     0.3012,
+     0.0191
+    ],
+    "eclate": {
+     "direction": [
+      0.6609,
+      0.7409,
+      0.1195
+     ],
+     "distance_m": 0.0893
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_9_Moteur_bas",
+    "nom_lisible_fr": "Câblage — Moteur bas",
+    "groupe": "câblage",
+    "couleur": "#121212",
+    "instances": 9,
+    "parent": "fusee",
+    "centre": [
+     -0.045,
+     0.1369,
+     0.0077
+    ],
+    "boite_min": [
+     -0.084,
+     -0.0274,
+     -0.004
+    ],
+    "boite_max": [
+     -0.006,
+     0.3012,
+     0.0194
+    ],
+    "eclate": {
+     "direction": [
+      -0.6877,
+      0.7164,
+      0.1177
+     ],
+     "distance_m": 0.086
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_8_Bus_servo",
+    "nom_lisible_fr": "Câblage — Bus servo",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 38,
+    "parent": "fusee",
+    "centre": [
+     -0.0017,
+     0.2,
+     -0.0386
+    ],
+    "boite_min": [
+     -0.068,
+     -0.0215,
+     -0.072
+    ],
+    "boite_max": [
+     0.0646,
+     0.4215,
+     -0.0052
+    ],
+    "eclate": {
+     "direction": [
+      -0.0244,
+      0.8321,
+      -0.5542
+     ],
+     "distance_m": 0.1082
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_10_MTF_01",
+    "nom_lisible_fr": "Câblage — MTF-01",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 22,
+    "parent": "fusee",
+    "centre": [
+     0.0347,
+     0.1523,
+     -0.0349
+    ],
+    "boite_min": [
+     -0.0004,
+     -0.0764,
+     -0.0725
+    ],
+    "boite_max": [
+     0.0698,
+     0.381,
+     0.0027
+    ],
+    "eclate": {
+     "direction": [
+      0.4644,
+      0.7524,
+      -0.4671
+     ],
+     "distance_m": 0.0911
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_1_Batterie_ESC",
+    "nom_lisible_fr": "Câblage — Batterie - ESC",
+    "groupe": "câblage",
+    "couleur": "#121212",
+    "instances": 12,
+    "parent": "fusee",
+    "centre": [
+     -0.0117,
+     0.3203,
+     -0.0007
+    ],
+    "boite_min": [
+     -0.029,
+     0.2442,
+     -0.0278
+    ],
+    "boite_max": [
+     0.0055,
+     0.3964,
+     0.0264
+    ],
+    "eclate": {
+     "direction": [
+      -0.3836,
+      0.9232,
+      -0.023
+     ],
+     "distance_m": 0.1561
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_2_BAT_BEC",
+    "nom_lisible_fr": "Câblage — BAT - BEC",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 2,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.3047,
+     0.0217
+    ],
+    "boite_min": [
+     -0.0085,
+     0.2811,
+     0.0149
+    ],
+    "boite_max": [
+     0.0085,
+     0.3283,
+     0.0285
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      0.9161,
+      0.4009
+     ],
+     "distance_m": 0.1497
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_4_BEC_6_V_bus_servo",
+    "nom_lisible_fr": "Câblage — BEC 6 V - bus servo",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 2,
+    "parent": "fusee",
+    "centre": [
+     -0.0128,
+     0.3956,
+     0.008
+    ],
+    "boite_min": [
+     -0.0261,
+     0.3733,
+     -0.0065
+    ],
+    "boite_max": [
+     0.0004,
+     0.4178,
+     0.0225
+    ],
+    "eclate": {
+     "direction": [
+      -0.2708,
+      0.9476,
+      0.1693
+     ],
+     "distance_m": 0.1879
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_3_Distribution_5_V",
+    "nom_lisible_fr": "Câblage — Distribution 5 V",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 7,
+    "parent": "fusee",
+    "centre": [
+     0.0071,
+     0.3553,
+     0.0089
+    ],
+    "boite_min": [
+     -0.0125,
+     0.33,
+     -0.0071
+    ],
+    "boite_max": [
+     0.0268,
+     0.3806,
+     0.0248
+    ],
+    "eclate": {
+     "direction": [
+      0.2191,
+      0.9362,
+      0.2747
+     ],
+     "distance_m": 0.1708
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_5_ESC_ESP32",
+    "nom_lisible_fr": "Câblage — ESC - ESP32",
+    "groupe": "câblage",
+    "couleur": "#121212",
+    "instances": 7,
+    "parent": "fusee",
+    "centre": [
+     -0.0036,
+     0.351,
+     0.009
+    ],
+    "boite_min": [
+     -0.0116,
+     0.3218,
+     -0.0003
+    ],
+    "boite_max": [
+     0.0043,
+     0.3803,
+     0.0183
+    ],
+    "eclate": {
+     "direction": [
+      -0.1319,
+      0.9348,
+      0.3297
+     ],
+     "distance_m": 0.169
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_6_I2C",
+    "nom_lisible_fr": "Câblage — I2C",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 17,
+    "parent": "fusee",
+    "centre": [
+     0.0033,
+     0.3578,
+     0.004
+    ],
+    "boite_min": [
+     -0.0204,
+     0.2894,
+     -0.0105
+    ],
+    "boite_max": [
+     0.0271,
+     0.4262,
+     0.0184
+    ],
+    "eclate": {
+     "direction": [
+      0.2222,
+      0.9371,
+      0.2694
+     ],
+     "distance_m": 0.1718
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_11_GPS",
+    "nom_lisible_fr": "Câblage — GPS",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 7,
+    "parent": "fusee",
+    "centre": [
+     0.0144,
+     0.4025,
+     -0.0045
+    ],
+    "boite_min": [
+     0.009,
+     0.3596,
+     -0.0116
+    ],
+    "boite_max": [
+     0.0199,
+     0.4454,
+     0.0027
+    ],
+    "eclate": {
+     "direction": [
+      0.3001,
+      0.9493,
+      -0.0938
+     ],
+     "distance_m": 0.1908
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_7_UART_bus_servo",
+    "nom_lisible_fr": "Câblage — UART bus servo",
+    "groupe": "câblage",
+    "couleur": "#121212",
+    "instances": 4,
+    "parent": "fusee",
+    "centre": [
+     0.0111,
+     0.3819,
+     -0.0078
+    ],
+    "boite_min": [
+     0.0069,
+     0.3337,
+     -0.0135
+    ],
+    "boite_max": [
+     0.0153,
+     0.43,
+     -0.0022
+    ],
+    "eclate": {
+     "direction": [
+      0.2697,
+      0.9441,
+      -0.1895
+     ],
+     "distance_m": 0.182
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_16_Buzzer",
+    "nom_lisible_fr": "Câblage — Buzzer",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 3,
+    "parent": "fusee",
+    "centre": [
+     -0.0044,
+     0.3116,
+     -0.0028
+    ],
+    "boite_min": [
+     -0.0204,
+     0.2657,
+     -0.0092
+    ],
+    "boite_max": [
+     0.0117,
+     0.3575,
+     0.0036
+    ],
+    "eclate": {
+     "direction": [
+      -0.3319,
+      0.9194,
+      -0.2112
+     ],
+     "distance_m": 0.1525
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_17_Configuration_pont",
+    "nom_lisible_fr": "Câblage — Configuration pont",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 3,
+    "parent": "fusee",
+    "centre": [
+     -0.015,
+     0.2892,
+     0.0004
+    ],
+    "boite_min": [
+     -0.0204,
+     0.2881,
+     -0.0011
+    ],
+    "boite_max": [
+     -0.0096,
+     0.2903,
+     0.0019
+    ],
+    "eclate": {
+     "direction": [
+      -0.4185,
+      0.9081,
+      0.0112
+     ],
+     "distance_m": 0.1433
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_12_RP4TD",
+    "nom_lisible_fr": "Câblage — RP4TD",
+    "groupe": "câblage",
+    "couleur": "#fad11a",
+    "instances": 5,
+    "parent": "fusee",
+    "centre": [
+     -0.0043,
+     0.3379,
+     -0.0007
+    ],
+    "boite_min": [
+     -0.0204,
+     0.3055,
+     -0.0059
+    ],
+    "boite_max": [
+     0.0117,
+     0.3703,
+     0.0044
+    ],
+    "eclate": {
+     "direction": [
+      -0.3623,
+      0.9302,
+      -0.059
+     ],
+     "distance_m": 0.1635
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_15_ICM_42688_P",
+    "nom_lisible_fr": "Câblage — ICM-42688-P",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 8,
+    "parent": "fusee",
+    "centre": [
+     0.0066,
+     0.3232,
+     -0.0032
+    ],
+    "boite_min": [
+     -0.0068,
+     0.261,
+     -0.0108
+    ],
+    "boite_max": [
+     0.02,
+     0.3855,
+     0.0044
+    ],
+    "eclate": {
+     "direction": [
+      0.3432,
+      0.9244,
+      -0.1664
+     ],
+     "distance_m": 0.1573
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_16_microSD",
+    "nom_lisible_fr": "Câblage — microSD",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 6,
+    "parent": "fusee",
+    "centre": [
+     0.0042,
+     0.3431,
+     -0.0011
+    ],
+    "boite_min": [
+     -0.0117,
+     0.3008,
+     -0.0066
+    ],
+    "boite_max": [
+     0.02,
+     0.3854,
+     0.0044
+    ],
+    "eclate": {
+     "direction": [
+      0.3504,
+      0.9321,
+      -0.0918
+     ],
+     "distance_m": 0.1656
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_13_Baie_video",
+    "nom_lisible_fr": "Câblage — Baie vidéo",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 15,
+    "parent": "fusee",
+    "centre": [
+     0.0057,
+     0.2662,
+     -0.0123
+    ],
+    "boite_min": [
+     -0.0162,
+     0.1385,
+     -0.0307
+    ],
+    "boite_max": [
+     0.0276,
+     0.394,
+     0.0062
+    ],
+    "eclate": {
+     "direction": [
+      0.1883,
+      0.8941,
+      -0.4063
+     ],
+     "distance_m": 0.134
+    }
+   },
+   {
+    "nom_noeud": "Cablage_Liaison_14_Camera",
+    "nom_lisible_fr": "Câblage — Caméra",
+    "groupe": "câblage",
+    "couleur": "#d9140f",
+    "instances": 10,
+    "parent": "fusee",
+    "centre": [
+     0.0023,
+     0.4086,
+     -0.0055
+    ],
+    "boite_min": [
+     -0.0157,
+     0.3502,
+     -0.0217
+    ],
+    "boite_max": [
+     0.0203,
+     0.467,
+     0.0106
+    ],
+    "eclate": {
+     "direction": [
+      0.1197,
+      0.9507,
+      -0.2862
+     ],
+     "distance_m": 0.1934
+    }
+   }
+  ],
+  "source": "Fusée câblée.FCStd (projet CAO de la fusée, cad/assemblages), copie du 2026-11-25",
+  "poids_octets": 2540888,
+  "extensions": [
+   "KHR_mesh_quantization",
+   "EXT_meshopt_compression"
+  ],
+  "controle": {
+   "pieces_visibles_freecad": 640,
+   "doublons_meme_place": 186,
+   "instances_extraites": 454,
+   "note": "pieces_visibles_freecad = feuilles visibles comptées par FreeCAD (getSubObjects + isElementVisible, compter_visibles.py), y compris les objets listés deux fois (dans un groupe ET dans le Part) ; les doublons au même endroit ne sont exportés qu'une fois"
+  }
+ },
+ "fusee_hero": {
+  "fichier": "fusee_hero.glb",
+  "unites": "m",
+  "axe_haut": "+Y",
+  "origine": "centre du cardan (pivot de poussée)",
+  "compression": "meshopt",
+  "boite_min": [
+   -0.1455,
+   -0.106,
+   -0.1522
+  ],
+  "boite_max": [
+   0.1194,
+   0.4859,
+   0.1009
+  ],
+  "hauteur_m": 0.5919,
+  "cdg": [
+   0.0008,
+   0.143,
+   -0.0025
+  ],
+  "cdg_note": "export CAO du 25/11/2026 (centrage du modèle 3D) ; masses et CdG du simulateur : 1,293 kg, 141,5 mm au-dessus du cardan",
+  "triangles": {
+   "uniques": 54428,
+   "affiches": 60916
+  },
+  "instances_exportees": 20,
+  "hierarchie": "fusee > cardan_mobile > cardan_x > cardan_y > {helice_haut, helice_bas}",
+  "pivots": {
+   "cardan_mobile": {
+    "noeud": "cardan_mobile",
+    "origine": [
+     0,
+     0,
+     0
+    ],
+    "note": "groupe de tout ce qui bouge avec le cardan ; tourner autour de X et Z oriente la poussée"
+   },
+   "cardan_x": {
+    "noeud": "cardan_x",
+    "origine": [
+     0,
+     0,
+     0
+    ],
+    "axe": [
+     1,
+     0,
+     0
+    ],
+    "note": "étage EXTÉRIEUR (cadre de cardan) : rotation autour de X glTF (= X FreeCAD, servo X), débattement visé ±15°"
+   },
+   "cardan_y": {
+    "noeud": "cardan_y",
+    "origine": [
+     0,
+     0,
+     0
+    ],
+    "axe": [
+     0,
+     0,
+     -1
+    ],
+    "note": "étage INTÉRIEUR (bloc moteur coaxial), imbriqué dans cardan_x : rotation autour de -Z glTF (= +Y FreeCAD, servo Y), débattement visé ±15°"
+   },
+   "helice_haut": {
+    "noeud": "helice_haut",
+    "axe": [
+     0,
+     1,
+     0
+    ],
+    "note": "hélice Gemfan 51466 CW : rotation autour de Y local, sens horaire vu de dessus (rotation.y < 0)"
+   },
+   "helice_bas": {
+    "noeud": "helice_bas",
+    "axe": [
+     0,
+     1,
+     0
+    ],
+    "note": "hélice Gemfan 51466 CCW : rotation autour de Y local, sens anti-horaire vu de dessus (rotation.y > 0)"
+   }
+  },
+  "pieces": [
+   {
+    "nom_noeud": "Bati",
+    "nom_lisible_fr": "Bâti du cardan (TVC)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0807,
+     -0.01,
+     -0.0807
+    ],
+    "boite_max": [
+     0.0807,
+     0.01,
+     0.0807
+    ],
+    "eclate": {
+     "direction": [
+      0,
+      1,
+      0
+     ],
+     "distance_m": 0.0
+    }
+   },
+   {
+    "nom_noeud": "Cadre",
+    "nom_lisible_fr": "Cadre de cardan (anneau extérieur)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "cardan_x",
+    "centre": [
+     0.0,
+     0.01,
+     0.0
+    ],
+    "boite_min": [
+     -0.0315,
+     -0.006,
+     -0.027
+    ],
+    "boite_max": [
+     0.0315,
+     0.026,
+     0.027
+    ],
+    "eclate": {
+     "direction": [
+      0.9889,
+      0.1483,
+      0.0
+     ],
+     "distance_m": 0.0303
+    }
+   },
+   {
+    "nom_noeud": "Demi_moyeu_haut",
+    "nom_lisible_fr": "Demi-moyeu haut (bloc moteur)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.01,
+     -0.0035
+    ],
+    "boite_min": [
+     -0.017,
+     -0.0059,
+     -0.026
+    ],
+    "boite_max": [
+     0.017,
+     0.026,
+     0.019
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0045
+    }
+   },
+   {
+    "nom_noeud": "Demi_moyeu_bas",
+    "nom_lisible_fr": "Demi-moyeu bas (bloc moteur)",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     -0.015,
+     0.0
+    ],
+    "boite_min": [
+     -0.017,
+     -0.026,
+     -0.017
+    ],
+    "boite_max": [
+     0.017,
+     -0.004,
+     0.017
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0067
+    }
+   },
+   {
+    "nom_noeud": "Moteur_haut",
+    "nom_lisible_fr": "Moteur EMAX ECO II 2207 1900 KV (haut)",
+    "groupe": "propulsion",
+    "couleur": "#29292e",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     0.0421,
+     0.0
+    ],
+    "boite_min": [
+     -0.0137,
+     0.026,
+     -0.0137
+    ],
+    "boite_max": [
+     0.0137,
+     0.0581,
+     0.0137
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0189
+    }
+   },
+   {
+    "nom_noeud": "Moteur_bas",
+    "nom_lisible_fr": "Moteur EMAX ECO II 2207 1900 KV (bas)",
+    "groupe": "propulsion",
+    "couleur": "#29292e",
+    "instances": 1,
+    "parent": "cardan_y",
+    "centre": [
+     0.0,
+     -0.0421,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0137,
+     -0.0581,
+     -0.0137
+    ],
+    "boite_max": [
+     0.0137,
+     -0.026,
+     0.0137
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0189
+    }
+   },
+   {
+    "nom_noeud": "Helice_haut_CW",
+    "nom_lisible_fr": "Hélice Gemfan 51466 (CW)",
+    "groupe": "propulsion",
+    "couleur": "#121214",
+    "instances": 1,
+    "parent": "helice_haut",
+    "centre": [
+     0.015,
+     0.0496,
+     0.0
+    ],
+    "boite_min": [
+     -0.0336,
+     0.0451,
+     -0.056
+    ],
+    "boite_max": [
+     0.0635,
+     0.0541,
+     0.056
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0223
+    }
+   },
+   {
+    "nom_noeud": "Helice_bas_CCW",
+    "nom_lisible_fr": "Hélice Gemfan 51466 (CCW)",
+    "groupe": "propulsion",
+    "couleur": "#121214",
+    "instances": 1,
+    "parent": "helice_bas",
+    "centre": [
+     0.015,
+     -0.0496,
+     0.0
+    ],
+    "boite_min": [
+     -0.0336,
+     -0.0541,
+     -0.056
+    ],
+    "boite_max": [
+     0.0635,
+     -0.0451,
+     0.056
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0223
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_helice_haut",
+    "nom_lisible_fr": "Écrou d'hélice M5 nylstop (haut)",
+    "groupe": "propulsion",
+    "couleur": "#40ff14",
+    "instances": 1,
+    "parent": "helice_haut",
+    "centre": [
+     -0.0,
+     0.0548,
+     0.0
+    ],
+    "boite_min": [
+     -0.0059,
+     0.0517,
+     -0.0059
+    ],
+    "boite_max": [
+     0.0059,
+     0.0579,
+     0.0059
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "distance_m": 0.0247
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_helice_bas",
+    "nom_lisible_fr": "Écrou d'hélice M5 nylstop (bas)",
+    "groupe": "propulsion",
+    "couleur": "#40ff14",
+    "instances": 1,
+    "parent": "helice_bas",
+    "centre": [
+     -0.0,
+     -0.0548,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0059,
+     -0.0579,
+     -0.0059
+    ],
+    "boite_max": [
+     0.0059,
+     -0.0517,
+     0.0059
+    ],
+    "eclate": {
+     "direction": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "distance_m": 0.0247
+    }
+   },
+   {
+    "nom_noeud": "Jupe_basse",
+    "nom_lisible_fr": "Jupe basse",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     -0.0441,
+     -0.0002
+    ],
+    "boite_min": [
+     -0.0825,
+     -0.088,
+     -0.0826
+    ],
+    "boite_max": [
+     0.0826,
+     -0.0002,
+     0.0823
+    ],
+    "eclate": {
+     "direction": [
+      0.996,
+      -0.0898,
+      0.0
+     ],
+     "distance_m": 0.2209
+    }
+   },
+   {
+    "nom_noeud": "Cage_dadmission",
+    "nom_lisible_fr": "Cage d'admission d'air",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0,
+     0.0909,
+     -0.0001
+    ],
+    "boite_min": [
+     -0.0825,
+     0.0002,
+     -0.0826
+    ],
+    "boite_max": [
+     0.0825,
+     0.1816,
+     0.0825
+    ],
+    "eclate": {
+     "direction": [
+      0.9832,
+      0.1828,
+      0.0
+     ],
+     "distance_m": 0.2238
+    }
+   },
+   {
+    "nom_noeud": "Cone_dentree",
+    "nom_lisible_fr": "Cône d'entrée d'air",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.0005,
+     0.1211,
+     -0.0
+    ],
+    "boite_min": [
+     -0.0315,
+     0.0782,
+     -0.0301
+    ],
+    "boite_max": [
+     0.0305,
+     0.164,
+     0.0301
+    ],
+    "eclate": {
+     "direction": [
+      0.9707,
+      0.2404,
+      0.0
+     ],
+     "distance_m": 0.2266
+    }
+   },
+   {
+    "nom_noeud": "Tube_batterie",
+    "nom_lisible_fr": "Tube batterie",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.214,
+     0.0
+    ],
+    "boite_min": [
+     -0.0327,
+     0.172,
+     -0.0327
+    ],
+    "boite_max": [
+     0.0327,
+     0.256,
+     0.0327
+    ],
+    "eclate": {
+     "direction": [
+      0.9161,
+      0.401,
+      0.0
+     ],
+     "distance_m": 0.2402
+    }
+   },
+   {
+    "nom_noeud": "Tube_electronique",
+    "nom_lisible_fr": "Tube électronique",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2915,
+     0.0
+    ],
+    "boite_min": [
+     -0.0326,
+     0.241,
+     -0.0327
+    ],
+    "boite_max": [
+     0.0326,
+     0.342,
+     0.0327
+    ],
+    "eclate": {
+     "direction": [
+      0.8589,
+      0.5121,
+      0.0
+     ],
+     "distance_m": 0.2561
+    }
+   },
+   {
+    "nom_noeud": "Nez",
+    "nom_lisible_fr": "Nez",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0002,
+     0.4064,
+     0.0001
+    ],
+    "boite_min": [
+     -0.0322,
+     0.327,
+     -0.0322
+    ],
+    "boite_max": [
+     0.0325,
+     0.4859,
+     0.0324
+    ],
+    "eclate": {
+     "direction": [
+      0.769,
+      0.6392,
+      0.0
+     ],
+     "distance_m": 0.2861
+    }
+   },
+   {
+    "nom_noeud": "Aileron_80",
+    "nom_lisible_fr": "Aileron 80°",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0155,
+     -0.058,
+     -0.115
+    ],
+    "boite_min": [
+     0.0004,
+     -0.106,
+     -0.1522
+    ],
+    "boite_max": [
+     0.0305,
+     -0.01,
+     -0.0778
+    ],
+    "eclate": {
+     "direction": [
+      0.1318,
+      -0.161,
+      -0.9781
+     ],
+     "distance_m": 0.1621
+    }
+   },
+   {
+    "nom_noeud": "Aileron_200",
+    "nom_lisible_fr": "Aileron 200°",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     -0.1086,
+     -0.058,
+     0.0353
+    ],
+    "boite_min": [
+     -0.1455,
+     -0.106,
+     0.0148
+    ],
+    "boite_max": [
+     -0.0717,
+     -0.01,
+     0.0558
+    ],
+    "eclate": {
+     "direction": [
+      -0.9386,
+      -0.161,
+      0.3051
+     ],
+     "distance_m": 0.1621
+    }
+   },
+   {
+    "nom_noeud": "Aileron_320",
+    "nom_lisible_fr": "Aileron 320°",
+    "groupe": "structure imprimée",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0864,
+     -0.058,
+     0.0713
+    ],
+    "boite_min": [
+     0.0534,
+     -0.106,
+     0.0417
+    ],
+    "boite_max": [
+     0.1194,
+     -0.01,
+     0.1009
+    ],
+    "eclate": {
+     "direction": [
+      0.7612,
+      -0.161,
+      0.6282
+     ],
+     "distance_m": 0.1621
+    }
+   },
+   {
+    "nom_noeud": "Porte_trappe_batterie",
+    "nom_lisible_fr": "Porte de trappe batterie",
+    "groupe": "coque",
+    "couleur": "#0099ff",
+    "instances": 1,
+    "parent": "fusee",
+    "centre": [
+     0.0,
+     0.2122,
+     -0.0252
+    ],
+    "boite_min": [
+     -0.0261,
+     0.1687,
+     -0.0335
+    ],
+    "boite_max": [
+     0.0261,
+     0.2558,
+     -0.0169
+    ],
+    "eclate": {
+     "direction": [
+      0.9173,
+      0.3982,
+      0.0
+     ],
+     "distance_m": 0.2398
+    }
+   }
+  ],
+  "source": "Fusée câblée.FCStd (projet CAO de la fusée, cad/assemblages), copie du 2026-11-25",
+  "note": "version allégée : coque, ailerons, nez, bâti, cardan, bloc moteur, moteurs et hélices ; électronique, câblage, visserie et servos retirés (invisibles de l'extérieur)",
+  "poids_octets": 332136,
+  "extensions": [
+   "KHR_mesh_quantization",
+   "EXT_meshopt_compression"
+  ],
+  "controle": {
+   "pieces_visibles_freecad": 640,
+   "doublons_meme_place": 186,
+   "instances_extraites": 454,
+   "note": "pieces_visibles_freecad = feuilles visibles comptées par FreeCAD (getSubObjects + isElementVisible, compter_visibles.py), y compris les objets listés deux fois (dans un groupe ET dans le Part) ; les doublons au même endroit ne sont exportés qu'une fois"
+  }
+ },
+ "pendule": {
+  "fichier": "pendule.glb",
+  "unites": "m",
+  "axe_haut": "+Y",
+  "origine": "au sol, sous le centre du plateau de base",
+  "compression": "meshopt",
+  "boite_min": [
+   -0.425,
+   -0.0,
+   -0.5951
+  ],
+  "boite_max": [
+   0.4297,
+   1.0471,
+   0.22
+  ],
+  "hauteur_m": 1.0471,
+  "cdg": null,
+  "instances_exportees": 441,
+  "triangles": {
+   "uniques": 627292,
+   "affiches": 703986
+  },
+  "direction_bras_neutre": [
+   0.0,
+   0.375,
+   -0.927
+  ],
+  "hierarchie": "pendule > bras > tete",
+  "pivots": {
+   "bras": {
+    "noeud": "bras",
+    "origine": [
+     0.124,
+     0.7533,
+     -0.0
+    ],
+    "axe": [
+     1,
+     0,
+     0
+    ],
+    "note": "axe de l'arbre du codeur LPD3806 (horizontal, X glTF = X FreeCAD). Au neutre (pose de la CAO) le bras pointe vers direction_bras_neutre (vers -Z, relevé de 22°) ; rotation.x > 0 = le bras monte"
+   },
+   "tete": {
+    "noeud": "tete",
+    "origine": [
+     0.1255,
+     0.9575,
+     -0.5053
+    ],
+    "axe": [
+     1,
+     0,
+     0
+    ],
+    "note": "axe de sortie du servo ST3025, parallèle à l'axe du codeur et coupant l'axe du bras : la tête (jonction, étrier supérieur, moteur, cage, hélice) bascule dans le plan de balancement ; au neutre l'axe de poussée est aligné sur le bras ; rotation.x > 0 = poussée orientée vers le haut"
+   }
+  },
+  "pieces": [
+   {
+    "nom_noeud": "Body",
+    "nom_lisible_fr": "Moteur EMAX ECO II 2207",
+    "groupe": "propulsion",
+    "couleur": "#e0e6fa",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1239,
+     0.9761,
+     -0.5527
+    ],
+    "boite_min": [
+     0.1102,
+     0.9625,
+     -0.5694
+    ],
+    "boite_max": [
+     0.1376,
+     0.9897,
+     -0.536
+    ],
+    "eclate": {
+     "direction": [
+      0.1025,
+      0.461,
+      -0.8815
+     ],
+     "distance_m": 0.3556
+    }
+   },
+   {
+    "nom_noeud": "Cage_helice_P2d",
+    "nom_lisible_fr": "Cage d'hélice imprimée",
+    "groupe": "structure imprimée",
+    "couleur": "#0da6b3",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1242,
+     0.9751,
+     -0.5534
+    ],
+    "boite_min": [
+     0.0497,
+     0.9032,
+     -0.5951
+    ],
+    "boite_max": [
+     0.1986,
+     1.0471,
+     -0.5117
+    ],
+    "eclate": {
+     "direction": [
+      0.1028,
+      0.4604,
+      -0.8818
+     ],
+     "distance_m": 0.3558
+    }
+   },
+   {
+    "nom_noeud": "Gemfan_Hurricane_v24",
+    "nom_lisible_fr": "Hélice Gemfan Hurricane 51466",
+    "groupe": "propulsion",
+    "couleur": "#ff8cd9",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1092,
+     0.9788,
+     -0.5604
+    ],
+    "boite_min": [
+     0.06,
+     0.9271,
+     -0.5811
+    ],
+    "boite_max": [
+     0.1584,
+     1.0306,
+     -0.5396
+    ],
+    "eclate": {
+     "direction": [
+      0.0897,
+      0.46,
+      -0.8834
+     ],
+     "distance_m": 0.3575
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_M5_tete",
+    "nom_lisible_fr": "Écrou M5 (tête)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1239,
+     0.9811,
+     -0.5656
+    ],
+    "boite_min": [
+     0.118,
+     0.9755,
+     -0.5702
+    ],
+    "boite_max": [
+     0.1298,
+     0.9867,
+     -0.5611
+    ],
+    "eclate": {
+     "direction": [
+      0.1014,
+      0.4586,
+      -0.8828
+     ],
+     "distance_m": 0.4673
+    }
+   },
+   {
+    "nom_noeud": "Jonction",
+    "nom_lisible_fr": "Jonction servo / moteur imprimée",
+    "groupe": "structure imprimée",
+    "couleur": "#ff1ae6",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1239,
+     0.969,
+     -0.5338
+    ],
+    "boite_min": [
+     0.1039,
+     0.9588,
+     -0.5399
+    ],
+    "boite_max": [
+     0.1439,
+     0.9792,
+     -0.5277
+    ],
+    "eclate": {
+     "direction": [
+      0.1042,
+      0.4647,
+      -0.8793
+     ],
+     "distance_m": 0.3501
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x8_tete",
+    "nom_lisible_fr": "Vis M3x8 (tête)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 4,
+    "parent": "tete",
+    "centre": [
+     0.1239,
+     0.9695,
+     -0.5363
+    ],
+    "boite_min": [
+     0.1155,
+     0.9604,
+     -0.5442
+    ],
+    "boite_max": [
+     0.1323,
+     0.9787,
+     -0.5284
+    ],
+    "eclate": {
+     "direction": [
+      0.104,
+      0.464,
+      -0.8797
+     ],
+     "distance_m": 0.456
+    }
+   },
+   {
+    "nom_noeud": "TopbRAKCET",
+    "nom_lisible_fr": "Étrier supérieur du servo (pivot de tête)",
+    "groupe": "tête orientable",
+    "couleur": "#ff1ae6",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1239,
+     0.9625,
+     -0.5169
+    ],
+    "boite_min": [
+     0.0974,
+     0.9476,
+     -0.5352
+    ],
+    "boite_max": [
+     0.1504,
+     0.9773,
+     -0.4986
+    ],
+    "eclate": {
+     "direction": [
+      0.1057,
+      0.4681,
+      -0.8774
+     ],
+     "distance_m": 0.3451
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x16_tete",
+    "nom_lisible_fr": "Vis M3x16 (tête)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 2,
+    "parent": "tete",
+    "centre": [
+     0.109,
+     0.9691,
+     -0.5354
+    ],
+    "boite_min": [
+     0.1063,
+     0.9592,
+     -0.5468
+    ],
+    "boite_max": [
+     0.1118,
+     0.9791,
+     -0.5241
+    ],
+    "eclate": {
+     "direction": [
+      0.0914,
+      0.4648,
+      -0.8807
+     ],
+     "distance_m": 0.4551
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_M3_tete",
+    "nom_lisible_fr": "Écrou M3 (tête)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 8,
+    "parent": "tete",
+    "centre": [
+     0.1239,
+     0.9714,
+     -0.5397
+    ],
+    "boite_min": [
+     0.1059,
+     0.9628,
+     -0.5462
+    ],
+    "boite_max": [
+     0.1419,
+     0.98,
+     -0.5332
+    ],
+    "eclate": {
+     "direction": [
+      0.1036,
+      0.4636,
+      -0.88
+     ],
+     "distance_m": 0.4574
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x12_tete",
+    "nom_lisible_fr": "Vis M3x12 (tête)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 2,
+    "parent": "tete",
+    "centre": [
+     0.1387,
+     0.9684,
+     -0.5336
+    ],
+    "boite_min": [
+     0.136,
+     0.9592,
+     -0.543
+    ],
+    "boite_max": [
+     0.1415,
+     0.9777,
+     -0.5241
+    ],
+    "eclate": {
+     "direction": [
+      0.1167,
+      0.4639,
+      -0.8782
+     ],
+     "distance_m": 0.4556
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x5_bras",
+    "nom_lisible_fr": "Vis M3x5 (bras)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 6,
+    "parent": "bras",
+    "centre": [
+     0.1239,
+     0.9575,
+     -0.5072
+    ],
+    "boite_min": [
+     0.095,
+     0.9482,
+     -0.5146
+    ],
+    "boite_max": [
+     0.1528,
+     0.9668,
+     -0.4999
+    ],
+    "eclate": {
+     "direction": [
+      0.1626,
+      0.5157,
+      -0.8412
+     ],
+     "distance_m": 0.2914
+    }
+   },
+   {
+    "nom_noeud": "Servo_elec",
+    "nom_lisible_fr": "Servo Feetech ST3025 (orientation de la tête)",
+    "groupe": "tête orientable",
+    "couleur": "#3366ff",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.1249,
+     0.9537,
+     -0.496
+    ],
+    "boite_min": [
+     0.0995,
+     0.9376,
+     -0.5177
+    ],
+    "boite_max": [
+     0.1504,
+     0.9699,
+     -0.4744
+    ],
+    "eclate": {
+     "direction": [
+      0.1663,
+      0.5199,
+      -0.8379
+     ],
+     "distance_m": 0.2211
+    }
+   },
+   {
+    "nom_noeud": "Bottom_bracket",
+    "nom_lisible_fr": "Étrier inférieur du servo",
+    "groupe": "tête orientable",
+    "couleur": "#ff1ae6",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.124,
+     0.9483,
+     -0.4834
+    ],
+    "boite_min": [
+     0.1019,
+     0.9344,
+     -0.499
+    ],
+    "boite_max": [
+     0.1461,
+     0.9623,
+     -0.4677
+    ],
+    "eclate": {
+     "direction": [
+      0.1679,
+      0.5243,
+      -0.8348
+     ],
+     "distance_m": 0.2174
+    }
+   },
+   {
+    "nom_noeud": "Vis_M2x8_bras",
+    "nom_lisible_fr": "Vis M2x8 (bras)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 5,
+    "parent": "bras",
+    "centre": [
+     0.124,
+     0.9516,
+     -0.4884
+    ],
+    "boite_min": [
+     0.1003,
+     0.9415,
+     -0.4984
+    ],
+    "boite_max": [
+     0.1476,
+     0.9617,
+     -0.4783
+    ],
+    "eclate": {
+     "direction": [
+      0.1667,
+      0.5232,
+      -0.8357
+     ],
+     "distance_m": 0.2846
+    }
+   },
+   {
+    "nom_noeud": "bras_2",
+    "nom_lisible_fr": "Bras du pendule",
+    "groupe": "bras",
+    "couleur": "#00e6ff",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.124,
+     0.8403,
+     -0.2284
+    ],
+    "boite_min": [
+     0.1145,
+     0.7313,
+     -0.4733
+    ],
+    "boite_max": [
+     0.1334,
+     0.9494,
+     0.0165
+    ],
+    "eclate": {
+     "direction": [
+      0.2502,
+      0.6479,
+      -0.7195
+     ],
+     "distance_m": 0.1459
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x6_bras",
+    "nom_lisible_fr": "Vis M3x6 (bras)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 4,
+    "parent": "bras",
+    "centre": [
+     0.124,
+     0.9442,
+     -0.4711
+    ],
+    "boite_min": [
+     0.1162,
+     0.9362,
+     -0.4773
+    ],
+    "boite_max": [
+     0.1317,
+     0.9522,
+     -0.4649
+    ],
+    "eclate": {
+     "direction": [
+      0.1706,
+      0.5293,
+      -0.8311
+     ],
+     "distance_m": 0.2781
+    }
+   },
+   {
+    "nom_noeud": "Part004",
+    "nom_lisible_fr": "Axe du bras",
+    "groupe": "bras",
+    "couleur": "#ebebfa",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.1415,
+     0.7533,
+     -0.0
+    ],
+    "boite_min": [
+     0.074,
+     0.7471,
+     -0.0063
+    ],
+    "boite_max": [
+     0.209,
+     0.7596,
+     0.0063
+    ],
+    "eclate": {
+     "direction": [
+      0.4332,
+      0.8182,
+      -0.378
+     ],
+     "distance_m": 0.0964
+    }
+   },
+   {
+    "nom_noeud": "Vis_M5x12_bras",
+    "nom_lisible_fr": "Vis M5x12 (bras)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.1239,
+     0.748,
+     0.0119
+    ],
+    "boite_min": [
+     0.1197,
+     0.7422,
+     0.0037
+    ],
+    "boite_max": [
+     0.1281,
+     0.7538,
+     0.0202
+    ],
+    "eclate": {
+     "direction": [
+      0.396,
+      0.846,
+      -0.3569
+     ],
+     "distance_m": 0.1197
+    }
+   },
+   {
+    "nom_noeud": "Entretoise001",
+    "nom_lisible_fr": "Entretoise d'axe",
+    "groupe": "bras",
+    "couleur": "#00e6ff",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.1075,
+     0.7534,
+     0.0
+    ],
+    "boite_min": [
+     0.1005,
+     0.7466,
+     -0.0068
+    ],
+    "boite_max": [
+     0.1145,
+     0.7602,
+     0.0068
+    ],
+    "eclate": {
+     "direction": [
+      0.3413,
+      0.8533,
+      -0.3942
+     ],
+     "distance_m": 0.0924
+    }
+   },
+   {
+    "nom_noeud": "Palier",
+    "nom_lisible_fr": "Palier à semelle",
+    "groupe": "bâti",
+    "couleur": "#ff3399",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.154,
+     0.7528,
+     -0.0
+    ],
+    "boite_min": [
+     0.1448,
+     0.735,
+     -0.0341
+    ],
+    "boite_max": [
+     0.1632,
+     0.7707,
+     0.0341
+    ],
+    "eclate": {
+     "direction": [
+      0.5462,
+      0.4954,
+      0.6755
+     ],
+     "distance_m": 0.0833
+    }
+   },
+   {
+    "nom_noeud": "Palier003",
+    "nom_lisible_fr": "Palier à semelle",
+    "groupe": "bâti",
+    "couleur": "#ff3399",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.0938,
+     0.7528,
+     -0.0
+    ],
+    "boite_min": [
+     0.0847,
+     0.735,
+     -0.0341
+    ],
+    "boite_max": [
+     0.103,
+     0.7707,
+     0.0341
+    ],
+    "eclate": {
+     "direction": [
+      0.3659,
+      0.5503,
+      0.7505
+     ],
+     "distance_m": 0.075
+    }
+   },
+   {
+    "nom_noeud": "Entretoise002",
+    "nom_lisible_fr": "Entretoise d'axe",
+    "groupe": "bras",
+    "couleur": "#00e6ff",
+    "instances": 1,
+    "parent": "bras",
+    "centre": [
+     0.1404,
+     0.7534,
+     0.0
+    ],
+    "boite_min": [
+     0.1334,
+     0.7466,
+     -0.0068
+    ],
+    "boite_max": [
+     0.1474,
+     0.7602,
+     0.0068
+    ],
+    "eclate": {
+     "direction": [
+      0.4303,
+      0.8195,
+      -0.3785
+     ],
+     "distance_m": 0.0962
+    }
+   },
+   {
+    "nom_noeud": "Electronique",
+    "nom_lisible_fr": "ESC F35A dans son boîtier",
+    "groupe": "électronique",
+    "couleur": "#1a4de6",
+    "instances": 22,
+    "parent": "bras",
+    "centre": [
+     0.124,
+     0.8817,
+     -0.2423
+    ],
+    "boite_min": [
+     0.113,
+     0.8685,
+     -0.2823
+    ],
+    "boite_max": [
+     0.135,
+     0.8948,
+     -0.2022
+    ],
+    "eclate": {
+     "direction": [
+      0.2374,
+      0.6632,
+      -0.7098
+     ],
+     "distance_m": 0.1537
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x8_bras",
+    "nom_lisible_fr": "Vis M3x8 (bras)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 2,
+    "parent": "bras",
+    "centre": [
+     0.124,
+     0.8807,
+     -0.2549
+    ],
+    "boite_min": [
+     0.1212,
+     0.8671,
+     -0.2816
+    ],
+    "boite_max": [
+     0.1268,
+     0.8942,
+     -0.2282
+    ],
+    "eclate": {
+     "direction": [
+      0.2334,
+      0.6511,
+      -0.7222
+     ],
+     "distance_m": 0.2032
+    }
+   },
+   {
+    "nom_noeud": "Tubes_du_bati",
+    "nom_lisible_fr": "Tubes du bâti",
+    "groupe": "bâti",
+    "couleur": "#e60514",
+    "instances": 26,
+    "parent": "pendule",
+    "centre": [
+     0.1239,
+     0.3764,
+     0.0
+    ],
+    "boite_min": [
+     -0.1517,
+     0.0178,
+     -0.2004
+    ],
+    "boite_max": [
+     0.3995,
+     0.735,
+     0.2004
+    ],
+    "eclate": {
+     "direction": [
+      0.5058,
+      -0.3674,
+      0.7805
+     ],
+     "distance_m": 0.0721
+    }
+   },
+   {
+    "nom_noeud": "Lest_5_lb",
+    "nom_lisible_fr": "Lest 5 lb (haltère)",
+    "groupe": "bâti",
+    "couleur": "#9933ff",
+    "instances": 4,
+    "parent": "pendule",
+    "centre": [
+     0.1239,
+     0.3821,
+     0.0
+    ],
+    "boite_min": [
+     -0.0746,
+     0.2921,
+     -0.1304
+    ],
+    "boite_max": [
+     0.3224,
+     0.4721,
+     0.1304
+    ],
+    "eclate": {
+     "direction": [
+      0.5084,
+      -0.355,
+      0.7845
+     ],
+     "distance_m": 0.0717
+    }
+   },
+   {
+    "nom_noeud": "Bouchons_de_tube",
+    "nom_lisible_fr": "Bouchons de tube imprimés",
+    "groupe": "bâti",
+    "couleur": "#ff6600",
+    "instances": 16,
+    "parent": "pendule",
+    "centre": [
+     0.1239,
+     0.5332,
+     0.0
+    ],
+    "boite_min": [
+     -0.0034,
+     0.3315,
+     -0.2017
+    ],
+    "boite_max": [
+     0.2512,
+     0.735,
+     0.2017
+    ],
+    "eclate": {
+     "direction": [
+      0.5437,
+      0.0259,
+      0.8389
+     ],
+     "distance_m": 0.0671
+    }
+   },
+   {
+    "nom_noeud": "Vis_M5x45_bati",
+    "nom_lisible_fr": "Vis M5x45 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 4,
+    "parent": "pendule",
+    "centre": [
+     0.1239,
+     0.7211,
+     -0.0
+    ],
+    "boite_min": [
+     0.0906,
+     0.6961,
+     -0.0307
+    ],
+    "boite_max": [
+     0.1572,
+     0.7461,
+     0.0307
+    ],
+    "eclate": {
+     "direction": [
+      0.4805,
+      0.4685,
+      0.7414
+     ],
+     "distance_m": 0.0987
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_M5_bati",
+    "nom_lisible_fr": "Écrou M5 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 12,
+    "parent": "pendule",
+    "centre": [
+     0.1242,
+     0.353,
+     0.0
+    ],
+    "boite_min": [
+     -0.0972,
+     0.003,
+     -0.064
+    ],
+    "boite_max": [
+     0.3457,
+     0.703,
+     0.064
+    ],
+    "eclate": {
+     "direction": [
+      0.4954,
+      -0.4161,
+      0.7625
+     ],
+     "distance_m": 0.0959
+    }
+   },
+   {
+    "nom_noeud": "Plateau_de_base",
+    "nom_lisible_fr": "Plateau de base (contreplaqué)",
+    "groupe": "bâti",
+    "couleur": "#cca673",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     -0.0,
+     0.009,
+     0.0
+    ],
+    "boite_min": [
+     -0.425,
+     -0.0,
+     -0.22
+    ],
+    "boite_max": [
+     0.425,
+     0.018,
+     0.22
+    ],
+    "eclate": {
+     "direction": [
+      -0.0065,
+      -0.8546,
+      0.5192
+     ],
+     "distance_m": 0.1084
+    }
+   },
+   {
+    "nom_noeud": "Vis_M5x48_bati",
+    "nom_lisible_fr": "Vis M5x48 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 8,
+    "parent": "pendule",
+    "centre": [
+     0.1239,
+     0.0276,
+     0.0
+    ],
+    "boite_min": [
+     -0.098,
+     0.0018,
+     -0.064
+    ],
+    "boite_max": [
+     0.3458,
+     0.0534,
+     0.064
+    ],
+    "eclate": {
+     "direction": [
+      0.3266,
+      -0.7996,
+      0.504
+     ],
+     "distance_m": 0.1451
+    }
+   },
+   {
+    "nom_noeud": "Codeur_LPD3806",
+    "nom_lisible_fr": "Codeur incrémental LPD3806 600 points (axe du bras)",
+    "groupe": "électronique",
+    "couleur": "#ffb300",
+    "instances": 5,
+    "parent": "pendule",
+    "centre": [
+     0.0596,
+     0.7478,
+     -0.0
+    ],
+    "boite_min": [
+     0.0336,
+     0.7233,
+     -0.019
+    ],
+    "boite_max": [
+     0.0856,
+     0.7723,
+     0.019
+    ],
+    "eclate": {
+     "direction": [
+      0.2407,
+      0.5657,
+      0.7887
+     ],
+     "distance_m": 0.0713
+    }
+   },
+   {
+    "nom_noeud": "Plaque_codeur",
+    "nom_lisible_fr": "Plaque support du codeur",
+    "groupe": "bâti",
+    "couleur": "#00e6ff",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.0694,
+     0.7458,
+     -0.0
+    ],
+    "boite_min": [
+     0.0663,
+     0.7108,
+     -0.035
+    ],
+    "boite_max": [
+     0.0726,
+     0.7808,
+     0.035
+    ],
+    "eclate": {
+     "direction": [
+      0.2797,
+      0.5563,
+      0.7825
+     ],
+     "distance_m": 0.0719
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x8_bati",
+    "nom_lisible_fr": "Vis M3x8 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 8,
+    "parent": "pendule",
+    "centre": [
+     0.1209,
+     0.7486,
+     0.0
+    ],
+    "boite_min": [
+     0.0646,
+     0.7166,
+     -0.0273
+    ],
+    "boite_max": [
+     0.1771,
+     0.7805,
+     0.0273
+    ],
+    "eclate": {
+     "direction": [
+      0.4564,
+      0.5198,
+      0.7221
+     ],
+     "distance_m": 0.1013
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x10_bati",
+    "nom_lisible_fr": "Vis M3x10 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 2,
+    "parent": "pendule",
+    "centre": [
+     0.0701,
+     0.7222,
+     -0.0
+    ],
+    "boite_min": [
+     0.0639,
+     0.7194,
+     -0.0228
+    ],
+    "boite_max": [
+     0.0763,
+     0.725,
+     0.0228
+    ],
+    "eclate": {
+     "direction": [
+      0.2916,
+      0.513,
+      0.8073
+     ],
+     "distance_m": 0.0906
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x4_bati",
+    "nom_lisible_fr": "Vis M3x4 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.08,
+     0.7508,
+     -0.0048
+    ],
+    "boite_min": [
+     0.0772,
+     0.7474,
+     -0.0078
+    ],
+    "boite_max": [
+     0.0828,
+     0.7542,
+     -0.0017
+    ],
+    "eclate": {
+     "direction": [
+      0.3224,
+      0.566,
+      0.7587
+     ],
+     "distance_m": 0.0939
+    }
+   },
+   {
+    "nom_noeud": "Entretoise_codeur",
+    "nom_lisible_fr": "Entretoise plate alu du codeur",
+    "groupe": "bâti",
+    "couleur": "#00e6ff",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.0758,
+     0.7206,
+     -0.0
+    ],
+    "boite_min": [
+     0.0726,
+     0.7106,
+     -0.035
+    ],
+    "boite_max": [
+     0.079,
+     0.7306,
+     0.035
+    ],
+    "eclate": {
+     "direction": [
+      0.3145,
+      0.5062,
+      0.8031
+     ],
+     "distance_m": 0.0701
+    }
+   },
+   {
+    "nom_noeud": "Bague_collectrice",
+    "nom_lisible_fr": "Bague collectrice H1235 (12 voies)",
+    "groupe": "électronique",
+    "couleur": "#4dffb3",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.1882,
+     0.7488,
+     -0.0
+    ],
+    "boite_min": [
+     0.1688,
+     0.7268,
+     -0.0175
+    ],
+    "boite_max": [
+     0.2077,
+     0.7708,
+     0.0175
+    ],
+    "eclate": {
+     "direction": [
+      0.6266,
+      0.4556,
+      0.6323
+     ],
+     "distance_m": 0.089
+    }
+   },
+   {
+    "nom_noeud": "Support_collecteur",
+    "nom_lisible_fr": "Support de la bague collectrice",
+    "groupe": "bâti",
+    "couleur": "#ff6600",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.1738,
+     0.7429,
+     -0.0
+    ],
+    "boite_min": [
+     0.1688,
+     0.7075,
+     -0.025
+    ],
+    "boite_max": [
+     0.1788,
+     0.7783,
+     0.025
+    ],
+    "eclate": {
+     "direction": [
+      0.5991,
+      0.4599,
+      0.6554
+     ],
+     "distance_m": 0.0859
+    }
+   },
+   {
+    "nom_noeud": "Raspberry_Pi_Zero_2_W",
+    "nom_lisible_fr": "Raspberry Pi Zero 2 W",
+    "groupe": "électronique",
+    "couleur": "#00cc4d",
+    "instances": 8,
+    "parent": "pendule",
+    "centre": [
+     0.3858,
+     0.0867,
+     0.0592
+    ],
+    "boite_min": [
+     0.3747,
+     0.0562,
+     0.044
+    ],
+    "boite_max": [
+     0.3969,
+     0.1172,
+     0.0745
+    ],
+    "eclate": {
+     "direction": [
+      0.729,
+      -0.4984,
+      0.4692
+     ],
+     "distance_m": 0.1578
+    }
+   },
+   {
+    "nom_noeud": "ESP32_S3",
+    "nom_lisible_fr": "ESP32-S3 Freenove (contrôleur)",
+    "groupe": "électronique",
+    "couleur": "#1a4de6",
+    "instances": 7,
+    "parent": "pendule",
+    "centre": [
+     0.3675,
+     0.1583,
+     0.0589
+    ],
+    "boite_min": [
+     0.3516,
+     0.1297,
+     0.0449
+    ],
+    "boite_max": [
+     0.3835,
+     0.1868,
+     0.0729
+    ],
+    "eclate": {
+     "direction": [
+      0.7421,
+      -0.4454,
+      0.5009
+     ],
+     "distance_m": 0.1476
+    }
+   },
+   {
+    "nom_noeud": "Support_electronique",
+    "nom_lisible_fr": "Support imprimé Pi / ESP32",
+    "groupe": "bâti",
+    "couleur": "#ff6600",
+    "instances": 2,
+    "parent": "pendule",
+    "centre": [
+     0.3774,
+     0.1092,
+     0.0589
+    ],
+    "boite_min": [
+     0.347,
+     0.0308,
+     0.0383
+    ],
+    "boite_max": [
+     0.4078,
+     0.1876,
+     0.0795
+    ],
+    "eclate": {
+     "direction": [
+      0.731,
+      -0.4846,
+      0.4804
+     ],
+     "distance_m": 0.1539
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x20_bati",
+    "nom_lisible_fr": "Vis M3x20 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.3734,
+     0.1241,
+     0.059
+    ],
+    "boite_min": [
+     0.3624,
+     0.1187,
+     0.0562
+    ],
+    "boite_max": [
+     0.3843,
+     0.1294,
+     0.0618
+    ],
+    "eclate": {
+     "direction": [
+      0.7335,
+      -0.4738,
+      0.4874
+     ],
+     "distance_m": 0.1973
+    }
+   },
+   {
+    "nom_noeud": "Vis_M3x12_bati",
+    "nom_lisible_fr": "Vis M3x12 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.3996,
+     0.0378,
+     0.0589
+    ],
+    "boite_min": [
+     0.3924,
+     0.0336,
+     0.0561
+    ],
+    "boite_max": [
+     0.4068,
+     0.0419,
+     0.0617
+    ],
+    "eclate": {
+     "direction": [
+      0.7211,
+      -0.5291,
+      0.4474
+     ],
+     "distance_m": 0.2149
+    }
+   },
+   {
+    "nom_noeud": "Supports_de_cables_bras",
+    "nom_lisible_fr": "Supports de câbles imprimés (bras)",
+    "groupe": "supports de câbles",
+    "couleur": "#ff6600",
+    "instances": 9,
+    "parent": "bras",
+    "centre": [
+     0.1285,
+     0.878,
+     -0.2513
+    ],
+    "boite_min": [
+     0.1149,
+     0.7999,
+     -0.457
+    ],
+    "boite_max": [
+     0.1421,
+     0.9561,
+     -0.0456
+    ],
+    "eclate": {
+     "direction": [
+      0.2433,
+      0.6512,
+      -0.7189
+     ],
+     "distance_m": 0.1556
+    }
+   },
+   {
+    "nom_noeud": "Supports_de_cables_tete",
+    "nom_lisible_fr": "Supports de câbles imprimés (tête)",
+    "groupe": "supports de câbles",
+    "couleur": "#ff6600",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.154,
+     0.9651,
+     -0.5242
+    ],
+    "boite_min": [
+     0.1504,
+     0.9544,
+     -0.5364
+    ],
+    "boite_max": [
+     0.1575,
+     0.9759,
+     -0.512
+    ],
+    "eclate": {
+     "direction": [
+      0.1306,
+      0.4651,
+      -0.8756
+     ],
+     "distance_m": 0.3483
+    }
+   },
+   {
+    "nom_noeud": "Supports_de_cables_pendule",
+    "nom_lisible_fr": "Supports de câbles imprimés (bâti)",
+    "groupe": "supports de câbles",
+    "couleur": "#ff6600",
+    "instances": 25,
+    "parent": "pendule",
+    "centre": [
+     0.1782,
+     0.3651,
+     0.0895
+    ],
+    "boite_min": [
+     -0.0512,
+     0.018,
+     -0.0048
+    ],
+    "boite_max": [
+     0.4077,
+     0.7122,
+     0.1838
+    ],
+    "eclate": {
+     "direction": [
+      0.5147,
+      -0.2783,
+      0.8109
+     ],
+     "distance_m": 0.1025
+    }
+   },
+   {
+    "nom_noeud": "MT30_male_moteur",
+    "nom_lisible_fr": "Connecteur MT30 mâle (fils moteur)",
+    "groupe": "câblage",
+    "couleur": "#ffd700",
+    "instances": 1,
+    "parent": "tete",
+    "centre": [
+     0.1568,
+     0.9665,
+     -0.5278
+    ],
+    "boite_min": [
+     0.152,
+     0.9596,
+     -0.5366
+    ],
+    "boite_max": [
+     0.1617,
+     0.9734,
+     -0.519
+    ],
+    "eclate": {
+     "direction": [
+      0.1326,
+      0.4643,
+      -0.8757
+     ],
+     "distance_m": 0.3494
+    }
+   },
+   {
+    "nom_noeud": "Faisceau_moteur_MT30_ESC",
+    "nom_lisible_fr": "Câblage — Faisceau moteur - MT30 - ESC",
+    "groupe": "câblage",
+    "couleur": "#ffd700",
+    "instances": 9,
+    "parent": "bras",
+    "centre": [
+     0.1402,
+     0.9323,
+     -0.4094
+    ],
+    "boite_min": [
+     0.1183,
+     0.8866,
+     -0.5502
+    ],
+    "boite_max": [
+     0.1621,
+     0.9781,
+     -0.2685
+    ],
+    "eclate": {
+     "direction": [
+      0.2083,
+      0.5595,
+      -0.8022
+     ],
+     "distance_m": 0.1985
+    }
+   },
+   {
+    "nom_noeud": "Alimentation_ESC_XT60",
+    "nom_lisible_fr": "Câblage — Alimentation ESC - XT60",
+    "groupe": "câblage",
+    "couleur": "#cc1414",
+    "instances": 4,
+    "parent": "bras",
+    "centre": [
+     0.1727,
+     0.8156,
+     -0.1152
+    ],
+    "boite_min": [
+     0.1174,
+     0.7516,
+     -0.2402
+    ],
+    "boite_max": [
+     0.228,
+     0.8795,
+     0.0098
+    ],
+    "eclate": {
+     "direction": [
+      0.407,
+      0.7174,
+      -0.5654
+     ],
+     "distance_m": 0.1256
+    }
+   },
+   {
+    "nom_noeud": "Cable_servo_bus_alim",
+    "nom_lisible_fr": "Câblage — Câble servo - bus + alim",
+    "groupe": "câblage",
+    "couleur": "#edebdb",
+    "instances": 15,
+    "parent": "bras",
+    "centre": [
+     0.1697,
+     0.8661,
+     -0.2463
+    ],
+    "boite_min": [
+     0.1114,
+     0.754,
+     -0.5034
+    ],
+    "boite_max": [
+     0.228,
+     0.9782,
+     0.0107
+    ],
+    "eclate": {
+     "direction": [
+      0.3206,
+      0.6332,
+      -0.7045
+     ],
+     "distance_m": 0.1566
+    }
+   },
+   {
+    "nom_noeud": "Bague_collectrice_fils_rotor_et_epissures",
+    "nom_lisible_fr": "Câblage — Bague collectrice - fils rotor et épissures",
+    "groupe": "câblage",
+    "couleur": "#141414",
+    "instances": 25,
+    "parent": "bras",
+    "centre": [
+     0.2192,
+     0.7533,
+     -0.0
+    ],
+    "boite_min": [
+     0.2055,
+     0.7387,
+     -0.0146
+    ],
+    "boite_max": [
+     0.233,
+     0.7679,
+     0.0146
+    ],
+    "eclate": {
+     "direction": [
+      0.5995,
+      0.7266,
+      -0.3357
+     ],
+     "distance_m": 0.1085
+    }
+   },
+   {
+    "nom_noeud": "Bague_collectrice_cote_stator_jusquau",
+    "nom_lisible_fr": "Câblage — Bague collectrice - côté stator jusqu’au boîtier",
+    "groupe": "câblage",
+    "couleur": "#141414",
+    "instances": 26,
+    "parent": "pendule",
+    "centre": [
+     0.2752,
+     0.4064,
+     -0.0008
+    ],
+    "boite_min": [
+     0.1563,
+     0.0588,
+     -0.0701
+    ],
+    "boite_max": [
+     0.394,
+     0.7539,
+     0.0686
+    ],
+    "eclate": {
+     "direction": [
+      0.8072,
+      -0.208,
+      0.5525
+     ],
+     "distance_m": 0.1014
+    }
+   },
+   {
+    "nom_noeud": "Boitier_alimentation",
+    "nom_lisible_fr": "Boîtier d'alimentation secteur (12 V moteur + 5 V Raspberry Pi)",
+    "groupe": "alimentation",
+    "couleur": "#ccccc7",
+    "instances": 41,
+    "parent": "pendule",
+    "centre": [
+     -0.0128,
+     0.063,
+     -0.003
+    ],
+    "boite_min": [
+     -0.4221,
+     0.018,
+     -0.086
+    ],
+    "boite_max": [
+     0.3965,
+     0.108,
+     0.08
+    ],
+    "eclate": {
+     "direction": [
+      -0.0455,
+      -0.8307,
+      0.5548
+     ],
+     "distance_m": 0.0998
+    }
+   },
+   {
+    "nom_noeud": "Vis_FHC_M4x12_bati",
+    "nom_lisible_fr": "Vis FHC M4x12 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#33ff1a",
+    "instances": 2,
+    "parent": "pendule",
+    "centre": [
+     0.0786,
+     0.7206,
+     -0.0
+    ],
+    "boite_min": [
+     0.0726,
+     0.7166,
+     -0.014
+    ],
+    "boite_max": [
+     0.0846,
+     0.7246,
+     0.014
+    ],
+    "eclate": {
+     "direction": [
+      0.3252,
+      0.5042,
+      0.8
+     ],
+     "distance_m": 0.0914
+    }
+   },
+   {
+    "nom_noeud": "Ecrou_a_sertir_M4_bati",
+    "nom_lisible_fr": "Écrou à sertir M4 (bâti)",
+    "groupe": "visserie",
+    "couleur": "#d9d9e6",
+    "instances": 2,
+    "parent": "pendule",
+    "centre": [
+     0.0835,
+     0.7206,
+     -0.0
+    ],
+    "boite_min": [
+     0.079,
+     0.7161,
+     -0.0145
+    ],
+    "boite_max": [
+     0.088,
+     0.7251,
+     0.0145
+    ],
+    "eclate": {
+     "direction": [
+      0.3437,
+      0.5007,
+      0.7944
+     ],
+     "distance_m": 0.0921
+    }
+   },
+   {
+    "nom_noeud": "Codeur_LPD3806_cable_rallonge_ESP32",
+    "nom_lisible_fr": "Câblage — Codeur LPD3806 - câble, rallonge, ESP32",
+    "groupe": "câblage",
+    "couleur": "#1f1f1f",
+    "instances": 3,
+    "parent": "pendule",
+    "centre": [
+     0.0246,
+     0.5531,
+     0.0289
+    ],
+    "boite_min": [
+     -0.0103,
+     0.3808,
+     -0.0015
+    ],
+    "boite_max": [
+     0.0594,
+     0.7254,
+     0.0594
+    ],
+    "eclate": {
+     "direction": [
+      0.1019,
+      0.0812,
+      0.9915
+     ],
+     "distance_m": 0.0655
+    }
+   },
+   {
+    "nom_noeud": "Signal_ESC_S_DShot_GND_bague",
+    "nom_lisible_fr": "Câblage — Signal ESC - S (DShot) + GND -> bague",
+    "groupe": "câblage",
+    "couleur": "#f2f2f2",
+    "instances": 4,
+    "parent": "bras",
+    "centre": [
+     0.1735,
+     0.8132,
+     -0.1149
+    ],
+    "boite_min": [
+     0.119,
+     0.7473,
+     -0.2429
+    ],
+    "boite_max": [
+     0.228,
+     0.879,
+     0.0131
+    ],
+    "eclate": {
+     "direction": [
+      0.4098,
+      0.7154,
+      -0.5659
+     ],
+     "distance_m": 0.1253
+    }
+   },
+   {
+    "nom_noeud": "Cablage_v2_disposition_reelle_du_1211",
+    "nom_lisible_fr": "Câblage — Câblage v2 (disposition réelle du 12/11) — rallonges, signaux, codeur, hacheur",
+    "groupe": "câblage",
+    "couleur": "#141414",
+    "instances": 64,
+    "parent": "pendule",
+    "centre": [
+     0.0235,
+     0.357,
+     0.0507
+    ],
+    "boite_min": [
+     -0.3828,
+     0.018,
+     -0.0805
+    ],
+    "boite_max": [
+     0.4297,
+     0.696,
+     0.1818
+    ],
+    "eclate": {
+     "direction": [
+      0.0816,
+      -0.3855,
+      0.9191
+     ],
+     "distance_m": 0.0778
+    }
+   },
+   {
+    "nom_noeud": "Support_adaptateur",
+    "nom_lisible_fr": "Support imprimé de l'adaptateur bus servo",
+    "groupe": "bâti",
+    "couleur": "#f28c26",
+    "instances": 1,
+    "parent": "pendule",
+    "centre": [
+     0.3254,
+     0.2632,
+     -0.0592
+    ],
+    "boite_min": [
+     0.3125,
+     0.239,
+     -0.0817
+    ],
+    "boite_max": [
+     0.3383,
+     0.2874,
+     -0.0367
+    ],
+    "eclate": {
+     "direction": [
+      0.8477,
+      -0.4099,
+      0.3368
+     ],
+     "distance_m": 0.1143
+    }
+   },
+   {
+    "nom_noeud": "Hacheur_de_freinage",
+    "nom_lisible_fr": "Hacheur de freinage (XY-MOS + FZ0430 + résistance 2 Ω 50 W)",
+    "groupe": "électronique",
+    "couleur": "#00e6ff",
+    "instances": 23,
+    "parent": "pendule",
+    "centre": [
+     0.3334,
+     0.178,
+     0.0343
+    ],
+    "boite_min": [
+     0.2987,
+     0.0943,
+     0.019
+    ],
+    "boite_max": [
+     0.3682,
+     0.2616,
+     0.0495
+    ],
+    "eclate": {
+     "direction": [
+      0.7369,
+      -0.4615,
+      0.4939
+     ],
+     "distance_m": 0.1348
+    }
+   },
+   {
+    "nom_noeud": "Connecteurs_JST",
+    "nom_lisible_fr": "Connecteurs JST SM (bâti)",
+    "groupe": "câblage",
+    "couleur": "#1f1f1f",
+    "instances": 6,
+    "parent": "pendule",
+    "centre": [
+     0.2128,
+     0.61,
+     0.059
+    ],
+    "boite_min": [
+     0.1933,
+     0.5606,
+     0.0475
+    ],
+    "boite_max": [
+     0.2323,
+     0.6593,
+     0.0706
+    ],
+    "eclate": {
+     "direction": [
+      0.6411,
+      0.158,
+      0.7511
+     ],
+     "distance_m": 0.0985
+    }
+   }
+  ],
+  "source": "AssFinale.FCStd (projet CAO du banc, CAD/), copie du 2026-11-25",
+  "poids_octets": 3113696,
+  "extensions": [
+   "KHR_mesh_quantization",
+   "EXT_meshopt_compression"
+  ],
+  "controle": {
+   "pieces_visibles_freecad": 738,
+   "doublons_meme_place": 297,
+   "instances_extraites": 441,
+   "note": "pieces_visibles_freecad = feuilles visibles comptées par FreeCAD (getSubObjects + isElementVisible, compter_visibles.py), y compris les objets listés deux fois (dans un groupe ET dans le Part) ; les doublons au même endroit ne sont exportés qu'une fois"
+  }
+ },
+ "_decodeur": {
+  "compression": "meshopt (gltfpack 1.3, -cc -ce ext)",
+  "extensions": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization"
+  ],
+  "decodeur": "three/examples/jsm/libs/meshopt_decoder.module.js (MeshoptDecoder, pas de wasm séparé : le module JS embarque le wasm en base64, compatible file://)",
+  "poids_total_octets": 5986720
+ }
+}

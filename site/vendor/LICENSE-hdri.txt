@@ -1,0 +1,1 @@
+env-studio_small_09-256.hdr, env-studio.hdr.js : HDRI « Studio Small 09 », Sergej Majboroda, Poly Haven (https://polyhaven.com/a/studio_small_09), licence CC0 1.0 ; réduit à 256x128 (OpenCV, interpolation par aire).

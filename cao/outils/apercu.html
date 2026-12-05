@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>apercu</title>
+<style>html,body{margin:0;background:#1b1d22;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Aperçu de contrôle : 4 vues (3/4 avant, côté, dessous, éclaté ou cardan braqué) d'un GLB meshopt.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const fichier = q.get('m'), cle = q.get('cle'), mode4 = q.get('v4') || 'eclate';
+const W = 1600, H = 1200;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1d22);
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.6;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1, 2, 1.5); scene.add(sun);
+const man = await (await fetch('modeles.json')).json();
+const info = man[cle];
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(fichier);
+const root = gltf.scene; scene.add(root);
+let ntri = 0, nmesh = 0;
+root.traverse(o => { if (o.isMesh) { nmesh++; ntri += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+if (q.get('sans_coque')) for (const p of info.pieces) {
+  if (p.groupe === 'coque' || p.nom_lisible_fr.startsWith('Aileron') || (q.get('sans_coque') === '2' && !['cardan_x','cardan_y','helice_haut','helice_bas'].includes(p.parent) && !p.nom_lisible_fr.startsWith('Bâti'))) { const o = root.getObjectByName(p.nom_noeud); if (o) o.visible = false; }
+}
+const box = new THREE.Box3(); root.updateMatrixWorld(true);
+root.traverse(o => { if (o.isMesh) { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) v = false; if (v) box.expandByObject(o); } });
+if (q.get('cible')) { box.makeEmpty(); box.setFromObject(root.getObjectByName(q.get('cible'))); }
+const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+const R = Math.max(s.x, s.y, s.z);
+// contrôle des noms du manifeste
+const manquants = info.pieces.filter(p => !root.getObjectByName(p.nom_noeud)).map(p => p.nom_noeud);
+function vue(x, y, w, h, dir, up = [0, 1, 0], zoom = 1.0) {
+  const cam = new THREE.PerspectiveCamera(30, w / h, R / 100, R * 20);
+  const d = new THREE.Vector3(...dir).normalize();
+  cam.position.copy(c).addScaledVector(d, R * 2.4 / zoom); cam.up.set(...up); cam.lookAt(c);
+  renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.setScissorTest(true);
+  renderer.render(scene, cam);
+}
+const w = W / 2, h = H / 2;
+vue(0, h, w, h, [1, 0.45, 1.3]);
+vue(w, h, w, h, [0, 0.0, 1], [0, 1, 0], 1.0);
+vue(0, 0, w, h, [0.25, -1, 0.35], [0, 1, 0], 1.0);
+// 4e vue : éclaté (manifeste) ou cardan braqué + hélices tournées (hero)
+if (mode4 === 'eclate') {
+  for (const p of info.pieces) {
+    const o = root.getObjectByName(p.nom_noeud); if (!o || !p.eclate) continue;
+    const v = new THREE.Vector3(...p.eclate.direction).multiplyScalar(p.eclate.distance_m);
+    // le vecteur est exprimé dans le repère GLB : on le ramène dans le repère du parent
+    const pinv = new THREE.Matrix4().copy(o.parent.matrixWorld).invert();
+    const a = new THREE.Vector3(0, 0, 0).applyMatrix4(o.parent.matrixWorld), b = a.clone().add(v);
+    o.position.add(b.applyMatrix4(pinv).sub(a.applyMatrix4(pinv)));
+  }
+} else {
+  // braquage d'essai de chaque nœud animable, autour de l'axe déclaré dans le manifeste
+  const ang = { cardan_x: 15, cardan_y: 15, bras: 30, tete: 35, helice_haut: 40, helice_bas: -40 };
+  for (const [k, p] of Object.entries(info.pivots || {})) {
+    const o = root.getObjectByName(p.noeud); if (!o || !p.axe || !(k in ang)) continue;
+    o.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...p.axe).normalize(), THREE.MathUtils.degToRad(ang[k])));
+  }
+}
+root.updateMatrixWorld(true);
+if (q.get('cible')) { box.setFromObject(root.getObjectByName(q.get('cible'))); box.getCenter(c); }
+vue(w, 0, w, h, [1, 0.35, 1.2], [0, 1, 0], mode4 === 'eclate' ? 0.75 : 1.0);
+document.title = 'OK ' + JSON.stringify({ ntri, nmesh, taille: s.toArray().map(x => +x.toFixed(4)), manquants });
+</script></body></html>

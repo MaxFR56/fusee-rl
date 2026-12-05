@@ -1,0 +1,114 @@
+{
+ "vu": {
+  "n": 1000,
+  "faisable": 999,
+  "impossible": 0,
+  "indetermine": 1,
+  "par_oracle": {
+   "expert_v2_priv": 994,
+   "expert_v2_priv_frein4": 1,
+   "expert_v2_priv_frein6": 1,
+   "expert_v2_priv_marge95": 3,
+   "cascade_vu_priv": 0,
+   "cascade_E_priv": 0
+  },
+  "h_arret_borne_min_m": 1690.19010186762,
+  "duree_s": 454.7472949028015
+ },
+ "U-cardan": {
+  "n": 1000,
+  "faisable": 999,
+  "impossible": 0,
+  "indetermine": 1,
+  "par_oracle": {
+   "expert_v2_priv": 993,
+   "expert_v2_priv_frein4": 2,
+   "expert_v2_priv_frein6": 0,
+   "expert_v2_priv_marge95": 3,
+   "cascade_vu_priv": 0,
+   "cascade_E_priv": 1
+  },
+  "h_arret_borne_min_m": 1690.19010186762,
+  "duree_s": 320.86087799072266
+ },
+ "U-vent": {
+  "n": 1000,
+  "faisable": 997,
+  "impossible": 0,
+  "indetermine": 3,
+  "par_oracle": {
+   "expert_v2_priv": 898,
+   "expert_v2_priv_frein4": 67,
+   "expert_v2_priv_frein6": 8,
+   "expert_v2_priv_marge95": 7,
+   "cascade_vu_priv": 16,
+   "cascade_E_priv": 1
+  },
+  "h_arret_borne_min_m": 1690.19010186762,
+  "duree_s": 330.28983759880066
+ },
+ "U-etats": {
+  "n": 1000,
+  "faisable": 980,
+  "impossible": 0,
+  "indetermine": 20,
+  "par_oracle": {
+   "expert_v2_priv": 647,
+   "expert_v2_priv_frein4": 49,
+   "expert_v2_priv_frein6": 6,
+   "expert_v2_priv_marge95": 98,
+   "cascade_vu_priv": 138,
+   "cascade_E_priv": 42
+  },
+  "h_arret_borne_min_m": 1220.3026384624438,
+  "duree_s": 356.2145929336548
+ },
+ "U-poussee": {
+  "n": 1000,
+  "faisable": 1000,
+  "impossible": 0,
+  "indetermine": 0,
+  "par_oracle": {
+   "expert_v2_priv": 967,
+   "expert_v2_priv_frein4": 10,
+   "expert_v2_priv_frein6": 1,
+   "expert_v2_priv_marge95": 17,
+   "cascade_vu_priv": 5,
+   "cascade_E_priv": 0
+  },
+  "h_arret_borne_min_m": 1677.4611906824068,
+  "duree_s": 268.37367272377014
+ },
+ "U-modele": {
+  "n": 1000,
+  "faisable": 997,
+  "impossible": 0,
+  "indetermine": 3,
+  "par_oracle": {
+   "expert_v2_priv": 990,
+   "expert_v2_priv_frein4": 3,
+   "expert_v2_priv_frein6": 0,
+   "expert_v2_priv_marge95": 4,
+   "cascade_vu_priv": 0,
+   "cascade_E_priv": 0
+  },
+  "h_arret_borne_min_m": 1676.6331175859973,
+  "duree_s": 453.520437002182
+ },
+ "U-tout": {
+  "n": 1000,
+  "faisable": 943,
+  "impossible": 0,
+  "indetermine": 57,
+  "par_oracle": {
+   "expert_v2_priv": 360,
+   "expert_v2_priv_frein4": 68,
+   "expert_v2_priv_frein6": 14,
+   "expert_v2_priv_marge95": 93,
+   "cascade_vu_priv": 290,
+   "cascade_E_priv": 118
+  },
+  "h_arret_borne_min_m": 1188.3462062457545,
+  "duree_s": 787.1871137619019
+ }
+}

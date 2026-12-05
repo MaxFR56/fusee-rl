@@ -1,0 +1,15 @@
+# Lois de commande ayant volé sur le banc
+
+## `nmpc/` — commande prédictive non linéaire (acados)
+- `nmpc.py` : problème résolu toutes les 10 ms (coût périodique en α, contraintes souples sur gaz, tête et saturations du servo, horizon non uniforme d'1 s), `modele_casadi.py` (modèle lissé), `evaluation.py` / `figures.py` / `tableau.py` / `tune.py` / `bench_temps_reel.py` (évaluation en simulation), `relais_wifi.py` (variante déportée), `fig_*.py` et `donnees_note.py` (figures de la modélisation).
+- `nmpc_pi/` : déploiement sur le Raspberry Pi Zero 2 W — `generer.py` (solveur « léger », 20-25 nœuds, code C acados + observateur CasADi), `Makefile` + `nmpc_core.c` (bibliothèque C), `nmpc_c.py` (interface ctypes, numpy seul), `nmpc_async.py` (solveur dans un autre processus, plans datés : 17 ms en médiane sur le Pi), **`swingup_nmpc.py` (boucle fermée réelle du 15/11/2026)**, `swingup_banc.py` / `swingup_pi_actuel.py` (pompage + LQR), `boucle_pi.py`, `eval_pi.py`, `bench_pi.py`, `enreg_sim.py`, `rejeu_journal.py`, `deporte.py` + `mesure_rtt.py` (NMPC déporté, Pi en relais), `sim_pi/` (copie figée pour le Pi du simulateur `pendule/modele/sim_base/pendule.py` et de ses paramètres), scripts `*.sh` (campagnes de simulation sur le Pi), `test_async.py` / `test_port.py` (diagnostics).
+- **Dépendance** : acados (dépôt `acados/acados`, branche `main`, commit `1d682b2` du 13/11/2026) avec son interface Python `acados_template`, CasADi, numpy ; le dossier `_acados` et les `build/` générés ne sont pas publiés (`generer.py` et `make NOM=c25 ACADOS=<chemin>` les refont).
+
+## `energie/` — loi à énergie régulée
+`energie.py` (pompage φ = −φ_max·sign(α̇(E_ref − E)) + LQR au sommet), `optimiser.py` (CMA-ES → `cmaes_T10.json`), `traj_opt.py`, `tenue_min.py`, `reference.py`, `comparer*.py`, `pred_politique.py`, `reel_vs_prediction.py`, `suivi_consigne.py`, `fig_*.py` ; `table_K.npz` (gains LQR), `resultats/*.npz` (prédictions des essais réels).
+
+## `rl/` — politique apprise
+- `rl_jax/` : `env_jax.py` (environnement JAX), `train_ppo.py`, `reseau.py`, `evaluation.py`, `politique.npz` / `politique_consigne.npz`, `politique_numpy.py` (inférence numpy pour le Pi) + `verifier_numpy.py`, `valider_env.py`, `comparer.py`, `lignes_base.py`, `figures/`.
+- `rl_banc2/` : **`politique_banc_gaz50.npz`** (politique ayant volé le 14/11/2026 au soir, plafond de gaz 0,5 ; `politique_numpy.py` pour l'exécuter) et le modèle du bus 12 V sous charge (`bus_modele.py`, `bus_fit*.py`, `bus_valider.py`).
+- `rl_fidele/` : politiques réentraînées sur le simulateur fidèle (`politique_fidele*.npz/.json`), `env_fidele.py`, `env_fidele_outils.py`, `journaux.py`, `politique_stats.py` (copies figées de `pendule/modele/`, gardées pour que le dossier s'exécute seul), `politique_numpy*.py`, `prediction.py`, `reel_suivi.py`, `figure_superposition.py`.
+- `tete_seule3/` : superviseur « tête seule » (v3, 16/11/2026), **exploratoire, jamais déployé sur le banc** — `rl_superviseur_v3/` (entraînement, options, réplications, validation), `deploiement_v3/` (`superviseur_v3.npz` + `superviseur_numpy.py`, `swingup_superviseur.py` pour le Pi, campagne et contrôle de parité JAX/numpy).

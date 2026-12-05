@@ -1,0 +1,3317 @@
+{
+ "meta": {
+  "params": "paramètres CAO et banc (v1, 22/11/2026) + 31 valeurs complémentaires (capteurs, vent, sol)",
+  "n": 1000,
+  "graine_test": 20261203,
+  "date": "2026-11-22 23:02",
+  "gpu": "cuda:0",
+  "mtf01": {
+   "portee_telemetre": 8.0,
+   "bruit_telemetre": 0.04,
+   "bruit_telemetre_rel": 0.02
+  }
+ },
+ "resultats": {
+  "N__mpc": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_d/brut/N__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   }
+  },
+  "V__mpc": {
+   "succes": [
+    0.929,
+    0.9113859810064908,
+    0.9433305400063863
+   ],
+   "source": "experiences/resultats_d/brut/V__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.001,
+    "bascule": 0.006,
+    "delai": 0.0,
+    "hors_cible": 0.021,
+    "trop_dur": 0.013,
+    "incline_ou_rotation": 0.027
+   }
+  },
+  "U-etats__mpc": {
+   "succes": [
+    0.73,
+    0.7016415229860244,
+    0.756598103664236
+   ],
+   "source": "experiences/resultats_d/brut/U-etats__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.06,
+    "ecrase": 0.151,
+    "bascule": 0.016,
+    "delai": 0.001,
+    "hors_cible": 0.009,
+    "trop_dur": 0.008,
+    "incline_ou_rotation": 0.025
+   }
+  },
+  "U-vent__mpc": {
+   "succes": [
+    0.131,
+    0.1114921732164529,
+    0.15333207794030335
+   ],
+   "source": "experiences/resultats_d/brut/U-vent__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.085,
+    "ecrase": 0.001,
+    "bascule": 0.105,
+    "delai": 0.386,
+    "hors_cible": 0.04,
+    "trop_dur": 0.093,
+    "incline_ou_rotation": 0.159
+   }
+  },
+  "U-modele__mpc": {
+   "succes": [
+    0.642,
+    0.6117942411746614,
+    0.6711189196268038
+   ],
+   "source": "experiences/resultats_d/brut/U-modele__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.059,
+    "ecrase": 0.014,
+    "bascule": 0.064,
+    "delai": 0.015,
+    "hors_cible": 0.052,
+    "trop_dur": 0.044,
+    "incline_ou_rotation": 0.11
+   }
+  },
+  "U-capteurs__mpc": {
+   "succes": [
+    0.09,
+    0.07379587888497004,
+    0.10934217795587022
+   ],
+   "source": "experiences/resultats_d/brut/U-capteurs__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.004,
+    "ecrase": 0.02,
+    "bascule": 0.329,
+    "delai": 0.067,
+    "hors_cible": 0.427,
+    "trop_dur": 0.059,
+    "incline_ou_rotation": 0.004
+   }
+  },
+  "U-tout__mpc": {
+   "succes": [
+    0.004,
+    0.0015565629678934295,
+    0.010239720429805971
+   ],
+   "source": "experiences/resultats_d/brut/U-tout__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.479,
+    "ecrase": 0.137,
+    "bascule": 0.099,
+    "delai": 0.2,
+    "hors_cible": 0.064,
+    "trop_dur": 0.009,
+    "incline_ou_rotation": 0.008
+   }
+  },
+  "V+T__mpc": {
+   "succes": [
+    0.933,
+    0.9157875981239373,
+    0.9468983077002487
+   ],
+   "source": "experiences/resultats_i/brut/V+T__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.0,
+    "bascule": 0.004,
+    "delai": 0.0,
+    "hors_cible": 0.02,
+    "trop_dur": 0.012,
+    "incline_ou_rotation": 0.028
+   }
+  },
+  "U-capteurs+T__mpc": {
+   "succes": [
+    0.567,
+    0.5360905157158377,
+    0.597396679873586
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.004,
+    "ecrase": 0.0,
+    "bascule": 0.016,
+    "delai": 0.004,
+    "hors_cible": 0.355,
+    "trop_dur": 0.019,
+    "incline_ou_rotation": 0.035
+   }
+  },
+  "U-tout+T__mpc": {
+   "succes": [
+    0.037,
+    0.02696102468045289,
+    0.05058268341054474
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.463,
+    "ecrase": 0.133,
+    "bascule": 0.072,
+    "delai": 0.187,
+    "hors_cible": 0.05,
+    "trop_dur": 0.026,
+    "incline_ou_rotation": 0.032
+   }
+  },
+  "U-capteurs+T5__mpc": {
+   "succes": [
+    0.57,
+    0.53910460324665,
+    0.6003596309512553
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__mpc.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.0,
+    "bascule": 0.013,
+    "delai": 0.004,
+    "hors_cible": 0.354,
+    "trop_dur": 0.022,
+    "incline_ou_rotation": 0.034
+   }
+  },
+  "N__amortie48_g10": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_e/brut/N__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__amortie48_g10": {
+   "succes": [
+    0.922,
+    0.9037170163353195,
+    0.937053081257767
+   ],
+   "source": "experiences/resultats_e/brut/V__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.0,
+    "bascule": 0.003,
+    "delai": 0.0,
+    "hors_cible": 0.029,
+    "trop_dur": 0.014,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.129
+  },
+  "U-etats__amortie48_g10": {
+   "succes": [
+    0.724,
+    0.6954761699680836,
+    0.7508093794652135
+   ],
+   "source": "experiences/resultats_e/brut/U-etats__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.061,
+    "ecrase": 0.144,
+    "bascule": 0.022,
+    "delai": 0.006,
+    "hors_cible": 0.007,
+    "trop_dur": 0.003,
+    "incline_ou_rotation": 0.033
+   },
+   "violations": 0.671
+  },
+  "U-vent__amortie48_g10": {
+   "succes": [
+    0.116,
+    0.09760536523654693,
+    0.13733369287780103
+   ],
+   "source": "experiences/resultats_e/brut/U-vent__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.091,
+    "ecrase": 0.0,
+    "bascule": 0.115,
+    "delai": 0.394,
+    "hors_cible": 0.043,
+    "trop_dur": 0.075,
+    "incline_ou_rotation": 0.166
+   },
+   "violations": 0.819
+  },
+  "U-modele__amortie48_g10": {
+   "succes": [
+    0.677,
+    0.6473866655126974,
+    0.7052586123877205
+   ],
+   "source": "experiences/resultats_e/brut/U-modele__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.019,
+    "ecrase": 0.013,
+    "bascule": 0.056,
+    "delai": 0.016,
+    "hors_cible": 0.058,
+    "trop_dur": 0.033,
+    "incline_ou_rotation": 0.128
+   },
+   "violations": 0.314
+  },
+  "U-capteurs__amortie48_g10": {
+   "succes": [
+    0.075,
+    0.0602515618187045,
+    0.09300130197972745
+   ],
+   "source": "experiences/resultats_e/brut/U-capteurs__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.017,
+    "bascule": 0.335,
+    "delai": 0.076,
+    "hors_cible": 0.418,
+    "trop_dur": 0.071,
+    "incline_ou_rotation": 0.006
+   },
+   "violations": 0.77
+  },
+  "U-tout__amortie48_g10": {
+   "succes": [
+    0.004,
+    0.0015565629678934295,
+    0.010239720429805971
+   ],
+   "source": "experiences/resultats_e/brut/U-tout__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.416,
+    "ecrase": 0.13,
+    "bascule": 0.13,
+    "delai": 0.241,
+    "hors_cible": 0.061,
+    "trop_dur": 0.013,
+    "incline_ou_rotation": 0.005
+   },
+   "violations": 0.987
+  },
+  "V+T__amortie48_g10": {
+   "succes": [
+    0.917,
+    0.8982631299588786,
+    0.9325452366200719
+   ],
+   "source": "experiences/resultats_i/brut/V+T__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.0,
+    "bascule": 0.006,
+    "delai": 0.0,
+    "hors_cible": 0.029,
+    "trop_dur": 0.014,
+    "incline_ou_rotation": 0.032
+   },
+   "violations": 0.131
+  },
+  "U-capteurs+T__amortie48_g10": {
+   "succes": [
+    0.581,
+    0.5501660560097688,
+    0.6112139864192359
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.013,
+    "delai": 0.005,
+    "hors_cible": 0.347,
+    "trop_dur": 0.021,
+    "incline_ou_rotation": 0.033
+   },
+   "violations": 0.424
+  },
+  "U-tout+T__amortie48_g10": {
+   "succes": [
+    0.03,
+    0.021093603189697094,
+    0.04250368148151
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.399,
+    "ecrase": 0.131,
+    "bascule": 0.077,
+    "delai": 0.23,
+    "hors_cible": 0.051,
+    "trop_dur": 0.039,
+    "incline_ou_rotation": 0.043
+   },
+   "violations": 0.98
+  },
+  "U-capteurs+T5__amortie48_g10": {
+   "succes": [
+    0.572,
+    0.541114629509388,
+    0.6023342970941716
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__amortie48_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.007,
+    "delai": 0.005,
+    "hors_cible": 0.361,
+    "trop_dur": 0.021,
+    "incline_ou_rotation": 0.034
+   },
+   "violations": 0.434
+  },
+  "N__amortie48_g11": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_e/brut/N__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.105
+  },
+  "V__amortie48_g11": {
+   "succes": [
+    0.92,
+    0.9015331907113813,
+    0.9352522144760509
+   ],
+   "source": "experiences/resultats_e/brut/V__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.028,
+    "trop_dur": 0.015,
+    "incline_ou_rotation": 0.029
+   },
+   "violations": 0.139
+  },
+  "U-etats__amortie48_g11": {
+   "succes": [
+    0.731,
+    0.7026696935780132,
+    0.7575622792750745
+   ],
+   "source": "experiences/resultats_e/brut/U-etats__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.046,
+    "ecrase": 0.143,
+    "bascule": 0.028,
+    "delai": 0.003,
+    "hors_cible": 0.012,
+    "trop_dur": 0.006,
+    "incline_ou_rotation": 0.031
+   },
+   "violations": 0.703
+  },
+  "U-vent__amortie48_g11": {
+   "succes": [
+    0.109,
+    0.09115973208991156,
+    0.12983290260464586
+   ],
+   "source": "experiences/resultats_e/brut/U-vent__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.086,
+    "ecrase": 0.001,
+    "bascule": 0.128,
+    "delai": 0.353,
+    "hors_cible": 0.083,
+    "trop_dur": 0.072,
+    "incline_ou_rotation": 0.168
+   },
+   "violations": 0.813
+  },
+  "U-modele__amortie48_g11": {
+   "succes": [
+    0.667,
+    0.6371992085584995,
+    0.6955226073136461
+   ],
+   "source": "experiences/resultats_e/brut/U-modele__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.018,
+    "ecrase": 0.009,
+    "bascule": 0.077,
+    "delai": 0.01,
+    "hors_cible": 0.055,
+    "trop_dur": 0.038,
+    "incline_ou_rotation": 0.126
+   },
+   "violations": 0.334
+  },
+  "U-capteurs__amortie48_g11": {
+   "succes": [
+    0.085,
+    0.06926305688204971,
+    0.10391326894465445
+   ],
+   "source": "experiences/resultats_e/brut/U-capteurs__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.021,
+    "bascule": 0.332,
+    "delai": 0.058,
+    "hors_cible": 0.439,
+    "trop_dur": 0.057,
+    "incline_ou_rotation": 0.006
+   },
+   "violations": 0.773
+  },
+  "U-tout__amortie48_g11": {
+   "succes": [
+    0.005,
+    0.0021375039957652504,
+    0.011651125604761368
+   ],
+   "source": "experiences/resultats_e/brut/U-tout__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.433,
+    "ecrase": 0.134,
+    "bascule": 0.125,
+    "delai": 0.205,
+    "hors_cible": 0.074,
+    "trop_dur": 0.016,
+    "incline_ou_rotation": 0.008
+   },
+   "violations": 0.985
+  },
+  "V+T__amortie48_g11": {
+   "succes": [
+    0.92,
+    0.9015331907113813,
+    0.9352522144760509
+   ],
+   "source": "experiences/resultats_i/brut/V+T__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.0,
+    "bascule": 0.006,
+    "delai": 0.0,
+    "hors_cible": 0.028,
+    "trop_dur": 0.013,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.138
+  },
+  "U-capteurs+T__amortie48_g11": {
+   "succes": [
+    0.569,
+    0.5380997805954375,
+    0.5993721073996405
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.009,
+    "delai": 0.004,
+    "hors_cible": 0.368,
+    "trop_dur": 0.021,
+    "incline_ou_rotation": 0.028
+   },
+   "violations": 0.442
+  },
+  "U-tout+T__amortie48_g11": {
+   "succes": [
+    0.026,
+    0.01780381535792082,
+    0.0378240845019774
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.423,
+    "ecrase": 0.131,
+    "bascule": 0.095,
+    "delai": 0.193,
+    "hors_cible": 0.07,
+    "trop_dur": 0.021,
+    "incline_ou_rotation": 0.041
+   },
+   "violations": 0.979
+  },
+  "U-capteurs+T5__amortie48_g11": {
+   "succes": [
+    0.567,
+    0.5360905157158377,
+    0.597396679873586
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__amortie48_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.014,
+    "delai": 0.004,
+    "hors_cible": 0.368,
+    "trop_dur": 0.021,
+    "incline_ou_rotation": 0.025
+   },
+   "violations": 0.446
+  },
+  "N__amortie48_g12": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_e/brut/N__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__amortie48_g12": {
+   "succes": [
+    0.922,
+    0.9037170163353195,
+    0.937053081257767
+   ],
+   "source": "experiences/resultats_e/brut/V__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.025,
+    "trop_dur": 0.012,
+    "incline_ou_rotation": 0.034
+   },
+   "violations": 0.127
+  },
+  "U-etats__amortie48_g12": {
+   "succes": [
+    0.717,
+    0.6882910866376466,
+    0.74404803937586
+   ],
+   "source": "experiences/resultats_e/brut/U-etats__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.066,
+    "ecrase": 0.147,
+    "bascule": 0.02,
+    "delai": 0.003,
+    "hors_cible": 0.012,
+    "trop_dur": 0.005,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.668
+  },
+  "U-vent__amortie48_g12": {
+   "succes": [
+    0.116,
+    0.09760536523654693,
+    0.13733369287780103
+   ],
+   "source": "experiences/resultats_e/brut/U-vent__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.074,
+    "ecrase": 0.0,
+    "bascule": 0.137,
+    "delai": 0.343,
+    "hors_cible": 0.082,
+    "trop_dur": 0.079,
+    "incline_ou_rotation": 0.169
+   },
+   "violations": 0.8
+  },
+  "U-modele__amortie48_g12": {
+   "succes": [
+    0.658,
+    0.6280430834689386,
+    0.6867476165777622
+   ],
+   "source": "experiences/resultats_e/brut/U-modele__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.019,
+    "ecrase": 0.013,
+    "bascule": 0.064,
+    "delai": 0.0,
+    "hors_cible": 0.066,
+    "trop_dur": 0.048,
+    "incline_ou_rotation": 0.132
+   },
+   "violations": 0.312
+  },
+  "U-capteurs__amortie48_g12": {
+   "succes": [
+    0.079,
+    0.06384696504253543,
+    0.0973752835672054
+   ],
+   "source": "experiences/resultats_e/brut/U-capteurs__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.019,
+    "bascule": 0.337,
+    "delai": 0.051,
+    "hors_cible": 0.439,
+    "trop_dur": 0.07,
+    "incline_ou_rotation": 0.005
+   },
+   "violations": 0.772
+  },
+  "U-tout__amortie48_g12": {
+   "succes": [
+    0.004,
+    0.0015565629678934295,
+    0.010239720429805971
+   ],
+   "source": "experiences/resultats_e/brut/U-tout__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.458,
+    "ecrase": 0.132,
+    "bascule": 0.123,
+    "delai": 0.203,
+    "hors_cible": 0.063,
+    "trop_dur": 0.011,
+    "incline_ou_rotation": 0.006
+   },
+   "violations": 0.982
+  },
+  "V+T__amortie48_g12": {
+   "succes": [
+    0.92,
+    0.9015331907113813,
+    0.9352522144760509
+   ],
+   "source": "experiences/resultats_i/brut/V+T__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.0,
+    "bascule": 0.006,
+    "delai": 0.0,
+    "hors_cible": 0.025,
+    "trop_dur": 0.014,
+    "incline_ou_rotation": 0.033
+   },
+   "violations": 0.127
+  },
+  "U-capteurs+T__amortie48_g12": {
+   "succes": [
+    0.575,
+    0.5441306229679281,
+    0.6052953422441132
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.012,
+    "delai": 0.005,
+    "hors_cible": 0.357,
+    "trop_dur": 0.024,
+    "incline_ou_rotation": 0.027
+   },
+   "violations": 0.432
+  },
+  "U-tout+T__amortie48_g12": {
+   "succes": [
+    0.028,
+    0.019442147463132154,
+    0.040170444802420505
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.447,
+    "ecrase": 0.132,
+    "bascule": 0.08,
+    "delai": 0.19,
+    "hors_cible": 0.062,
+    "trop_dur": 0.027,
+    "incline_ou_rotation": 0.034
+   },
+   "violations": 0.972
+  },
+  "U-capteurs+T5__amortie48_g12": {
+   "succes": [
+    0.56,
+    0.5290620723206799,
+    0.5904786998489534
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__amortie48_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.011,
+    "delai": 0.005,
+    "hors_cible": 0.371,
+    "trop_dur": 0.028,
+    "incline_ou_rotation": 0.025
+   },
+   "violations": 0.44
+  },
+  "N__enrichie_g10": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_i/brut/N__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__enrichie_g10": {
+   "succes": [
+    0.926,
+    0.908094233760596,
+    0.9406452486437995
+   ],
+   "source": "experiences/resultats_i/brut/V__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.027,
+    "trop_dur": 0.012,
+    "incline_ou_rotation": 0.029
+   },
+   "violations": 0.124
+  },
+  "U-etats__enrichie_g10": {
+   "succes": [
+    0.725,
+    0.696503294821948,
+    0.7517746008141762
+   ],
+   "source": "experiences/resultats_i/brut/U-etats__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.062,
+    "ecrase": 0.143,
+    "bascule": 0.023,
+    "delai": 0.006,
+    "hors_cible": 0.009,
+    "trop_dur": 0.007,
+    "incline_ou_rotation": 0.025
+   },
+   "violations": 0.676
+  },
+  "U-vent__enrichie_g10": {
+   "succes": [
+    0.125,
+    0.10592590591609449,
+    0.14694426802369845
+   ],
+   "source": "experiences/resultats_i/brut/U-vent__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.071,
+    "ecrase": 0.005,
+    "bascule": 0.104,
+    "delai": 0.412,
+    "hors_cible": 0.057,
+    "trop_dur": 0.075,
+    "incline_ou_rotation": 0.151
+   },
+   "violations": 0.795
+  },
+  "U-modele__enrichie_g10": {
+   "succes": [
+    0.684,
+    0.6545268222727973,
+    0.7120648790474111
+   ],
+   "source": "experiences/resultats_i/brut/U-modele__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.016,
+    "ecrase": 0.013,
+    "bascule": 0.06,
+    "delai": 0.017,
+    "hors_cible": 0.057,
+    "trop_dur": 0.045,
+    "incline_ou_rotation": 0.108
+   },
+   "violations": 0.31
+  },
+  "U-capteurs__enrichie_g10": {
+   "succes": [
+    0.0,
+    0.0,
+    0.003826898586390522
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.032,
+    "bascule": 0.866,
+    "delai": 0.0,
+    "hors_cible": 0.091,
+    "trop_dur": 0.01,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.86
+  },
+  "U-tout__enrichie_g10": {
+   "succes": [
+    0.0,
+    0.0,
+    0.003826898586390522
+   ],
+   "source": "experiences/resultats_i/brut/U-tout__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.431,
+    "ecrase": 0.18,
+    "bascule": 0.317,
+    "delai": 0.051,
+    "hors_cible": 0.021,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.988
+  },
+  "V+T__enrichie_g10": {
+   "succes": [
+    0.927,
+    0.9091906155334873,
+    0.9415412130737354
+   ],
+   "source": "experiences/resultats_i/brut/V+T__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.027,
+    "trop_dur": 0.011,
+    "incline_ou_rotation": 0.029
+   },
+   "violations": 0.125
+  },
+  "U-capteurs+T__enrichie_g10": {
+   "succes": [
+    0.578,
+    0.5471477640586072,
+    0.6082552397619158
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.014,
+    "delai": 0.005,
+    "hors_cible": 0.355,
+    "trop_dur": 0.02,
+    "incline_ou_rotation": 0.028
+   },
+   "violations": 0.426
+  },
+  "U-tout+T__enrichie_g10": {
+   "succes": [
+    0.029,
+    0.02026631563648779,
+    0.04133862283189209
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.412,
+    "ecrase": 0.13,
+    "bascule": 0.068,
+    "delai": 0.24,
+    "hors_cible": 0.052,
+    "trop_dur": 0.023,
+    "incline_ou_rotation": 0.046
+   },
+   "violations": 0.977
+  },
+  "U-capteurs+T5__enrichie_g10": {
+   "succes": [
+    0.569,
+    0.5380997805954375,
+    0.5993721073996405
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__enrichie_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.011,
+    "delai": 0.005,
+    "hors_cible": 0.366,
+    "trop_dur": 0.023,
+    "incline_ou_rotation": 0.026
+   },
+   "violations": 0.435
+  },
+  "N__enrichie_g11": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_i/brut/N__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__enrichie_g11": {
+   "succes": [
+    0.922,
+    0.9037170163353195,
+    0.937053081257767
+   ],
+   "source": "experiences/resultats_i/brut/V__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.0,
+    "bascule": 0.004,
+    "delai": 0.0,
+    "hors_cible": 0.029,
+    "trop_dur": 0.011,
+    "incline_ou_rotation": 0.031
+   },
+   "violations": 0.127
+  },
+  "U-etats__enrichie_g11": {
+   "succes": [
+    0.736,
+    0.7078132051949546,
+    0.7623804986722691
+   ],
+   "source": "experiences/resultats_i/brut/U-etats__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.051,
+    "ecrase": 0.145,
+    "bascule": 0.019,
+    "delai": 0.001,
+    "hors_cible": 0.009,
+    "trop_dur": 0.009,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.66
+  },
+  "U-vent__enrichie_g11": {
+   "succes": [
+    0.123,
+    0.10407382134719093,
+    0.14481166018694755
+   ],
+   "source": "experiences/resultats_i/brut/U-vent__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.077,
+    "ecrase": 0.0,
+    "bascule": 0.1,
+    "delai": 0.405,
+    "hors_cible": 0.062,
+    "trop_dur": 0.082,
+    "incline_ou_rotation": 0.151
+   },
+   "violations": 0.794
+  },
+  "U-modele__enrichie_g11": {
+   "succes": [
+    0.645,
+    0.6148381407568445,
+    0.6740520586531024
+   ],
+   "source": "experiences/resultats_i/brut/U-modele__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.02,
+    "ecrase": 0.013,
+    "bascule": 0.062,
+    "delai": 0.047,
+    "hors_cible": 0.057,
+    "trop_dur": 0.04,
+    "incline_ou_rotation": 0.116
+   },
+   "violations": 0.327
+  },
+  "U-capteurs__enrichie_g11": {
+   "succes": [
+    0.076,
+    0.061149203004722485,
+    0.0940960069965367
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.024,
+    "bascule": 0.338,
+    "delai": 0.066,
+    "hors_cible": 0.42,
+    "trop_dur": 0.066,
+    "incline_ou_rotation": 0.008
+   },
+   "violations": 0.776
+  },
+  "U-tout__enrichie_g11": {
+   "succes": [
+    0.003,
+    0.0010207654054443255,
+    0.008783171789427854
+   ],
+   "source": "experiences/resultats_i/brut/U-tout__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.4,
+    "ecrase": 0.137,
+    "bascule": 0.159,
+    "delai": 0.213,
+    "hors_cible": 0.073,
+    "trop_dur": 0.009,
+    "incline_ou_rotation": 0.006
+   },
+   "violations": 0.984
+  },
+  "V+T__enrichie_g11": {
+   "succes": [
+    0.92,
+    0.9015331907113813,
+    0.9352522144760509
+   ],
+   "source": "experiences/resultats_i/brut/V+T__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.003,
+    "ecrase": 0.0,
+    "bascule": 0.008,
+    "delai": 0.0,
+    "hors_cible": 0.028,
+    "trop_dur": 0.011,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.126
+  },
+  "U-capteurs+T__enrichie_g11": {
+   "succes": [
+    0.573,
+    0.5421198333410192,
+    0.6033214394653678
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.015,
+    "delai": 0.004,
+    "hors_cible": 0.358,
+    "trop_dur": 0.019,
+    "incline_ou_rotation": 0.031
+   },
+   "violations": 0.429
+  },
+  "U-tout+T__enrichie_g11": {
+   "succes": [
+    0.028,
+    0.019442147463132154,
+    0.040170444802420505
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.386,
+    "ecrase": 0.134,
+    "bascule": 0.077,
+    "delai": 0.261,
+    "hors_cible": 0.05,
+    "trop_dur": 0.03,
+    "incline_ou_rotation": 0.034
+   },
+   "violations": 0.978
+  },
+  "U-capteurs+T5__enrichie_g11": {
+   "succes": [
+    0.56,
+    0.5290620723206799,
+    0.5904786998489534
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__enrichie_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.012,
+    "delai": 0.004,
+    "hors_cible": 0.367,
+    "trop_dur": 0.027,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.434
+  },
+  "N__enrichie_g12": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_i/brut/N__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__enrichie_g12": {
+   "succes": [
+    0.928,
+    0.9102878591617453,
+    0.9424363156483045
+   ],
+   "source": "experiences/resultats_i/brut/V__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.003,
+    "delai": 0.0,
+    "hors_cible": 0.025,
+    "trop_dur": 0.015,
+    "incline_ou_rotation": 0.028
+   },
+   "violations": 0.13
+  },
+  "U-etats__enrichie_g12": {
+   "succes": [
+    0.73,
+    0.7016415229860244,
+    0.756598103664236
+   ],
+   "source": "experiences/resultats_i/brut/U-etats__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.051,
+    "ecrase": 0.145,
+    "bascule": 0.021,
+    "delai": 0.009,
+    "hors_cible": 0.01,
+    "trop_dur": 0.005,
+    "incline_ou_rotation": 0.029
+   },
+   "violations": 0.682
+  },
+  "U-vent__enrichie_g12": {
+   "succes": [
+    0.117,
+    0.09852807434893382,
+    0.13840332996824137
+   ],
+   "source": "experiences/resultats_i/brut/U-vent__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.07,
+    "ecrase": 0.0,
+    "bascule": 0.147,
+    "delai": 0.316,
+    "hors_cible": 0.071,
+    "trop_dur": 0.083,
+    "incline_ou_rotation": 0.196
+   },
+   "violations": 0.821
+  },
+  "U-modele__enrichie_g12": {
+   "succes": [
+    0.677,
+    0.6473866655126974,
+    0.7052586123877205
+   ],
+   "source": "experiences/resultats_i/brut/U-modele__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.016,
+    "ecrase": 0.009,
+    "bascule": 0.065,
+    "delai": 0.021,
+    "hors_cible": 0.045,
+    "trop_dur": 0.043,
+    "incline_ou_rotation": 0.124
+   },
+   "violations": 0.322
+  },
+  "U-capteurs__enrichie_g12": {
+   "succes": [
+    0.035,
+    0.025272112485012703,
+    0.0482869032003305
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.014,
+    "bascule": 0.112,
+    "delai": 0.588,
+    "hors_cible": 0.196,
+    "trop_dur": 0.046,
+    "incline_ou_rotation": 0.008
+   },
+   "violations": 0.604
+  },
+  "U-tout__enrichie_g12": {
+   "succes": [
+    0.003,
+    0.0010207654054443255,
+    0.008783171789427854
+   ],
+   "source": "experiences/resultats_i/brut/U-tout__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.443,
+    "ecrase": 0.137,
+    "bascule": 0.058,
+    "delai": 0.31,
+    "hors_cible": 0.034,
+    "trop_dur": 0.01,
+    "incline_ou_rotation": 0.005
+   },
+   "violations": 0.986
+  },
+  "V+T__enrichie_g12": {
+   "succes": [
+    0.927,
+    0.9091906155334873,
+    0.9415412130737354
+   ],
+   "source": "experiences/resultats_i/brut/V+T__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.025,
+    "trop_dur": 0.013,
+    "incline_ou_rotation": 0.029
+   },
+   "violations": 0.131
+  },
+  "U-capteurs+T__enrichie_g12": {
+   "succes": [
+    0.584,
+    0.5531855021924276,
+    0.6141715788450587
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.013,
+    "delai": 0.005,
+    "hors_cible": 0.352,
+    "trop_dur": 0.018,
+    "incline_ou_rotation": 0.028
+   },
+   "violations": 0.426
+  },
+  "U-tout+T__enrichie_g12": {
+   "succes": [
+    0.029,
+    0.02026631563648779,
+    0.04133862283189209
+   ],
+   "source": "experiences/resultats_i/brut/U-tout+T__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.422,
+    "ecrase": 0.133,
+    "bascule": 0.101,
+    "delai": 0.196,
+    "hors_cible": 0.061,
+    "trop_dur": 0.022,
+    "incline_ou_rotation": 0.036
+   },
+   "violations": 0.981
+  },
+  "U-capteurs+T5__enrichie_g12": {
+   "succes": [
+    0.575,
+    0.5441306229679281,
+    0.6052953422441132
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs+T5__enrichie_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.008,
+    "delai": 0.005,
+    "hors_cible": 0.365,
+    "trop_dur": 0.023,
+    "incline_ou_rotation": 0.024
+   },
+   "violations": 0.436
+  },
+  "N__robuste_g10": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_i/brut/N__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__robuste_g10": {
+   "succes": [
+    0.924,
+    0.9059039930034635,
+    0.9388507969952776
+   ],
+   "source": "experiences/resultats_i/brut/V__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.026,
+    "trop_dur": 0.013,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.128
+  },
+  "U-etats__robuste_g10": {
+   "succes": [
+    0.731,
+    0.7026696935780132,
+    0.7575622792750745
+   ],
+   "source": "experiences/resultats_i/brut/U-etats__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.058,
+    "ecrase": 0.142,
+    "bascule": 0.026,
+    "delai": 0.006,
+    "hors_cible": 0.006,
+    "trop_dur": 0.004,
+    "incline_ou_rotation": 0.027
+   },
+   "violations": 0.659
+  },
+  "U-vent__robuste_g10": {
+   "succes": [
+    0.127,
+    0.10777968175436589,
+    0.14907518459108146
+   ],
+   "source": "experiences/resultats_i/brut/U-vent__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.081,
+    "ecrase": 0.001,
+    "bascule": 0.097,
+    "delai": 0.394,
+    "hors_cible": 0.052,
+    "trop_dur": 0.08,
+    "incline_ou_rotation": 0.168
+   },
+   "violations": 0.792
+  },
+  "U-modele__robuste_g10": {
+   "succes": [
+    0.686,
+    0.6565682399199134,
+    0.7140081538059494
+   ],
+   "source": "experiences/resultats_i/brut/U-modele__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.023,
+    "ecrase": 0.015,
+    "bascule": 0.046,
+    "delai": 0.038,
+    "hors_cible": 0.039,
+    "trop_dur": 0.039,
+    "incline_ou_rotation": 0.114
+   },
+   "violations": 0.301
+  },
+  "U-capteurs__robuste_g10": {
+   "succes": [
+    0.084,
+    0.068358553811171,
+    0.10282542581270594
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.026,
+    "bascule": 0.328,
+    "delai": 0.064,
+    "hors_cible": 0.425,
+    "trop_dur": 0.066,
+    "incline_ou_rotation": 0.006
+   },
+   "violations": 0.764
+  },
+  "U-tout__robuste_g10": {
+   "succes": [
+    0.005,
+    0.0021375039957652504,
+    0.011651125604761368
+   ],
+   "source": "experiences/resultats_i/brut/U-tout__robuste_g10.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.433,
+    "ecrase": 0.135,
+    "bascule": 0.106,
+    "delai": 0.229,
+    "hors_cible": 0.078,
+    "trop_dur": 0.011,
+    "incline_ou_rotation": 0.003
+   },
+   "violations": 0.979
+  },
+  "N__robuste_g11": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_i/brut/N__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__robuste_g11": {
+   "succes": [
+    0.929,
+    0.9113859810064908,
+    0.9433305400063863
+   ],
+   "source": "experiences/resultats_i/brut/V__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.005,
+    "delai": 0.0,
+    "hors_cible": 0.027,
+    "trop_dur": 0.013,
+    "incline_ou_rotation": 0.026
+   },
+   "violations": 0.126
+  },
+  "U-etats__robuste_g11": {
+   "succes": [
+    0.718,
+    0.6893170177459294,
+    0.7450144544704043
+   ],
+   "source": "experiences/resultats_i/brut/U-etats__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.061,
+    "ecrase": 0.139,
+    "bascule": 0.029,
+    "delai": 0.006,
+    "hors_cible": 0.01,
+    "trop_dur": 0.007,
+    "incline_ou_rotation": 0.03
+   },
+   "violations": 0.654
+  },
+  "U-vent__robuste_g11": {
+   "succes": [
+    0.116,
+    0.09760536523654693,
+    0.13733369287780103
+   ],
+   "source": "experiences/resultats_i/brut/U-vent__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.079,
+    "ecrase": 0.0,
+    "bascule": 0.112,
+    "delai": 0.406,
+    "hors_cible": 0.043,
+    "trop_dur": 0.087,
+    "incline_ou_rotation": 0.157
+   },
+   "violations": 0.785
+  },
+  "U-modele__robuste_g11": {
+   "succes": [
+    0.677,
+    0.6473866655126974,
+    0.7052586123877205
+   ],
+   "source": "experiences/resultats_i/brut/U-modele__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.018,
+    "ecrase": 0.011,
+    "bascule": 0.062,
+    "delai": 0.014,
+    "hors_cible": 0.058,
+    "trop_dur": 0.04,
+    "incline_ou_rotation": 0.12
+   },
+   "violations": 0.301
+  },
+  "U-capteurs__robuste_g11": {
+   "succes": [
+    0.075,
+    0.0602515618187045,
+    0.09300130197972745
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.018,
+    "bascule": 0.335,
+    "delai": 0.067,
+    "hors_cible": 0.429,
+    "trop_dur": 0.068,
+    "incline_ou_rotation": 0.006
+   },
+   "violations": 0.775
+  },
+  "U-tout__robuste_g11": {
+   "succes": [
+    0.004,
+    0.0015565629678934295,
+    0.010239720429805971
+   ],
+   "source": "experiences/resultats_i/brut/U-tout__robuste_g11.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.422,
+    "ecrase": 0.135,
+    "bascule": 0.121,
+    "delai": 0.244,
+    "hors_cible": 0.058,
+    "trop_dur": 0.011,
+    "incline_ou_rotation": 0.005
+   },
+   "violations": 0.981
+  },
+  "N__robuste_g12": {
+   "succes": [
+    1.0,
+    0.9961731014136095,
+    1.0
+   ],
+   "source": "experiences/resultats_i/brut/N__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.0,
+    "ecrase": 0.0,
+    "bascule": 0.0,
+    "delai": 0.0,
+    "hors_cible": 0.0,
+    "trop_dur": 0.0,
+    "incline_ou_rotation": 0.0
+   },
+   "violations": 0.106
+  },
+  "V__robuste_g12": {
+   "succes": [
+    0.928,
+    0.9102878591617453,
+    0.9424363156483045
+   ],
+   "source": "experiences/resultats_i/brut/V__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.001,
+    "ecrase": 0.0,
+    "bascule": 0.003,
+    "delai": 0.0,
+    "hors_cible": 0.025,
+    "trop_dur": 0.012,
+    "incline_ou_rotation": 0.031
+   },
+   "violations": 0.121
+  },
+  "U-etats__robuste_g12": {
+   "succes": [
+    0.743,
+    0.7150216830339959,
+    0.7691184442530183
+   ],
+   "source": "experiences/resultats_i/brut/U-etats__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.047,
+    "ecrase": 0.142,
+    "bascule": 0.022,
+    "delai": 0.002,
+    "hors_cible": 0.011,
+    "trop_dur": 0.006,
+    "incline_ou_rotation": 0.027
+   },
+   "violations": 0.636
+  },
+  "U-vent__robuste_g12": {
+   "succes": [
+    0.124,
+    0.10499965005666721,
+    0.14587817768029848
+   ],
+   "source": "experiences/resultats_i/brut/U-vent__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.084,
+    "ecrase": 0.0,
+    "bascule": 0.098,
+    "delai": 0.387,
+    "hors_cible": 0.05,
+    "trop_dur": 0.081,
+    "incline_ou_rotation": 0.176
+   },
+   "violations": 0.814
+  },
+  "U-modele__robuste_g12": {
+   "succes": [
+    0.67,
+    0.6402538859604785,
+    0.6984449685201488
+   ],
+   "source": "experiences/resultats_i/brut/U-modele__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.015,
+    "ecrase": 0.014,
+    "bascule": 0.068,
+    "delai": 0.023,
+    "hors_cible": 0.046,
+    "trop_dur": 0.04,
+    "incline_ou_rotation": 0.124
+   },
+   "violations": 0.308
+  },
+  "U-capteurs__robuste_g12": {
+   "succes": [
+    0.071,
+    0.05666945999361375,
+    0.08861401899350932
+   ],
+   "source": "experiences/resultats_i/brut/U-capteurs__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.002,
+    "ecrase": 0.019,
+    "bascule": 0.336,
+    "delai": 0.06,
+    "hors_cible": 0.437,
+    "trop_dur": 0.068,
+    "incline_ou_rotation": 0.007
+   },
+   "violations": 0.772
+  },
+  "U-tout__robuste_g12": {
+   "succes": [
+    0.008,
+    0.004059147003819634,
+    0.01570652120518864
+   ],
+   "source": "experiences/resultats_i/brut/U-tout__robuste_g12.npz",
+   "classes_echec": {
+    "perte_de_controle": 0.397,
+    "ecrase": 0.136,
+    "bascule": 0.13,
+    "delai": 0.239,
+    "hors_cible": 0.073,
+    "trop_dur": 0.009,
+    "incline_ou_rotation": 0.008
+   },
+   "violations": 0.978
+  }
+ },
+ "mcnemar": {
+  "N__amortie48_g10_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__amortie48_g10_vs_mpc": {
+   "politique_seule": 10,
+   "reference_seule": 17,
+   "p": 0.24778856337070465
+  },
+  "U-etats__amortie48_g10_vs_mpc": {
+   "politique_seule": 29,
+   "reference_seule": 35,
+   "p": 0.5323087760278421
+  },
+  "U-vent__amortie48_g10_vs_mpc": {
+   "politique_seule": 37,
+   "reference_seule": 52,
+   "p": 0.13736797135565199
+  },
+  "U-modele__amortie48_g10_vs_mpc": {
+   "politique_seule": 68,
+   "reference_seule": 33,
+   "p": 0.0006412485021695937
+  },
+  "U-capteurs__amortie48_g10_vs_mpc": {
+   "politique_seule": 7,
+   "reference_seule": 22,
+   "p": 0.008130058646202087
+  },
+  "U-tout__amortie48_g10_vs_mpc": {
+   "politique_seule": 3,
+   "reference_seule": 3,
+   "p": 1.0
+  },
+  "V+T__amortie48_g10_vs_mpc": {
+   "politique_seule": 6,
+   "reference_seule": 22,
+   "p": 0.0037191659212112427
+  },
+  "U-capteurs+T__amortie48_g10_vs_mpc": {
+   "politique_seule": 32,
+   "reference_seule": 18,
+   "p": 0.06490864707227217
+  },
+  "U-tout+T__amortie48_g10_vs_mpc": {
+   "politique_seule": 17,
+   "reference_seule": 24,
+   "p": 0.34888887944907765
+  },
+  "U-capteurs+T5__amortie48_g10_vs_mpc": {
+   "politique_seule": 29,
+   "reference_seule": 27,
+   "p": 0.8938530948350217
+  },
+  "N__amortie48_g11_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__amortie48_g11_vs_mpc": {
+   "politique_seule": 11,
+   "reference_seule": 20,
+   "p": 0.14961278438568115
+  },
+  "U-etats__amortie48_g11_vs_mpc": {
+   "politique_seule": 32,
+   "reference_seule": 31,
+   "p": 1.0
+  },
+  "U-vent__amortie48_g11_vs_mpc": {
+   "politique_seule": 30,
+   "reference_seule": 52,
+   "p": 0.019826915845841595
+  },
+  "U-modele__amortie48_g11_vs_mpc": {
+   "politique_seule": 60,
+   "reference_seule": 35,
+   "p": 0.01337870302600394
+  },
+  "U-capteurs__amortie48_g11_vs_mpc": {
+   "politique_seule": 6,
+   "reference_seule": 11,
+   "p": 0.332305908203125
+  },
+  "U-tout__amortie48_g11_vs_mpc": {
+   "politique_seule": 4,
+   "reference_seule": 3,
+   "p": 1.0
+  },
+  "V+T__amortie48_g11_vs_mpc": {
+   "politique_seule": 6,
+   "reference_seule": 19,
+   "p": 0.01463329792022705
+  },
+  "U-capteurs+T__amortie48_g11_vs_mpc": {
+   "politique_seule": 26,
+   "reference_seule": 24,
+   "p": 0.887724827340783
+  },
+  "U-tout+T__amortie48_g11_vs_mpc": {
+   "politique_seule": 15,
+   "reference_seule": 26,
+   "p": 0.11727520595741225
+  },
+  "U-capteurs+T5__amortie48_g11_vs_mpc": {
+   "politique_seule": 27,
+   "reference_seule": 30,
+   "p": 0.7913664277791806
+  },
+  "N__amortie48_g12_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__amortie48_g12_vs_mpc": {
+   "politique_seule": 11,
+   "reference_seule": 18,
+   "p": 0.26493089646101
+  },
+  "U-etats__amortie48_g12_vs_mpc": {
+   "politique_seule": 31,
+   "reference_seule": 44,
+   "p": 0.1654279417242567
+  },
+  "U-vent__amortie48_g12_vs_mpc": {
+   "politique_seule": 40,
+   "reference_seule": 55,
+   "p": 0.1505180638902296
+  },
+  "U-modele__amortie48_g12_vs_mpc": {
+   "politique_seule": 60,
+   "reference_seule": 44,
+   "p": 0.14095628821230846
+  },
+  "U-capteurs__amortie48_g12_vs_mpc": {
+   "politique_seule": 8,
+   "reference_seule": 19,
+   "p": 0.052238985896110535
+  },
+  "U-tout__amortie48_g12_vs_mpc": {
+   "politique_seule": 2,
+   "reference_seule": 2,
+   "p": 1.0
+  },
+  "V+T__amortie48_g12_vs_mpc": {
+   "politique_seule": 6,
+   "reference_seule": 19,
+   "p": 0.01463329792022705
+  },
+  "U-capteurs+T__amortie48_g12_vs_mpc": {
+   "politique_seule": 27,
+   "reference_seule": 19,
+   "p": 0.3019956131896606
+  },
+  "U-tout+T__amortie48_g12_vs_mpc": {
+   "politique_seule": 13,
+   "reference_seule": 22,
+   "p": 0.17546524899080396
+  },
+  "U-capteurs+T5__amortie48_g12_vs_mpc": {
+   "politique_seule": 21,
+   "reference_seule": 31,
+   "p": 0.21160856876151612
+  },
+  "N__enrichie_g10_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__enrichie_g10_vs_mpc": {
+   "politique_seule": 12,
+   "reference_seule": 15,
+   "p": 0.7011080384254456
+  },
+  "V__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 11,
+   "reference_seule": 7,
+   "p": 0.480682373046875
+  },
+  "U-etats__enrichie_g10_vs_mpc": {
+   "politique_seule": 33,
+   "reference_seule": 38,
+   "p": 0.6353076420876662
+  },
+  "U-etats__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 30,
+   "reference_seule": 29,
+   "p": 1.0
+  },
+  "U-vent__enrichie_g10_vs_mpc": {
+   "politique_seule": 42,
+   "reference_seule": 48,
+   "p": 0.5984117182335187
+  },
+  "U-vent__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 41,
+   "reference_seule": 32,
+   "p": 0.3491818381705883
+  },
+  "U-modele__enrichie_g10_vs_mpc": {
+   "politique_seule": 67,
+   "reference_seule": 25,
+   "p": 1.3815919196387045e-05
+  },
+  "U-modele__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 49,
+   "reference_seule": 42,
+   "p": 0.5296020954762451
+  },
+  "U-capteurs__enrichie_g10_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 90,
+   "p": 1.6155871338926322e-27
+  },
+  "U-capteurs__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 0,
+   "reference_seule": 75,
+   "p": 5.293955920339377e-23
+  },
+  "U-tout__enrichie_g10_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 4,
+   "p": 0.125
+  },
+  "U-tout__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 0,
+   "reference_seule": 4,
+   "p": 0.125
+  },
+  "V+T__enrichie_g10_vs_mpc": {
+   "politique_seule": 7,
+   "reference_seule": 13,
+   "p": 0.26317596435546875
+  },
+  "V+T__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 18,
+   "reference_seule": 8,
+   "p": 0.07551869750022888
+  },
+  "U-capteurs+T__enrichie_g10_vs_mpc": {
+   "politique_seule": 28,
+   "reference_seule": 17,
+   "p": 0.1351564508456704
+  },
+  "U-capteurs+T__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 16,
+   "reference_seule": 19,
+   "p": 0.7358788008568808
+  },
+  "U-tout+T__enrichie_g10_vs_mpc": {
+   "politique_seule": 14,
+   "reference_seule": 22,
+   "p": 0.2429849540349096
+  },
+  "U-tout+T__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 16,
+   "reference_seule": 17,
+   "p": 1.0
+  },
+  "U-capteurs+T5__enrichie_g10_vs_mpc": {
+   "politique_seule": 23,
+   "reference_seule": 24,
+   "p": 1.0
+  },
+  "U-capteurs+T5__enrichie_g10_vs_amortie48_g10": {
+   "politique_seule": 15,
+   "reference_seule": 18,
+   "p": 0.7283324808813632
+  },
+  "N__enrichie_g11_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__enrichie_g11_vs_mpc": {
+   "politique_seule": 8,
+   "reference_seule": 15,
+   "p": 0.21003961563110352
+  },
+  "V__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 12,
+   "reference_seule": 10,
+   "p": 0.8318119049072266
+  },
+  "U-etats__enrichie_g11_vs_mpc": {
+   "politique_seule": 31,
+   "reference_seule": 25,
+   "p": 0.5044037600228256
+  },
+  "U-etats__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 34,
+   "reference_seule": 29,
+   "p": 0.6146550157654618
+  },
+  "U-vent__enrichie_g11_vs_mpc": {
+   "politique_seule": 38,
+   "reference_seule": 46,
+   "p": 0.4452046690465762
+  },
+  "U-vent__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 58,
+   "reference_seule": 44,
+   "p": 0.19778986306808324
+  },
+  "U-modele__enrichie_g11_vs_mpc": {
+   "politique_seule": 40,
+   "reference_seule": 37,
+   "p": 0.8198929037490487
+  },
+  "U-modele__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 33,
+   "reference_seule": 55,
+   "p": 0.02462283158179103
+  },
+  "U-capteurs__enrichie_g11_vs_mpc": {
+   "politique_seule": 27,
+   "reference_seule": 41,
+   "p": 0.11425430684992328
+  },
+  "U-capteurs__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 28,
+   "reference_seule": 37,
+   "p": 0.3210841356849956
+  },
+  "U-tout__enrichie_g11_vs_mpc": {
+   "politique_seule": 3,
+   "reference_seule": 4,
+   "p": 1.0
+  },
+  "U-tout__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 2,
+   "reference_seule": 4,
+   "p": 0.6875
+  },
+  "V+T__enrichie_g11_vs_mpc": {
+   "politique_seule": 4,
+   "reference_seule": 17,
+   "p": 0.007197380065917969
+  },
+  "V+T__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 9,
+   "reference_seule": 9,
+   "p": 1.0
+  },
+  "U-capteurs+T__enrichie_g11_vs_mpc": {
+   "politique_seule": 26,
+   "reference_seule": 20,
+   "p": 0.4613911821367651
+  },
+  "U-capteurs+T__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 26,
+   "reference_seule": 22,
+   "p": 0.6654658120766186
+  },
+  "U-tout+T__enrichie_g11_vs_mpc": {
+   "politique_seule": 17,
+   "reference_seule": 26,
+   "p": 0.2220528201560228
+  },
+  "U-tout+T__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 20,
+   "reference_seule": 18,
+   "p": 0.8714146793645341
+  },
+  "U-capteurs+T5__enrichie_g11_vs_mpc": {
+   "politique_seule": 24,
+   "reference_seule": 34,
+   "p": 0.2370471147627195
+  },
+  "U-capteurs+T5__enrichie_g11_vs_amortie48_g11": {
+   "politique_seule": 23,
+   "reference_seule": 30,
+   "p": 0.4101027163746913
+  },
+  "N__enrichie_g12_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__enrichie_g12_vs_mpc": {
+   "politique_seule": 11,
+   "reference_seule": 12,
+   "p": 1.0
+  },
+  "V__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 10,
+   "reference_seule": 4,
+   "p": 0.1795654296875
+  },
+  "U-etats__enrichie_g12_vs_mpc": {
+   "politique_seule": 35,
+   "reference_seule": 35,
+   "p": 1.0
+  },
+  "U-etats__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 40,
+   "reference_seule": 27,
+   "p": 0.14207137942637568
+  },
+  "U-vent__enrichie_g12_vs_mpc": {
+   "politique_seule": 42,
+   "reference_seule": 56,
+   "p": 0.18884671980890244
+  },
+  "U-vent__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 35,
+   "reference_seule": 34,
+   "p": 1.0
+  },
+  "U-modele__enrichie_g12_vs_mpc": {
+   "politique_seule": 64,
+   "reference_seule": 29,
+   "p": 0.00036579567696276875
+  },
+  "U-modele__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 56,
+   "reference_seule": 37,
+   "p": 0.06138589870445953
+  },
+  "U-capteurs__enrichie_g12_vs_mpc": {
+   "politique_seule": 14,
+   "reference_seule": 69,
+   "p": 6.802593482929839e-10
+  },
+  "U-capteurs__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 17,
+   "reference_seule": 61,
+   "p": 5.663739625418237e-07
+  },
+  "U-tout__enrichie_g12_vs_mpc": {
+   "politique_seule": 2,
+   "reference_seule": 3,
+   "p": 1.0
+  },
+  "U-tout__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 2,
+   "reference_seule": 3,
+   "p": 1.0
+  },
+  "V+T__enrichie_g12_vs_mpc": {
+   "politique_seule": 7,
+   "reference_seule": 13,
+   "p": 0.26317596435546875
+  },
+  "V+T__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 13,
+   "reference_seule": 6,
+   "p": 0.1670684814453125
+  },
+  "U-capteurs+T__enrichie_g12_vs_mpc": {
+   "politique_seule": 34,
+   "reference_seule": 17,
+   "p": 0.024092907698449295
+  },
+  "U-capteurs+T__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 29,
+   "reference_seule": 20,
+   "p": 0.2528697301676033
+  },
+  "U-tout+T__enrichie_g12_vs_mpc": {
+   "politique_seule": 15,
+   "reference_seule": 23,
+   "p": 0.2558750795433298
+  },
+  "U-tout+T__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 15,
+   "reference_seule": 14,
+   "p": 1.0
+  },
+  "U-capteurs+T5__enrichie_g12_vs_mpc": {
+   "politique_seule": 31,
+   "reference_seule": 26,
+   "p": 0.5966417603730826
+  },
+  "U-capteurs+T5__enrichie_g12_vs_amortie48_g12": {
+   "politique_seule": 35,
+   "reference_seule": 20,
+   "p": 0.058064146792409066
+  },
+  "N__robuste_g10_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__robuste_g10_vs_mpc": {
+   "politique_seule": 10,
+   "reference_seule": 15,
+   "p": 0.42435622215270996
+  },
+  "V__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 12,
+   "reference_seule": 10,
+   "p": 0.8318119049072266
+  },
+  "U-etats__robuste_g10_vs_mpc": {
+   "politique_seule": 35,
+   "reference_seule": 34,
+   "p": 1.0
+  },
+  "U-etats__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 29,
+   "reference_seule": 22,
+   "p": 0.4010619910279374
+  },
+  "U-vent__robuste_g10_vs_mpc": {
+   "politique_seule": 46,
+   "reference_seule": 50,
+   "p": 0.7596492883236297
+  },
+  "U-vent__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 41,
+   "reference_seule": 30,
+   "p": 0.23509756240834184
+  },
+  "U-modele__robuste_g10_vs_mpc": {
+   "politique_seule": 76,
+   "reference_seule": 32,
+   "p": 2.760786996624519e-05
+  },
+  "U-modele__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 50,
+   "reference_seule": 41,
+   "p": 0.4018127960698799
+  },
+  "U-capteurs__robuste_g10_vs_mpc": {
+   "politique_seule": 10,
+   "reference_seule": 16,
+   "p": 0.32693958282470703
+  },
+  "U-capteurs__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 13,
+   "reference_seule": 4,
+   "p": 0.049041748046875
+  },
+  "U-tout__robuste_g10_vs_mpc": {
+   "politique_seule": 3,
+   "reference_seule": 2,
+   "p": 1.0
+  },
+  "U-tout__robuste_g10_vs_amortie48_g10": {
+   "politique_seule": 3,
+   "reference_seule": 2,
+   "p": 1.0
+  },
+  "N__robuste_g11_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__robuste_g11_vs_mpc": {
+   "politique_seule": 12,
+   "reference_seule": 12,
+   "p": 1.0
+  },
+  "V__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 13,
+   "reference_seule": 4,
+   "p": 0.049041748046875
+  },
+  "U-etats__robuste_g11_vs_mpc": {
+   "politique_seule": 31,
+   "reference_seule": 43,
+   "p": 0.20067820312938578
+  },
+  "U-etats__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 22,
+   "reference_seule": 35,
+   "p": 0.11116111910399348
+  },
+  "U-vent__robuste_g11_vs_mpc": {
+   "politique_seule": 38,
+   "reference_seule": 53,
+   "p": 0.14179337454474722
+  },
+  "U-vent__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 51,
+   "reference_seule": 44,
+   "p": 0.5383940262921683
+  },
+  "U-modele__robuste_g11_vs_mpc": {
+   "politique_seule": 62,
+   "reference_seule": 27,
+   "p": 0.0002655853429874699
+  },
+  "U-modele__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 43,
+   "reference_seule": 33,
+   "p": 0.3018724904870077
+  },
+  "U-capteurs__robuste_g11_vs_mpc": {
+   "politique_seule": 6,
+   "reference_seule": 21,
+   "p": 0.005924612283706665
+  },
+  "U-capteurs__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 6,
+   "reference_seule": 16,
+   "p": 0.052478790283203125
+  },
+  "U-tout__robuste_g11_vs_mpc": {
+   "politique_seule": 3,
+   "reference_seule": 3,
+   "p": 1.0
+  },
+  "U-tout__robuste_g11_vs_amortie48_g11": {
+   "politique_seule": 1,
+   "reference_seule": 2,
+   "p": 1.0
+  },
+  "N__robuste_g12_vs_mpc": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "N__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 0,
+   "reference_seule": 0,
+   "p": 1.0
+  },
+  "V__robuste_g12_vs_mpc": {
+   "politique_seule": 12,
+   "reference_seule": 13,
+   "p": 1.0
+  },
+  "V__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 11,
+   "reference_seule": 5,
+   "p": 0.210113525390625
+  },
+  "U-etats__robuste_g12_vs_mpc": {
+   "politique_seule": 34,
+   "reference_seule": 21,
+   "p": 0.10478948242660335
+  },
+  "U-etats__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 40,
+   "reference_seule": 14,
+   "p": 0.0005354355028570623
+  },
+  "U-vent__robuste_g12_vs_mpc": {
+   "politique_seule": 45,
+   "reference_seule": 52,
+   "p": 0.5426101580458746
+  },
+  "U-vent__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 38,
+   "reference_seule": 30,
+   "p": 0.39612484029702977
+  },
+  "U-modele__robuste_g12_vs_mpc": {
+   "politique_seule": 61,
+   "reference_seule": 33,
+   "p": 0.005078435812829811
+  },
+  "U-modele__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 50,
+   "reference_seule": 38,
+   "p": 0.24079312453900145
+  },
+  "U-capteurs__robuste_g12_vs_mpc": {
+   "politique_seule": 4,
+   "reference_seule": 23,
+   "p": 0.000310748815536499
+  },
+  "U-capteurs__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 9,
+   "reference_seule": 17,
+   "p": 0.16863754391670227
+  },
+  "U-tout__robuste_g12_vs_mpc": {
+   "politique_seule": 5,
+   "reference_seule": 1,
+   "p": 0.21875
+  },
+  "U-tout__robuste_g12_vs_amortie48_g12": {
+   "politique_seule": 4,
+   "reference_seule": 0,
+   "p": 0.125
+  }
+ },
+ "agregats": {
+  "N__amortie48": {
+   "moyenne": 100.0,
+   "ecart_type": 0.0,
+   "graines": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "wilson_regroupe": [
+    1.0,
+    0.9987211043351955,
+    1.0
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 0,
+    "reference_seule": 0,
+    "p": 1.0
+   }
+  },
+  "V__amortie48": {
+   "moyenne": 92.13333333333333,
+   "ecart_type": 0.11547005383792679,
+   "graines": [
+    92.2,
+    92.0,
+    92.2
+   ],
+   "wilson_regroupe": [
+    0.9213333333333333,
+    0.9111517519852578,
+    0.9304372319345336
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 32,
+    "reference_seule": 55,
+    "p": 0.017827552929735955
+   }
+  },
+  "U-etats__amortie48": {
+   "moyenne": 72.39999999999999,
+   "ecart_type": 0.6999999999999957,
+   "graines": [
+    72.39999999999999,
+    73.1,
+    71.7
+   ],
+   "wilson_regroupe": [
+    0.724,
+    0.70772490285579,
+    0.7397021518863774
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 92,
+    "reference_seule": 110,
+    "p": 0.23156943280686224
+   }
+  },
+  "U-vent__amortie48": {
+   "moyenne": 11.366666666666667,
+   "ecart_type": 0.40414518843273867,
+   "graines": [
+    11.600000000000001,
+    10.9,
+    11.600000000000001
+   ],
+   "wilson_regroupe": [
+    0.11366666666666667,
+    0.10279903695186851,
+    0.12552245643180393
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 107,
+    "reference_seule": 159,
+    "p": 0.001714300399897028
+   }
+  },
+  "U-modele__amortie48": {
+   "moyenne": 66.73333333333333,
+   "ecart_type": 0.9504384952922197,
+   "graines": [
+    67.7,
+    66.7,
+    65.8
+   ],
+   "wilson_regroupe": [
+    0.6673333333333333,
+    0.6502682167777952,
+    0.6839704461397168
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 188,
+    "reference_seule": 112,
+    "p": 1.349168150020201e-05
+   }
+  },
+  "U-capteurs__amortie48": {
+   "moyenne": 7.966666666666666,
+   "ecart_type": 0.5033222956847166,
+   "graines": [
+    7.5,
+    8.5,
+    7.9
+   ],
+   "wilson_regroupe": [
+    0.07966666666666666,
+    0.07050590653372635,
+    0.0899025517551528
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 21,
+    "reference_seule": 52,
+    "p": 0.0003713401159383162
+   }
+  },
+  "U-tout__amortie48": {
+   "moyenne": 0.43333333333333335,
+   "ecart_type": 0.05773502691896256,
+   "graines": [
+    0.4,
+    0.5,
+    0.4
+   ],
+   "wilson_regroupe": [
+    0.004333333333333333,
+    0.0025341952753612277,
+    0.007400283293681828
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 9,
+    "reference_seule": 8,
+    "p": 1.0
+   }
+  },
+  "V+T__amortie48": {
+   "moyenne": 91.89999999999999,
+   "ecart_type": 0.1732050807568861,
+   "graines": [
+    91.7,
+    92.0,
+    92.0
+   ],
+   "wilson_regroupe": [
+    0.919,
+    0.9086924050295904,
+    0.9282358804033035
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 18,
+    "reference_seule": 60,
+    "p": 1.9730209111390334e-06
+   }
+  },
+  "U-capteurs+T__amortie48": {
+   "moyenne": 57.49999999999999,
+   "ecart_type": 0.6000000000000014,
+   "graines": [
+    58.099999999999994,
+    56.89999999999999,
+    57.49999999999999
+   ],
+   "wilson_regroupe": [
+    0.575,
+    0.5572253009612474,
+    0.5925828646890318
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 85,
+    "reference_seule": 61,
+    "p": 0.05660326997033366
+   }
+  },
+  "U-tout+T__amortie48": {
+   "moyenne": 2.8000000000000003,
+   "ecart_type": 0.19999999999999996,
+   "graines": [
+    3.0,
+    2.6,
+    2.8000000000000003
+   ],
+   "wilson_regroupe": [
+    0.028,
+    0.0226731409535691,
+    0.03453413655400654
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 45,
+    "reference_seule": 72,
+    "p": 0.015864496824406372
+   }
+  },
+  "U-capteurs+T5__amortie48": {
+   "moyenne": 56.63333333333333,
+   "ecart_type": 0.6027713773341649,
+   "graines": [
+    57.199999999999996,
+    56.699999999999996,
+    56.00000000000001
+   ],
+   "wilson_regroupe": [
+    0.5663333333333334,
+    0.5485255252867046,
+    0.583971474555098
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 77,
+    "reference_seule": 88,
+    "p": 0.4363682280537142
+   }
+  },
+  "N__enrichie": {
+   "moyenne": 100.0,
+   "ecart_type": 0.0,
+   "graines": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "wilson_regroupe": [
+    1.0,
+    0.9987211043351955,
+    1.0
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 0,
+    "reference_seule": 0,
+    "p": 1.0
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 0,
+    "reference_seule": 0,
+    "p": 1.0
+   }
+  },
+  "V__enrichie": {
+   "moyenne": 92.53333333333335,
+   "ecart_type": 0.30550504633039366,
+   "graines": [
+    92.60000000000001,
+    92.2,
+    92.80000000000001
+   ],
+   "wilson_regroupe": [
+    0.9253333333333333,
+    0.9153736034379235,
+    0.9342051493165494
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 31,
+    "reference_seule": 42,
+    "p": 0.24164472314075197
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 33,
+    "reference_seule": 21,
+    "p": 0.13367423536410528
+   }
+  },
+  "U-etats__enrichie": {
+   "moyenne": 73.03333333333333,
+   "ecart_type": 0.5507570547286073,
+   "graines": [
+    72.5,
+    73.6,
+    73.0
+   ],
+   "wilson_regroupe": [
+    0.7303333333333333,
+    0.7141654857259068,
+    0.7459120363378398
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 99,
+    "reference_seule": 98,
+    "p": 1.0
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 104,
+    "reference_seule": 85,
+    "p": 0.19029148414591068
+   }
+  },
+  "U-vent__enrichie": {
+   "moyenne": 12.166666666666666,
+   "ecart_type": 0.4163331998932261,
+   "graines": [
+    12.5,
+    12.3,
+    11.700000000000001
+   ],
+   "wilson_regroupe": [
+    0.12166666666666667,
+    0.11045000810404462,
+    0.13385102294899098
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 122,
+    "reference_seule": 150,
+    "p": 0.10143021864754317
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 134,
+    "reference_seule": 110,
+    "p": 0.14074807628193378
+   }
+  },
+  "U-modele__enrichie": {
+   "moyenne": 66.86666666666667,
+   "ecart_type": 2.0792626898334285,
+   "graines": [
+    68.4,
+    64.5,
+    67.7
+   ],
+   "wilson_regroupe": [
+    0.6686666666666666,
+    0.651616831955777,
+    0.6852850872399622
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 171,
+    "reference_seule": 91,
+    "p": 8.775370428874998e-07
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 138,
+    "reference_seule": 134,
+    "p": 0.8557023748629737
+   }
+  },
+  "U-capteurs__enrichie": {
+   "moyenne": 3.6999999999999997,
+   "ecart_type": 3.803945320322047,
+   "graines": [
+    0.0,
+    7.6,
+    3.5000000000000004
+   ],
+   "wilson_regroupe": [
+    0.037,
+    0.030815776589976786,
+    0.04436848079563236
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 41,
+    "reference_seule": 200,
+    "p": 2.637119789340804e-26
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 45,
+    "reference_seule": 173,
+    "p": 6.849568701544793e-19
+   }
+  },
+  "U-tout__enrichie": {
+   "moyenne": 0.19999999999999998,
+   "ecart_type": 0.17320508075688773,
+   "graines": [
+    0.0,
+    0.3,
+    0.3
+   ],
+   "wilson_regroupe": [
+    0.002,
+    0.0009169177531076662,
+    0.004356862329037811
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 5,
+    "reference_seule": 11,
+    "p": 0.210113525390625
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 4,
+    "reference_seule": 11,
+    "p": 0.11846923828125
+   }
+  },
+  "V+T__enrichie": {
+   "moyenne": 92.46666666666665,
+   "ecart_type": 0.40414518843273967,
+   "graines": [
+    92.7,
+    92.0,
+    92.7
+   ],
+   "wilson_regroupe": [
+    0.9246666666666666,
+    0.9146694330107664,
+    0.9335776916045929
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 18,
+    "reference_seule": 43,
+    "p": 0.0018681010309752506
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 40,
+    "reference_seule": 23,
+    "p": 0.04295654552438921
+   }
+  },
+  "U-capteurs+T__enrichie": {
+   "moyenne": 57.833333333333336,
+   "ecart_type": 0.5507570547286109,
+   "graines": [
+    57.8,
+    57.3,
+    58.4
+   ],
+   "wilson_regroupe": [
+    0.5783333333333334,
+    0.5605728443883369,
+    0.5958934619575105
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 88,
+    "reference_seule": 54,
+    "p": 0.005430090453482391
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 71,
+    "reference_seule": 61,
+    "p": 0.43353726974233275
+   }
+  },
+  "U-tout+T__enrichie": {
+   "moyenne": 2.866666666666667,
+   "ecart_type": 0.05773502691896263,
+   "graines": [
+    2.9000000000000004,
+    2.8000000000000003,
+    2.9000000000000004
+   ],
+   "wilson_regroupe": [
+    0.028666666666666667,
+    0.023271614976449202,
+    0.03526729067024003
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 46,
+    "reference_seule": 71,
+    "p": 0.02607556223566354
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 51,
+    "reference_seule": 49,
+    "p": 0.9204107626128213
+   }
+  },
+  "U-capteurs+T5__enrichie": {
+   "moyenne": 56.800000000000004,
+   "ecart_type": 0.7549834435270674,
+   "graines": [
+    56.89999999999999,
+    56.00000000000001,
+    57.49999999999999
+   ],
+   "wilson_regroupe": [
+    0.568,
+    0.550198129914639,
+    0.5856279402749474
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 78,
+    "reference_seule": 84,
+    "p": 0.6945673674329714
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 73,
+    "reference_seule": 68,
+    "p": 0.7363564588511882
+   }
+  },
+  "N__robuste": {
+   "moyenne": 100.0,
+   "ecart_type": 0.0,
+   "graines": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "wilson_regroupe": [
+    1.0,
+    0.9987211043351955,
+    1.0
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 0,
+    "reference_seule": 0,
+    "p": 1.0
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 0,
+    "reference_seule": 0,
+    "p": 1.0
+   }
+  },
+  "V__robuste": {
+   "moyenne": 92.7,
+   "ecart_type": 0.26457513110646014,
+   "graines": [
+    92.4,
+    92.9,
+    92.80000000000001
+   ],
+   "wilson_regroupe": [
+    0.927,
+    0.9171349866599734,
+    0.9357728364422835
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 34,
+    "reference_seule": 40,
+    "p": 0.5613807442989819
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 36,
+    "reference_seule": 19,
+    "p": 0.030028945411892494
+   }
+  },
+  "U-etats__robuste": {
+   "moyenne": 73.06666666666666,
+   "ecart_type": 1.2503332889007368,
+   "graines": [
+    73.1,
+    71.8,
+    74.3
+   ],
+   "wilson_regroupe": [
+    0.7306666666666667,
+    0.7145045764415806,
+    0.7462387596917229
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 100,
+    "reference_seule": 98,
+    "p": 0.9433683628047674
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 91,
+    "reference_seule": 71,
+    "p": 0.13524792193400165
+   }
+  },
+  "U-vent__robuste": {
+   "moyenne": 12.233333333333334,
+   "ecart_type": 0.5686240703077317,
+   "graines": [
+    12.7,
+    11.600000000000001,
+    12.4
+   ],
+   "wilson_regroupe": [
+    0.12233333333333334,
+    0.11108834541169516,
+    0.13454431378045403
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 129,
+    "reference_seule": 155,
+    "p": 0.13780907674155213
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 130,
+    "reference_seule": 104,
+    "p": 0.10199143403277038
+   }
+  },
+  "U-modele__robuste": {
+   "moyenne": 67.76666666666667,
+   "ecart_type": 0.8020806277010686,
+   "graines": [
+    68.60000000000001,
+    67.7,
+    67.0
+   ],
+   "wilson_regroupe": [
+    0.6776666666666666,
+    0.6607239886168996,
+    0.6941549104568732
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 199,
+    "reference_seule": 92,
+    "p": 3.295487793875019e-10
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 143,
+    "reference_seule": 112,
+    "p": 0.060076582865171875
+   }
+  },
+  "U-capteurs__robuste": {
+   "moyenne": 7.666666666666667,
+   "ecart_type": 0.6658328118479396,
+   "graines": [
+    8.4,
+    7.5,
+    7.1
+   ],
+   "wilson_regroupe": [
+    0.07666666666666666,
+    0.06767786561465197,
+    0.08673826604821602
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 20,
+    "reference_seule": 60,
+    "p": 8.580559867049611e-06
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 28,
+    "reference_seule": 37,
+    "p": 0.3210841356849956
+   }
+  },
+  "U-tout__robuste": {
+   "moyenne": 0.5666666666666668,
+   "ecart_type": 0.2081665999466133,
+   "graines": [
+    0.5,
+    0.4,
+    0.8
+   ],
+   "wilson_regroupe": [
+    0.005666666666666667,
+    0.0035410265162924416,
+    0.009056708330977803
+   ],
+   "mcnemar_regroupe_vs_mpc": {
+    "politique_seule": 11,
+    "reference_seule": 6,
+    "p": 0.332305908203125
+   },
+   "mcnemar_regroupe_vs_amortie48": {
+    "politique_seule": 8,
+    "reference_seule": 4,
+    "p": 0.3876953125
+   }
+  }
+ },
+ "gain_information": {
+  "amortie48_g10__U-capteurs+T_vs_U-capteurs": {
+   "avec": 58.099999999999994,
+   "sans": 7.5,
+   "seul_avec": 518,
+   "seul_sans": 12,
+   "p": 5.269472500484181e-136
+  },
+  "amortie48_g10__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 57.199999999999996,
+   "sans": 7.5,
+   "seul_avec": 511,
+   "seul_sans": 14,
+   "p": 2.178654659621132e-131
+  },
+  "amortie48_g10__U-tout+T_vs_U-tout": {
+   "avec": 3.0,
+   "sans": 0.4,
+   "seul_avec": 29,
+   "seul_sans": 3,
+   "p": 2.5560148060321808e-06
+  },
+  "amortie48_g10__V+T_vs_V": {
+   "avec": 91.7,
+   "sans": 92.2,
+   "seul_avec": 2,
+   "seul_sans": 7,
+   "p": 0.1796875
+  },
+  "amortie48_g11__U-capteurs+T_vs_U-capteurs": {
+   "avec": 56.89999999999999,
+   "sans": 8.5,
+   "seul_avec": 500,
+   "seul_sans": 16,
+   "p": 9.191113006053632e-126
+  },
+  "amortie48_g11__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 56.699999999999996,
+   "sans": 8.5,
+   "seul_avec": 499,
+   "seul_sans": 17,
+   "p": 2.709030233986509e-124
+  },
+  "amortie48_g11__U-tout+T_vs_U-tout": {
+   "avec": 2.6,
+   "sans": 0.5,
+   "seul_avec": 24,
+   "seul_sans": 3,
+   "p": 4.9233436584472656e-05
+  },
+  "amortie48_g11__V+T_vs_V": {
+   "avec": 92.0,
+   "sans": 92.0,
+   "seul_avec": 2,
+   "seul_sans": 2,
+   "p": 1.0
+  },
+  "amortie48_g12__U-capteurs+T_vs_U-capteurs": {
+   "avec": 57.49999999999999,
+   "sans": 7.9,
+   "seul_avec": 508,
+   "seul_sans": 12,
+   "p": 4.284917429385857e-133
+  },
+  "amortie48_g12__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 56.00000000000001,
+   "sans": 7.9,
+   "seul_avec": 494,
+   "seul_sans": 13,
+   "p": 9.85844086264555e-128
+  },
+  "amortie48_g12__U-tout+T_vs_U-tout": {
+   "avec": 2.8000000000000003,
+   "sans": 0.4,
+   "seul_avec": 25,
+   "seul_sans": 1,
+   "p": 8.046627044677734e-07
+  },
+  "amortie48_g12__V+T_vs_V": {
+   "avec": 92.0,
+   "sans": 92.2,
+   "seul_avec": 1,
+   "seul_sans": 3,
+   "p": 0.625
+  },
+  "enrichie_g10__U-capteurs+T_vs_U-capteurs": {
+   "avec": 57.8,
+   "sans": 0.0,
+   "seul_avec": 578,
+   "seul_sans": 0,
+   "p": 2.0215873059760975e-174
+  },
+  "enrichie_g10__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 56.89999999999999,
+   "sans": 0.0,
+   "seul_avec": 569,
+   "seul_sans": 0,
+   "p": 1.035052700659762e-171
+  },
+  "enrichie_g10__U-tout+T_vs_U-tout": {
+   "avec": 2.9000000000000004,
+   "sans": 0.0,
+   "seul_avec": 29,
+   "seul_sans": 0,
+   "p": 3.725290298461914e-09
+  },
+  "enrichie_g10__V+T_vs_V": {
+   "avec": 92.7,
+   "sans": 92.60000000000001,
+   "seul_avec": 1,
+   "seul_sans": 0,
+   "p": 1.0
+  },
+  "enrichie_g11__U-capteurs+T_vs_U-capteurs": {
+   "avec": 57.3,
+   "sans": 7.6,
+   "seul_avec": 508,
+   "seul_sans": 11,
+   "p": 1.973691659167746e-134
+  },
+  "enrichie_g11__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 56.00000000000001,
+   "sans": 7.6,
+   "seul_avec": 496,
+   "seul_sans": 12,
+   "p": 1.3229917981915124e-129
+  },
+  "enrichie_g11__U-tout+T_vs_U-tout": {
+   "avec": 2.8000000000000003,
+   "sans": 0.3,
+   "seul_avec": 28,
+   "seul_sans": 3,
+   "p": 4.649162292480469e-06
+  },
+  "enrichie_g11__V+T_vs_V": {
+   "avec": 92.0,
+   "sans": 92.2,
+   "seul_avec": 2,
+   "seul_sans": 4,
+   "p": 0.6875
+  },
+  "enrichie_g12__U-capteurs+T_vs_U-capteurs": {
+   "avec": 58.4,
+   "sans": 3.5000000000000004,
+   "seul_avec": 559,
+   "seul_sans": 10,
+   "p": 9.540990834393388e-151
+  },
+  "enrichie_g12__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 57.49999999999999,
+   "sans": 3.5000000000000004,
+   "seul_avec": 550,
+   "seul_sans": 10,
+   "p": 4.1609383303791764e-148
+  },
+  "enrichie_g12__U-tout+T_vs_U-tout": {
+   "avec": 2.9000000000000004,
+   "sans": 0.3,
+   "seul_avec": 27,
+   "seul_sans": 1,
+   "p": 2.1606683731079102e-07
+  },
+  "enrichie_g12__V+T_vs_V": {
+   "avec": 92.7,
+   "sans": 92.80000000000001,
+   "seul_avec": 2,
+   "seul_sans": 3,
+   "p": 1.0
+  },
+  "mpc__U-capteurs+T_vs_U-capteurs": {
+   "avec": 56.699999999999996,
+   "sans": 9.0,
+   "seul_avec": 492,
+   "seul_sans": 15,
+   "p": 1.1482045501171072e-124
+  },
+  "mpc__U-capteurs+T5_vs_U-capteurs": {
+   "avec": 56.99999999999999,
+   "sans": 9.0,
+   "seul_avec": 497,
+   "seul_sans": 17,
+   "p": 1.0134630505116338e-123
+  },
+  "mpc__U-tout+T_vs_U-tout": {
+   "avec": 3.6999999999999997,
+   "sans": 0.4,
+   "seul_avec": 36,
+   "seul_sans": 3,
+   "p": 3.608874976634979e-08
+  },
+  "mpc__V+T_vs_V": {
+   "avec": 93.30000000000001,
+   "sans": 92.9,
+   "seul_avec": 6,
+   "seul_sans": 2,
+   "p": 0.2890625
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "hypothese_esp32_MFLOPS": 50.0,
+ "cpu": "cpu:0",
+ "politiques": {
+  "amortie": {
+   "architecture": "28-64-64-3",
+   "n_parametres": 6211,
+   "memoire_poids_ko": 24.48046875,
+   "reseau_flop": 14907,
+   "reseau_numpy_us": 4.24587835004786,
+   "reseau_C_gcc_O2_us": 3.251,
+   "ecart_C_numpy_max": 7.363739014110138e-07,
+   "decision_100Hz_jax_cpu_us": 20.826988999033347,
+   "observateur_25Hz_jax_cpu_us": 17.131301501649432,
+   "decision_100Hz_flop_xla": 12706.0,
+   "commande_seule_flop_xla": 12586.0,
+   "observateur_25Hz_flop_xla": 2183.0,
+   "flop_moyen_par_pas_10ms": 13251.75,
+   "esp32_reseau_ms": 0.29814,
+   "esp32_decision_ms": 0.265035,
+   "export_c": [
+    "resultats/politique_amortie.h",
+    "resultats/politique_amortie.c"
+   ]
+  },
+  "amortie48": {
+   "architecture": "28-48-48-3",
+   "n_parametres": 3891,
+   "memoire_poids_ko": 15.41796875,
+   "reseau_flop": 9659,
+   "reseau_numpy_us": 4.154705449764151,
+   "reseau_C_gcc_O2_us": 2.0668,
+   "ecart_C_numpy_max": 6.7290916444529e-07,
+   "decision_100Hz_jax_cpu_us": 19.4554260087898,
+   "observateur_25Hz_jax_cpu_us": 22.339875999023207,
+   "decision_100Hz_flop_xla": 8098.0,
+   "commande_seule_flop_xla": 7978.0,
+   "observateur_25Hz_flop_xla": 2183.0,
+   "flop_moyen_par_pas_10ms": 8643.75,
+   "esp32_reseau_ms": 0.19318,
+   "esp32_decision_ms": 0.172875,
+   "export_c": [
+    "resultats/politique_amortie48.h",
+    "resultats/politique_amortie48.c"
+   ]
+  },
+  "ppo": {
+   "architecture": "28-64-64-3",
+   "n_parametres": 6211,
+   "memoire_poids_ko": 24.48046875,
+   "reseau_flop": 14907,
+   "reseau_numpy_us": 4.177177749807015,
+   "reseau_C_gcc_O2_us": 3.2805,
+   "ecart_C_numpy_max": 7.932815551114913e-07,
+   "decision_100Hz_jax_cpu_us": 23.303763999138027,
+   "observateur_25Hz_jax_cpu_us": 20.031606502016075,
+   "decision_100Hz_flop_xla": 12706.0,
+   "commande_seule_flop_xla": 12586.0,
+   "observateur_25Hz_flop_xla": 2183.0,
+   "flop_moyen_par_pas_10ms": 13251.75,
+   "esp32_reseau_ms": 0.29814,
+   "esp32_decision_ms": 0.265035,
+   "export_c": [
+    "resultats/politique_ppo.h",
+    "resultats/politique_ppo.c"
+   ]
+  }
+ },
+ "reference_d": {
+  "hypothese_esp32_MFLOPS": 50.0,
+  "cpu": "cpu:0",
+  "gpu": "cuda:0",
+  "detail_flop_mpc": {
+   "linearisation": 1511180.0,
+   "riccati_par_pas": 44324.0,
+   "passe_avant_par_pas": 2287.0,
+   "cout_trajectoire": 2477.0
+  },
+  "cpu_une_instance": {
+   "estimateur (KF 7 états)": {
+    "temps_ms": 0.015770199825055897,
+    "flop": 8285.0,
+    "esp32_ms_estime": 0.1657
+   },
+   "cascade PID": {
+    "temps_ms": 0.013839320163242519,
+    "flop": 439.0,
+    "esp32_ms_estime": 0.00878
+   },
+   "LQR": {
+    "temps_ms": 0.013788819778710604,
+    "flop": 530.0,
+    "esp32_ms_estime": 0.0106
+   },
+   "guidage ZEM/ZEV": {
+    "temps_ms": 0.017468000296503305,
+    "flop": 687.0,
+    "esp32_ms_estime": 0.01374
+   },
+   "MPC : résolution (2 itérations iLQR, N = 20)": {
+    "temps_ms": 1.1537421509274282,
+    "flop": 5324104.0,
+    "esp32_ms_estime": 106.48208
+   },
+   "MPC : résolution (4 itérations iLQR, N = 20)": {
+    "temps_ms": 2.333707750949543,
+    "flop": 10606548.0,
+    "esp32_ms_estime": 212.13096
+   },
+   "MPC : résolution (6 itérations iLQR, N = 20)": {
+    "temps_ms": 3.000514100131113,
+    "flop": 15888992.0,
+    "esp32_ms_estime": 317.77984
+   },
+   "MPC : retour d état entre deux résolutions": {
+    "temps_ms": 0.084146200097166,
+    "flop": 386.0,
+    "esp32_ms_estime": 0.00772
+   }
+  },
+  "gpu_campagne_mpc": {
+   "duree_par_batterie_s": {
+    "N__mpc": 89.84313249588013,
+    "V__mpc": 74.7040319442749,
+    "U-etats__mpc": 67.43874096870422,
+    "U-vent__mpc": 71.48675322532654,
+    "U-modele__mpc": 88.54195761680603,
+    "U-capteurs__mpc": 90.19024634361267,
+    "U-tout__mpc": 85.98213243484497
+   },
+   "episodes": 1000,
+   "s_simulees_par_episode": 32.0,
+   "resolutions_par_episode": 800
+  }
+ }
+}

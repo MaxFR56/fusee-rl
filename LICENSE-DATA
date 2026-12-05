@@ -1,0 +1,18 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Applies to the data, parameters, results, figures, documents, poster, website
+content and 3D models of this repository (everything that is not source code
+or a third-party file; the exact split is given at the end of LICENSE):
+donnees/ and pendule/ data files, params/*.json and *.md,
+experiences/resultats_*/, resultats/*.json and *.md, docs/, affiche/ (except
+*.py), site/*.html, site/*.css, site/media/, site/donnees/, cao/glb/.
+
+You are free to share (copy and redistribute the material in any medium or
+format) and adapt (remix, transform, and build upon the material) for any
+purpose, even commercially, provided you give appropriate credit, provide a
+link to the license, and indicate if changes were made.
+
+Suggested credit: "fusee-rl (IFT6162 course project, Université de Montréal /
+Mila, 2026), CC BY 4.0".
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode

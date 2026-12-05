@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-17",
+  "montage": "banc, équerre en U remontée le 17/10 (palonnier recalé sur les cannelures)",
+  "zero_brut": 2088,
+  "butee_moins_brut": 497,
+  "butee_plus_brut": 3620,
+  "limites_eeprom": [554, 3563],
+  "angles_deg": {"butee_moins": -139.8, "butee_plus": 134.6, "limite_moins": -135.0, "limite_plus": 129.6},
+  "note": "angle = (brut - 2088) * 360/4096. Plus de passage 4095->0 dans la course. Butée + : 3667 en appui à 20 % de couple, 3636 relâchée ; 3620 retenu (prudent)."
+}

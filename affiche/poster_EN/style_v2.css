@@ -1,0 +1,115 @@
+/* Affiche A0 portrait : mêmes couleurs et polices que le site (Archivo + Source Serif 4).
+   Unités physiques : 1 pt ici = 1 pt imprimé. */
+@import url("polices/polices_v2.css");
+
+:root {
+  --nuit: #1C2541; --alu: #EDF0F3; --alu-2: #E2E7EC; --alu-3: #D3DAE2;
+  --pla: #2156F2; --laiton: #B07A1F; --laiton-texte: #8A5E12; --laiton-pale: #F6EBD6; --ardoise: #717A8C; --butee: #C8423B;
+  --encre-2: #4A5470; --encre-corps: #2A3354; --papier: #F7F9FB;
+  --sans: "Archivo", Arial, sans-serif; --serif: "Source Serif 4", Georgia, serif;
+  --marge: 28mm; --gout: 20mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--alu); color: var(--nuit); font-family: var(--serif); font-size: 30pt; line-height: 1.32;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+img { display: block; width: 100%; height: auto; }
+b { font-weight: 650; }
+code { font-family: var(--sans); font-stretch: 85%; font-weight: 560; font-size: 88%; background: var(--alu-2);
+  padding: 0 .2em; border-radius: 1.2mm; }
+
+.feuille { position: relative; width: var(--feuille-l); height: var(--feuille-h); overflow: hidden; background: var(--alu); }
+.page { position: absolute; left: var(--decalage); top: var(--decalage); width: var(--page-l); height: var(--page-h);
+  display: flex; flex-direction: column; }
+.traits { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+
+/* ---------------------------------------------------------------- héros (nuit d'essai) */
+.heros { position: relative; flex: 0 0 var(--h-heros); color: #F3F5F8; }
+.heros .ciel { position: absolute; left: calc(-1 * var(--fond-perdu)); right: calc(-1 * var(--fond-perdu));
+  top: calc(-1 * var(--fond-perdu)); bottom: 0;
+  background: linear-gradient(180deg, #172036 0%, #1C2541 40%, #2C375E 80%, #435080 100%); }
+.heros .titre { position: absolute; left: var(--marge); top: 20mm; right: 120mm; }
+.heros h1 { font-family: var(--sans); font-stretch: 70%; font-weight: 780; font-size: 112pt; line-height: .92;
+  letter-spacing: -.004em; margin: 0; color: #F6F8FB; }
+.heros .sous-titre { font-family: var(--sans); font-stretch: 88%; font-weight: 450; font-size: 36pt; color: #D3DAE8;
+  margin: 6mm 0 0; line-height: 1.15; }
+.heros .auteur { font-family: var(--sans); font-weight: 560; font-size: 26pt; color: #F0B54A; margin: 5mm 0 0; }
+.heros .qr-entete { position: absolute; right: var(--marge); top: 20mm; width: 84mm; text-align: center; }
+.heros .qr-entete svg { display: block; width: 84mm; height: 84mm; background: #fff; padding: 4mm; border-radius: 2.5mm; }
+.heros .qr-entete span { display: block; font-family: var(--sans); font-size: 19pt; line-height: 1.15; color: #D3DAE8; margin-top: 3mm; }
+.heros .scene { position: absolute; left: var(--marge); bottom: 25mm; width: 560mm; height: 250mm; margin: 0; }
+.heros .scene img { width: 560mm; height: 250mm; }
+.heros .lab { position: absolute; background: rgba(28,37,65,.78); padding: .6mm 2mm; border-radius: 1.5mm; font-family: var(--sans); font-size: 21pt; line-height: 1.1; white-space: nowrap; font-weight: 600; }
+.heros .lab .issue { font-weight: 450; color: #C9D1E2; }
+.heros .leg-pose { position: absolute; font-family: var(--sans); font-size: 21pt; line-height: 1.45; }
+.heros .leg-pose div { display: flex; align-items: center; gap: 3mm; white-space: nowrap; font-weight: 600; }
+.heros .leg-pose svg { width: 20mm; height: 5mm; flex: 0 0 20mm; }
+.heros .leg-pose .issue { font-weight: 450; color: #C9D1E2; }
+.heros .legende-heros { position: absolute; left: var(--marge); bottom: 5mm; width: 590mm; margin: 0;
+  font-family: var(--sans); font-size: 17pt; color: #AEB8CD; line-height: 1.2; }
+.heros .engin { position: absolute; right: calc(var(--marge) - 6mm); bottom: 8mm; width: 178mm; margin: 0; }
+.heros .engin img { width: 136mm; margin: 0 auto; }
+.heros .engin figcaption { font-family: var(--sans); font-size: 18pt; line-height: 1.2; color: #C9D1E2; margin-top: 3mm; text-align: center; }
+
+/* ---------------------------------------------------------------- bandeau-résultat (une phrase) */
+.bandeau { flex: 0 0 auto; background: var(--laiton-pale); border-bottom: 1.2mm solid #E9C98A; padding: 7mm var(--marge) 7mm;
+  margin: 0 calc(-1 * var(--fond-perdu)); padding-left: calc(var(--marge) + var(--fond-perdu)); padding-right: calc(var(--marge) + var(--fond-perdu)); }
+.bandeau p { margin: 0; font-size: 37pt; line-height: 1.22; color: var(--nuit); }
+.bandeau b { color: var(--laiton-texte); font-weight: 700; }
+
+/* ---------------------------------------------------------------- bandes */
+.bande { position: relative; padding: 0 var(--marge); }
+.bande h2 { font-family: var(--sans); font-stretch: 76%; font-weight: 740; font-size: 58pt; line-height: 1.0; margin: 0 0 5mm; }
+.bande p { margin: 0; color: var(--encre-corps); }
+.bande figure { margin: 0; }
+.legende { font-family: var(--sans); font-size: 21pt; line-height: 1.25; color: var(--encre-2) !important; margin-top: 3mm !important; }
+
+.modele { flex: 1 1 auto; display: grid; grid-template-columns: 425mm 1fr; column-gap: var(--gout); padding-top: 11mm; align-items: start; }
+.modele .schema svg { display: block; width: 425mm; height: auto; }
+.modele .notation { font-family: var(--sans); font-size: 19pt; line-height: 1.25; color: var(--encre-2); margin-top: 2mm; }
+.modele .notation i { font-family: var(--serif); font-size: 115%; color: var(--nuit); }
+.banc p { font-size: 26pt; line-height: 1.28; margin-top: 3mm; }
+
+.classement { flex: 0 0 auto; padding-top: 8mm; padding-bottom: 5mm; margin-top: 3mm; }
+.classement::before { content: ""; position: absolute; left: calc(var(--marge) - 9mm); right: calc(var(--marge) - 9mm);
+  top: 0; bottom: 0; background: var(--papier); border-radius: 3mm; z-index: -1; }
+.classement .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10mm; }
+.classement .chaine { font-family: var(--sans); font-size: 22pt; white-space: nowrap; display: flex; align-items: center; gap: 2.5mm; }
+.classement .pas { border: .6mm solid var(--nuit); border-radius: 1.6mm; padding: .6mm 3mm; font-weight: 600; }
+.classement .pas.mpc { border-color: var(--pla); color: var(--pla); }
+.classement .pas.pol { border-color: var(--laiton); background: var(--laiton-pale); color: var(--laiton-texte); }
+.classement .fl { color: var(--encre-2); }
+.classement figure { margin-top: 2mm; }
+
+.fin { flex: 1 1 auto; display: grid; grid-template-columns: 470mm 1fr; column-gap: var(--gout); padding-top: 9mm; align-items: start; }
+.limites { padding-top: 22mm; }
+.limites p { font-size: 25pt; line-height: 1.3; margin-bottom: 6mm; }
+
+.pied { flex: 0 0 auto; padding: 3mm var(--marge) 9mm; }
+.pied p { font-family: var(--sans); font-size: 14pt; line-height: 1.3; color: var(--encre-2); margin: 0; }
+.banc figure { max-width: 300mm; }
+
+.scores, .widths { width:100%; border-collapse:collapse; font:560 36pt/1.18 var(--sans); color:var(--nuit); font-variant-numeric:tabular-nums; }
+.scores th, .scores td, .widths th, .widths td { padding:3mm 2.8mm; text-align:right; border-bottom:.55mm solid var(--alu-3); }
+.scores th:first-child, .widths th:first-child { text-align:left; }
+.scores thead th, .widths thead th { font-weight:600; font-size:25pt; color:var(--encre-2); border-bottom:1mm solid var(--nuit); }
+.scores small { font-size:18pt; font-weight:450; }
+.teacher { background:#e0e8fc; } .student { background:var(--laiton-pale); }
+.choices { padding-top:9mm; } .pair { display:grid; grid-template-columns:1fr 1fr; gap:15mm; }
+.compute { display:grid; grid-template-columns:1.35fr 1fr 1fr; align-items:center; gap:8mm; margin-bottom:5mm; }
+.compute h2 { font-size:47pt; margin:0 0 1mm; }
+.compute p { font:450 22pt/1.18 var(--sans); }
+.compute > p { padding:2mm 4mm; }
+.compute strong { display:block; font:740 39pt/1.04 var(--sans); color:var(--nuit); }
+.compute .compute-mpc { background:#e0e8fc; }
+.compute .compute-policy { background:var(--laiton-pale); }
+.classement .legende { font-size:25pt; }
+.pair article { border-top:1mm solid var(--pla); padding-top:3mm; }
+.pair article:last-child { border-color:var(--laiton); }
+.pair h3 { font:740 36pt/1.1 var(--sans); margin:0 0 3mm; }
+.pair p { font:450 27pt/1.25 var(--sans); } .widths { font-size:28pt; margin:5mm 0; } .widths thead th { font-size:22pt; }
+.horizons { display:flex; gap:4mm; margin:5mm 0 4mm !important; }
+.horizons div { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:46mm; font:560 24pt var(--sans); }
+.horizons i { width:66%; max-height:100%; background:#92a5d9; flex-shrink:1; } .horizons .chosen i { background:var(--pla); }
+.horizons strong,.horizons span { flex:none; } .horizons i { position:absolute; bottom:0; max-height:none; transform:scaleY(.62); transform-origin:bottom; margin-bottom:8mm; }
+.horizons strong { position:absolute; top:-1mm; } .horizons span { line-height:8mm; }

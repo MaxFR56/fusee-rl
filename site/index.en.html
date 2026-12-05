@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing a rocket upright within half a meter of the target: MPC and learned policy (IFT6162)</title>
+<meta name="description" content="IFT6162 project (Mila, Université de Montréal): landing of a thrust-vectored rocket, model predictive control versus a learned policy, 3D replays of real simulator traces, physical test bench.">
+<meta name="color-scheme" content="light dark">
+<script>/* thème avant le premier affichage : choix mémorisé, sinon réglage du système (js/commun.js : C.definirTheme) */
+(function () { var t = null; try { t = localStorage.getItem('fusee-theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t); })();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231C2541%22/%3E%3Cpath d=%22M16 4l4 9v11h-8V13z%22 fill=%22%232156F2%22/%3E%3Ccircle cx=%2216%22 cy=%2228%22 r=%222.5%22 fill=%22%2359D93B%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="langue" href="index.html" hreflang="fr" lang="fr" title="Version française">Français</a>
+<button type="button" class="bascule-theme" id="bascule-theme">
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle class="soleil" cx="10" cy="10" r="4"/><g class="rayons"><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4L16 16M4 16l1.6-1.6M14.4 5.6L16 4"/></g><path class="lune" d="M13.6 12.9A6 6 0 0 1 7.1 4.4a6.6 6.6 0 1 0 6.5 8.5z"/></svg>
+  <span class="bt-texte">Dark mode</span>
+</button>
+<!-- Page générée : modifier index.modele.html puis lancer site/remplir.py (appelé par make site). Chiffres lus dans donnees/index.js. -->
+
+<header class="heros" id="heros">
+  <canvas class="scene" id="heros-scene" aria-label="3D replay of a landing taken from the simulator traces"></canvas>
+  <p class="source-trace" id="heros-source"></p>
+  <div class="titre">
+    <h1>Landing a rocket upright, half a meter from the target</h1>
+    <p class="phrase">Under seen conditions, a landing exists in 100% of cases. The MPC succeeds in 92.9%; the learned policy that imitates it, in 92.1 ± 0.1% with 0.17 ms of compute per decision (estimated); the LQR, in 74.3%.</p>
+    <p class="auteur">IFT6162 course project, Mila / Université de Montréal, fall 2026</p>
+  </div>
+  <div class="hud" id="heros-hud" aria-live="off">
+    <p class="hud-aide"><span class="souris">Click a rocket or its label to display its readings.</span><span class="tactile">Tap a rocket to display its readings.</span></p>
+    <p class="hud-qui" title="Rocket whose readings are displayed"></p>
+    <dl>
+    <dt>time</dt><dd data-h="t">–</dd>
+    <dt>center-of-mass altitude</dt><dd data-h="z">–</dd>
+    <dt>vertical velocity</dt><dd data-h="vz">–</dd>
+    <dt>tilt</dt><dd data-h="incl">–</dd>
+    <dt>gimbal angle</dt><dd data-h="cardan">–</dd>
+    <dt>thrust</dt><dd data-h="T">–</dd>
+    <dd class="verdict" data-h="verdict"></dd>
+    </dl>
+  </div>
+  <div class="commandes" id="heros-commandes">
+    <div class="legende3d" role="group" aria-label="Replayed controllers: hover to isolate, click to follow" id="heros-methodes"></div>
+    <div class="ligne-commandes">
+      <div id="heros-vol"></div>
+      <button class="bouton principal" id="heros-rejouer" type="button">Replay</button>
+      <button class="bouton" id="heros-vitesse" type="button" aria-label="Playback speed">Speed 1×</button>
+      <label><input type="checkbox" id="heros-fantomes" checked> Show all four controllers</label>
+    </div>
+  </div>
+  <a class="defiler" href="#resume">Read the project</a>
+</header>
+
+<nav class="sommaire" id="sommaire" aria-label="Contents">
+  <ol>
+    <li><a href="#resume">Summary</a></li>
+    <li><a href="#probleme">The problem</a></li>
+    <li><a href="#engin">The vehicle</a></li>
+    <li><a href="#modele">End-to-end modeling</a></li>
+    <li><a href="#dynamique">Full dynamics</a></li>
+    <li><a href="#origines">Where the numbers come from</a></li>
+    <li><a href="#methode">The method</a></li>
+    <li><a href="#vols">Replay a flight</a></li>
+    <li><a href="#resultats">Results</a></li>
+    <li><a href="#horizon">Horizon</a></li>
+    <li><a href="#cardan">Gimbal and wind</a></li>
+    <li><a href="#calcul">Onboard compute</a></li>
+    <li><a href="#pourquoi">Why not 100%</a></li>
+    <li><a href="#etage">Reusable stage</a></li>
+    <li><a href="#banc">Real test bench</a></li>
+    <li><a href="#realite">Measured vs. simulated</a></li>
+    <li><a href="#demonstrateur">Demonstrator</a></li>
+    <li><a href="#verification">Verification</a></li>
+    <li><a href="#limites">Limitations</a></li>
+    <li><a href="#reproduire">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main class="page">
+
+<section id="resume">
+  <h2>A learned policy lands as well as the MPC it imitates, with 2,000 times less compute</h2>
+  <p>A vehicle descending on its own thrust must touch down upright, slowly, within 0.5 m of a target. This is the problem of reusable rocket stages, here at the scale of a 1.3 kg electric demonstrator whose CAD and actuators are real: two coaxial propellers on a gimbal driven by slow, delayed servos.</p>
+  <p>A nonlinear MPC (iLQR, 0.8 s horizon) serves as the expert. A network with 3,891 parameters learns to imitate it (DAgger, domain randomization). Both are compared with published baselines (cascade PID, LQR, ZEM/ZEV guidance) on the same 1,000 episodes per test battery, seen and unseen.</p>
+  <div class="marge">
+    <div class="chiffre"><b class="c-laiton">92.1 ± 0.1%</b><span>learned policy, seen conditions (3 seeds)</span></div>
+    <div class="chiffre"><b class="c-pla">92.9%</b><span>iLQR MPC, same 1,000 episodes</span></div>
+    <div class="chiffre"><b class="c-ardoise">74.3%</b><span>LQR; cascade PID: 69.2%</span></div>
+    <div class="chiffre"><b>0.17 ms</b><span>per decision for the policy, versus ≈ 318 ms for the MPC (ESP32-S3, estimated)</span></div>
+  </div>
+  <p>At equal onboard compute, no MPC beats the policy. A hindsight bound shows that a successful landing exists in 100% of seen episodes: what is missing for 100% is mostly information (the exact state, the wind to come), not horizon. The same method applies to a 4 t reusable stage, and a real test bench provided the actuator models.</p>
+</section>
+
+<section id="probleme">
+  <h2>The vehicle must brake, shift sideways, then straighten up in the right order, with a gimbal that lags behind</h2>
+  <p>The vehicle starts from an arbitrary point, around 10 m of altitude, with an arbitrary velocity. At touchdown: within 0.5 m of the target, |v<sub>z</sub>| ≤ 1 m/s, v<sub>xy</sub> ≤ 0.3 m/s, tilt ≤ 5°, angular rate ≤ 0.5 rad/s. To shift sideways it must tilt, hence steer the thrust, hence wait for the gimbal: a controller that decides step by step, without looking ahead, arrives too fast or tilted.</p>
+  <figure class="large schema-figure">
+    <div class="schema" id="schema-systeme" tabindex="0" aria-describedby="schema-legende"></div>
+    <figcaption id="schema-legende"><strong>The closed loop, drawn on the rocket.</strong> The true state x<sub>t</sub> evolves as x<sub>t+1</sub> = f(x<sub>t</sub>, u<sub>t</sub>, w<sub>t</sub>) (6-degree-of-freedom simulator, fourth-order Runge-Kutta at 500 Hz). The controller never sees x<sub>t</sub>: it receives the estimate x̂<sub>t</sub> from a Kalman filter, built from the noisy, delayed measurements z<sub>t</sub>. In red, the hard constraints, where they act. Silhouette taken from the outer profile of the CAD, to scale; hover over or touch the figure to make the signals flow.</figcaption>
+  </figure>
+  <dl class="formulation">
+    <dt>State x</dt><dd>position, velocity, attitude (quaternion), angular rate, gimbal angles and rates, rotational speeds of the two propellers, battery charge, delay buffers.</dd>
+    <dt>Observation</dt><dd>31 noisy, biased and delayed measurements (IMU, barometer, GPS, laser rangefinder, optical flow, rotational speeds, gimbal encoders), fused by a Kalman filter: the controller only sees the estimate x̂. The action also changes the information: beyond 30° of tilt or 8 m, the rangefinder no longer measures altitude.</dd>
+    <dt>Control u</dt><dd>setpoints for the two gimbal axes δ<sub>x</sub>, δ<sub>y</sub> and total thrust, decided every 10 ms by the policy and every 40 ms by the MPC (three outputs); a mixer turns them into the throttle of the two motors, and roll is controlled by the difference in their rotational speeds; they only act after the servo and motor delays.</dd>
+    <dt>Disturbances w</dt><dd>mean wind, Dryden turbulence and gusts; mass, center of mass, thrust and delays drawn at each episode; sensor noise and biases.</dd>
+    <dt>Constraints</dt><dd>|δ| ≤ 15° commanded (hard stop at 19°), gimbal rate ≤ 364°/s, servo delay 15 ms (23 ms measured on the pendulum bench, loop period included), bounded throttle, motor τ ≈ 30 ms, ground, tilt ≤ 35° in flight.</dd>
+    <dt>Objective</dt><dd>J = Σ<sub>t</sub> [position, velocity and attitude error + energy + ‖Δu‖²] + Φ(touchdown), over the whole flight. This is the MPC's control objective; the evaluation score plotted below (cost J) sums tracking error, energy, the touchdown penalty and 100 per failure, without the ‖Δu‖² term.</dd>
+  </dl>
+</section>
+
+<section id="engin" class="large">
+  <h2>The simulated vehicle is the real CAD: masses, inertias and gimbal come straight out of it</h2>
+  <div class="cao-grille">
+    <div>
+      <div class="toile ratio-cao" id="cao-fusee"><canvas aria-label="Navigable 3D model of the rocket"></canvas>
+        <span class="etiquette sombre" id="cao-fusee-info">Rotate with the mouse or a finger; click a part to name it.</span></div>
+      <div class="outils" style="margin-top:12px">
+        <label>Exploded view <input type="range" id="cao-fusee-eclate" min="0" max="1" step="0.01" value="0"></label>
+        <button type="button" id="cao-fusee-cardan">Move the gimbal</button>
+        <button type="button" id="cao-fusee-recentrer">Recenter</button>
+        <button type="button" id="cao-fusee-realiste" aria-pressed="false">Realistic rendering</button>
+        <span class="etat-rendu" id="cao-fusee-rendu" role="status"></span>
+      </div>
+    </div>
+    <div class="pieces" id="cao-fusee-pieces" aria-label="Rocket parts"></div>
+  </div>
+  <p class="discret" style="max-width:var(--texte)">FreeCAD assembly of the rocket with its wiring, exported to glTF, real colors: fluorescent blue printed parts (mass budget computed with PETG, 1.27 g/cm³), fluorescent green fasteners, brass inserts, purple 6S LiPo battery. The mass (1.29 kg), the center of mass (141.5 mm above the gimbal) and the inertia tensor are derived from the CAD, volume × density part by part, and read by the simulator. Realistic rendering adds physically based materials (satin printed plastic, brass, steel, printed circuit boards), studio lighting ("Studio Small 09" HDRI from Poly Haven, CC0), soft shadows and ambient occlusion; it switches itself off if the device drops below 45 frames per second.</p>
+</section>
+
+<section id="modele" class="large">
+  <h2>Modeling end to end: what a Gym environment does not provide</h2>
+  <p style="max-width:var(--texte)">Plugging PPO into a ready-made environment is a solved problem; here, the environment is the work. PPO trained from scratch on this simulator plateaus at 66.3% success on V after 3·10<sup>9</sup> steps, while the MPC reaches 92.9%. Each row below is a part of the problem that had to be written, sourced and tested, with what it changes in the results.</p>
+  <div class="registre" role="table" aria-label="What was modeled, why, and the evidence">
+    <div class="registre-tete" role="row"><span role="columnheader">Modeled</span><span role="columnheader">How</span><span role="columnheader">What it changes</span></div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">6-degree-of-freedom simulator, written in JAX</h3>
+      <p role="cell">20 states (position, velocity, quaternion, angular rate, gimbal, propeller rotational speeds, charge), fourth-order Runge-Kutta at 500 Hz, control at 100 Hz; 4.9·10<sup>7</sup> steps per second on an RTX 5090. Validated by tests: free fall, conservation of energy and angular momentum, poles, symmetries.</p>
+      <p role="cell">Makes possible 1,000 paired episodes per battery and per method, DAgger, CMA-ES tuning of the baselines and the oracle over 7,000 episodes. <a href="#verification">Verification</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Masses and inertias derived from the CAD</h3>
+      <p role="cell">1.293 kg, center of mass 141.5 mm above the gimbal, inertia tensor and moving part of the gimbal, part by part and material by material (Monte Carlo on the densities).</p>
+      <p role="cell">The momentum drag of the propellers acts 9 cm below the center of mass: hover has an unstable mode at +1.97 s<sup>−1</sup>. <a href="#engin">The vehicle</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Motors, electronic speed controllers and battery</h3>
+      <p role="cell">Steady-state electrical model, first-order τ<sub>m</sub> = 30 ms, 10 ms delay; battery voltage that sags with current and charge.</p>
+      <p role="cell">The thrust-to-weight ratio drops from 2.31 with a full battery to 1.87 with a low one: the braking margin depends on the flight. <a href="#banc">Real test bench</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Coaxial counter-rotating rotor</h3>
+      <p role="cell">Lower propeller in the wake of the upper one (κ<sub>b</sub> = 0.747), blockage, roll controlled by the difference in rotational speed of the two motors.</p>
+      <p role="cell">Roll has no dedicated actuator: it consumes part of the available thrust.</p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Axial inflow and vortex ring state</h3>
+      <p role="cell">In climb, thrust decreases with the inflow velocity; in fast descent, Leishman's law and thrust noise. The targeted descents (6 to 30 m/s) lie in the vortex ring state range.</p>
+      <p role="cell">Braking late costs thrust at the worst moment: hence the value of looking ahead. <a href="#horizon">Horizon</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Slow, delayed gimbal servos</h3>
+      <p role="cell">15 ms delay, rate at most 364°/s, bounded acceleration, hard stop at 19°, 0.06° quantization, backlash drawn at each episode.</p>
+      <p role="cell">Nothing is instantaneous: the learned policy nevertheless tolerates a gimbal four times slower than expected. <a href="#cardan">Gimbal and wind</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Aerodynamics of the fuselage and fins</h3>
+      <p role="cell">24 strips in crossflow, Barrowman lift (static margin −4.4 calibers in descent), axial drag, fins, drag of the ingested air.</p>
+      <p role="cell">The MPC's internal model lacks this aerodynamics: beyond a 1.6 s horizon, its prediction becomes ill-conditioned. <a href="#horizon">Horizon</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Noisy, biased, delayed sensors, and an estimator</h3>
+      <p role="cell">IMU, barometer (20 ms), GPS (100 ms, 10 Hz), laser rangefinder (8 m), optical flow, rotational speeds, gimbal encoders; biases drawn per episode; same Kalman filter for all methods.</p>
+      <p role="cell">Without the rangefinder, the MPC drops to 9%; with the true state, it climbs back to 95%: what is missing is information, not the algorithm. <a href="#pourquoi">Why not 100%</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Hard constraints and touchdown criterion</h3>
+      <p role="cell">Gimbal at ±15°, bounded throttle, tilt ≤ 35° in flight; ground with 16 contact points (landing pads, skirt, nose cone); landed = within 0.5 m of the target, |v<sub>z</sub>| ≤ 1 m/s, ≤ 5°, ≤ 0.5 rad/s, without tipping over.</p>
+      <p role="cell">Defines what counts as a success, and makes it possible to prove that a landing exists in 100% of the episodes of V. <a href="#pourquoi">Hindsight bound</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Onboard compute</h3>
+      <p role="cell">Operations counted by XLA, assumed throughput of the ESP32-S3; the MPC is replayed delayed by its own compute time.</p>
+      <p role="cell">The full MPC needs ≈ 318 ms per decision for a 40 ms period: delayed by that much, it drops to 81.9%. <a href="#calcul">Onboard compute</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Wind, uncertainties and unseen test batteries</h3>
+      <p role="cell">Mean wind, Dryden turbulence, gusts; 52 parameters drawn within their range at each episode; five test batteries frozen before training, including a wrong model.</p>
+      <p role="cell">On the wrong model (U-model), the policy scores 67.9%, the MPC 64.2%, the LQR 15.0%. <a href="#resultats">Results</a></p>
+    </div>
+    <div class="registre-ligne" role="row">
+      <h3 role="cell">Two scales</h3>
+      <p role="cell">The same approach on a separate planar model of a 4 t reusable stage, whose minimum thrust exceeds its weight at nominal mass (no hover).</p>
+      <p role="cell">The published baseline collapses as soon as thrust falls 5% short; the broadened policy holds. <a href="#etage">Reusable stage</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="dynamique" class="large">
+  <h2>The full dynamics: the sum of forces is written in the ground frame, the sum of moments in the body frame</h2>
+  <div class="dyn-grille">
+    <div class="dyn-texte">
+      <p>Each sub-model identified on the bench (further down) yields a force or a moment. The simulator assembles them into a single state equation, written here exactly as implemented in the simulator. The approach is the one already followed for the bench pendulum: fix the frames, project each vector into the right one, sum the forces at the center of mass and the moments about it.</p>
+      <h3>Frames and notation</h3>
+      <p class="notations"><span class="m">\mathcal W</span>: ground frame, <span class="m">\mathbf e_x, \mathbf e_y</span> horizontal, <span class="m">\mathbf e_z</span> vertical upward, origin at the target. <span class="m">\mathcal B</span>: body frame, origin at the gimbal pivot <span class="m">P</span>, <span class="m">\mathbf b_x, \mathbf b_y</span> along the two gimbal axes, <span class="m">\mathbf b_z</span> along the axis toward the nose cone. <span class="m">G</span>: center of mass, at <span class="m">\mathbf c</span> in <span class="m">\mathcal B</span> (<span class="m">c_z</span> = 141.5 mm, CAD); <span class="m">\mathbf r_P = -\mathbf c</span>: the pivot as seen from <span class="m">G</span>.</p>
+      <p class="notations"><span class="m">\mathbf p, \mathbf v</span>: position and velocity of <span class="m">G</span> in <span class="m">\mathcal W</span>. <span class="m">q = (q_w, \mathbf q_v)</span>: unit quaternion from <span class="m">\mathcal B</span> to <span class="m">\mathcal W</span>, and <span class="m">R(q)</span> the corresponding rotation. <span class="m">\boldsymbol\omega</span>: angular rate, expressed in <span class="m">\mathcal B</span>. <span class="m">m</span>: mass; <span class="m">I</span>: inertia tensor at <span class="m">G</span>, in <span class="m">\mathcal B</span>, gimbal at neutral (CAD). <span class="m">\delta = (\delta_x, \delta_y)</span>: gimbal angles. <span class="m">\mathbf w</span>: wind, in <span class="m">\mathcal W</span>. <span class="m">\mathbf u</span>: applied command (gimbal setpoints, throttle of the two motors).</p>
+    </div>
+    <figure class="dyn-figure">
+      <div id="corps-libre" class="corps-libre-hote"></div>
+      <figcaption><strong>Free-body diagram.</strong> Each force is drawn where the simulator applies it: the thrust <i>T</i><b>a</b>(δ) at the pivot, along the axis of the motor block deflected by δ; the weight at the center of mass (no moment); the air ingested by the propellers (ram drag) at the point <i>z</i><sub>ram</sub>, 9 cm below <i>G</i>; the aerodynamics spread over 24 strips, the fins and the nose cone (resultant drawn); the ground at the landing pads, on contact only. The roll torque comes from the difference between the two propeller torques. Silhouette taken from the CAD profile, to scale.</figcaption>
+    </figure>
+  </div>
+  <div class="dyn-equations">
+    <article class="dyn-bloc">
+      <h3>Changing frames</h3>
+      <p class="notations">A body vector <span class="m">\mathbf x_{\mathcal B}</span> reads <span class="m">R(q)\,\mathbf x_{\mathcal B}</span> in the ground frame. The air velocity seen by a point of the rocket located at <span class="m">\mathbf r</span> relative to <span class="m">G</span> (rotation included: this is what provides damping):</p>
+      <div class="formule">\begin{aligned} R(q)\,\mathbf x &= \mathbf x + 2\,q_w\,(\mathbf q_v \times \mathbf x) + 2\,\mathbf q_v \times (\mathbf q_v \times \mathbf x) \\ \mathbf v_a(\mathbf r) &= R(q)^{\top}(\mathbf v - \mathbf w) + \boldsymbol\omega \times \mathbf r \end{aligned}</div>
+      <p class="notations">Thrust direction in <span class="m">\mathcal B</span>: the frame rotates by <span class="m">\delta_x</span> about <span class="m">\mathbf b_x</span>, the motor block by <span class="m">\delta_y</span> about the frame axis.</p>
+      <div class="formule">\mathbf a(\delta) = R_x(\delta_x)\,R_y(\delta_y)\,\mathbf e_z = \begin{pmatrix} \sin\delta_y \\ -\sin\delta_x\cos\delta_y \\ \cos\delta_x\cos\delta_y \end{pmatrix}</div>
+    </article>
+    <article class="dyn-bloc">
+      <h3>Sum of forces, in the ground frame</h3>
+      <p class="notations">The forces carried by the rocket are computed in <span class="m">\mathcal B</span> then rotated by <span class="m">R(q)</span>; the weight and the ground are already in <span class="m">\mathcal W</span>. <span class="m">T = T_{\mathrm h} + T_{\mathrm b}</span>: thrust of the two propellers; <span class="m">\mathbf F_{\mathrm{ram}}</span>: ingested air; <span class="m">\mathbf F_{\text{aero}}</span>: 24 fuselage strips, Barrowman lift, axial drag and three fins; <span class="m">\mathbf F_{\mathrm{sol},j}</span>: contact at point <span class="m">j</span> (3 landing pads, 12 skirt points, the nose cone). Writing the translation in <span class="m">\mathcal W</span>, assumed inertial, avoids any fictitious force:</p>
+      <div class="formule">m\,\dot{\mathbf v} = R(q)\,\big(T\,\mathbf a(\delta) + \mathbf F_{\mathrm{ram}} + \mathbf F_{\text{aero}}\big) + \sum_{j=1}^{16} \mathbf F_{\mathrm{sol},j} - m\,g\,\mathbf e_z</div>
+    </article>
+    <article class="dyn-bloc">
+      <h3>Sum of moments about <span class="m">G</span>, in the body frame</h3>
+      <p class="notations"><span class="m">s_{\mathrm h} = -1,\ s_{\mathrm b} = +1</span>: propeller spin directions; <span class="m">Q_i</span>: air torque on propeller <span class="m">i</span>; <span class="m">\mathbf r_{\mathrm{ram}}, \mathbf r_k, \mathbf r_j</span>: application points as seen from <span class="m">G</span>. The internal angular momentum <span class="m">\mathbf h</span> gathers the rotors (<span class="m">J_r</span>, inertia of one rotor and its propeller) and the moving part of the gimbal (<span class="m">I_{g,x}, I_{g,y}</span>); <span class="m">\mathbf e_y'</span> is the frame axis. In <span class="m">\mathcal B</span>, the inertia <span class="m">I</span> is constant: this is why rotation is written there (Euler's equation).</p>
+      <div class="formule">\begin{aligned} \mathbf M &= \mathbf r_P \times T\,\mathbf a(\delta) \;-\; \big(s_{\mathrm h}\,Q_{\mathrm h} + s_{\mathrm b}\,Q_{\mathrm b}\big)\,\mathbf a(\delta) \;+\; \mathbf r_{\mathrm{ram}} \times \mathbf F_{\mathrm{ram}} \\ &\quad + \sum_{k} \mathbf r_k \times \mathbf F_{\text{aero},k} \;+\; \sum_{j} \mathbf r_j \times R(q)^{\top}\mathbf F_{\mathrm{sol},j} \\ \mathbf h &= J_r\,\big(s_{\mathrm h}\,\Omega_{\mathrm h} + s_{\mathrm b}\,\Omega_{\mathrm b}\big)\,\mathbf a(\delta) + I_{g,x}\,\dot\delta_x\,\mathbf b_x + I_{g,y}\,\dot\delta_y\,\mathbf e_y' \\ I\,\dot{\boldsymbol\omega} &= \mathbf M - \boldsymbol\omega \times \big(I\,\boldsymbol\omega + \mathbf h\big) - \dot{\mathbf h} \end{aligned}</div>
+      <p class="notations">Orders of magnitude in hover: the moment of the vectored thrust is <span class="m">c_z\,T\sin 15^\circ \approx</span> 0.46 N·m, the only way to rotate in pitch and yaw; the roll torque from the rotational-speed difference, a few hundredths of a N·m; the gyroscopic effect of the rotors, ≈ 0.001 N·m at 3 rad/s.</p>
+    </article>
+    <article class="dyn-bloc">
+      <h3>Kinematics, actuators and integration</h3>
+      <p class="notations">State <span class="m">\mathbf x \in \mathbb R^{20}</span>; the quaternion follows <span class="m">\boldsymbol\omega</span>; gimbal and motors follow their identified models (cascade servo, first-order motors, battery). <span class="m">h</span>: integration step; the command is held for five steps.</p>
+      <div class="formule">\begin{aligned} \mathbf x &= \big(\mathbf p,\ \mathbf v,\ q,\ \boldsymbol\omega,\ \delta,\ \dot\delta,\ \Omega_{\mathrm h},\ \Omega_{\mathrm b},\ \mathrm{SoC}\big), \qquad \dot{\mathbf p} = \mathbf v, \qquad \dot q = \tfrac{1}{2}\, q \otimes (0, \boldsymbol\omega) \\ \dot{\mathbf x} &= f(\mathbf x, \mathbf u, \mathbf w) \\ \mathbf k_1 &= f(\mathbf x_n), \quad \mathbf k_2 = f\big(\mathbf x_n + \tfrac{h}{2}\mathbf k_1\big), \quad \mathbf k_3 = f\big(\mathbf x_n + \tfrac{h}{2}\mathbf k_2\big), \quad \mathbf k_4 = f(\mathbf x_n + h\,\mathbf k_3) \\ \mathbf x_{n+1} &= \mathbf x_n + \tfrac{h}{6}\big(\mathbf k_1 + 2\,\mathbf k_2 + 2\,\mathbf k_3 + \mathbf k_4\big), \qquad q_{n+1} \leftarrow q_{n+1} / \lVert q_{n+1} \rVert, \qquad h = 2\ \mathrm{ms}\ (500\ \mathrm{Hz}) \end{aligned}</div>
+      <p class="notations">Wind acts only through <span class="m">\mathbf v_a</span>: drag, lift and ingested air. Computed at full floating-point precision on GPU (in TF32, the error on <span class="m">R(q)</span> skewed the ground contact force by 15%).</p>
+    </article>
+  </div>
+  <details class="hypotheses"><summary>Model assumptions, and what they leave out</summary>
+    <ul>
+      <li>Rigid body, except the two-stage gimbal and the rotors; no flexibility or vibration (outside the control bandwidth, above 50 Hz).</li>
+      <li>Inertial ground frame, flat Earth, constant ρ and <i>g</i>: flights below 100 m.</li>
+      <li>Thrust applied at the pivot, along the motor-block axis; ground effect on thrust neglected (it helps just before touchdown).</li>
+      <li>Servo backlash replaced by a fixed misalignment, drawn at each episode; vortex ring state as Leishman's mean law plus correlated noise.</li>
+      <li>Internal flow through the cage not modeled (no CFD): covered by wide ranges on descent lift and ingested air.</li>
+      <li>The MPC does not carry this aerodynamics in its internal model: its mismatch with the simulator is deliberate.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="origines" class="large">
+  <h2>Where the numbers come from: every simulator constant has an origin, and the actuators come from the test bench</h2>
+  <p style="max-width:var(--texte)">The simulator has no free parameter tuned to make the controller work. Its 142 constants come from the actual CAD model, from bench measurements, from the datasheets of the purchased components, from the literature, from a computation based on those, or from an estimate declared as such. All of them are kept in the parameter files, each with its source and, for those drawn at every episode, their range.</p>
+  <div class="tab"><table class="composants">
+    <thead><tr><th>Real component</th><th>Role</th><th>What the simulator takes from it</th><th>Origin</th></tr></thead>
+    <tbody>
+      <tr><td>"Wired rocket" FreeCAD CAD model (parts, materials, fasteners, cables)</td><td>structure</td><td>mass 1.293 kg, center of mass 141.5 mm above the gimbal, inertia tensor, moving part of the gimbal, aerodynamic profile, contact points</td><td><span class="src cao">CAD</span></td></tr>
+      <tr><td>2 EMAX ECO II 2207 1900KV motors, coaxial counter-rotating</td><td>thrust</td><td>K<sub>t</sub> = 1/KV; R, Q<sub>0</sub>, τ<sub>m</sub> = 30 ms, delay 10 ms</td><td><span class="src fiche">datasheet</span><span class="src banc">bench</span></td></tr>
+      <tr><td>Gemfan 51466 propellers (5.1 in, 4.66 in pitch), CW and CCW</td><td>thrust, torque</td><td>k<sub>T</sub>, k<sub>Q</sub> (39 steady-state levels), effective pitch k<sub>p</sub> (pendulum), inertia J<sub>r</sub> (manufacturer's CAD model)</td><td><span class="src banc">bench</span><span class="src cao">CAD</span></td></tr>
+      <tr><td>Electronic speed controller (bench: F35A, AM32 firmware)</td><td>throttle → voltage</td><td>duty cycle d(u) = d<sub>0</sub> + d<sub>1</sub> u, start-up threshold (213 PWM steps)</td><td><span class="src banc">bench</span></td></tr>
+      <tr><td>2 Feetech STS3032 serial-bus servos, pushrods</td><td>gimbal</td><td>speed (0.09 s/60° at 6 V), stall torque, 4,096-step encoder; delay, equivalent first-order model, natural frequency (same firmware as the pendulum's ST3025)</td><td><span class="src fiche">datasheet</span><span class="src banc">bench</span></td></tr>
+      <tr><td>Tattu R-Line 1300 mAh 6S LiPo</td><td>energy</td><td>6 cells, 1.3 A·h; open-circuit voltage curve; internal resistance 39 mΩ</td><td><span class="src fiche">datasheet</span><span class="src litt">literature</span><span class="src estim">estimate</span></td></tr>
+      <tr><td>ICM-42688-P, BNO085, BMP390, u-blox M10, MicoAir MTF-01 sensors</td><td>measurements</td><td>noise, biases, delays, update rates, rangefinder range</td><td><span class="src fiche">datasheet</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>The 142 constants, by origin</h3>
+  <div id="g-origines"></div>
+  <div class="outils" id="origines-filtres" role="group" aria-label="Filter the constants by origin"></div>
+  <div class="tab origines-tab"><table class="recalcul" id="tab-origines"><thead><tr><th>Constant</th><th class="n">Value</th><th>Unit</th><th>Origin</th><th>Source</th><th>Data</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">How to read: 111 constants come from the main parameter file (CAD, bench, datasheets, literature, derivations and declared estimates), 31 from the complementary set (sensors, wind, ground). A source is described for every constant; a sampling range is given where one is defined. "Derived": computed from other constants (for instance the disk area, the maximum thrust at 6S). "Estimate": engineering judgment, always with a wide range, and tested by the U-model battery.</p>
+
+  <div class="filiation">
+    <div class="fil-texte">
+      <h3>The bench pendulum served as the prototype of the rocket model</h3>
+      <p>The thrust-vectored inverted pendulum carries the same motor, the same propeller, the same electronic speed controller and a Feetech servo with the same firmware as the gimbal. It was modeled with the same approach (angular momentum theorem at the pivot, projections, sum of moments, identified actuators), then identified on dedicated tests: free drops, head steps, thrust plateaus, random servo setpoints. The 16 constants marked "bench" in the table come directly from it.</p>
+      <p class="notations">For the pendulum arm: <span class="m">\alpha</span> angle from the hanging position, <span class="m">\varphi</span> head angle, <span class="m">T</span> thrust, <span class="m">a</span> distance from the pivot to the head, <span class="m">G_1, G_2</span> gravity levers of the arm and of the head, <span class="m">J(\varphi)</span> and <span class="m">K(\varphi)</span> head-dependent inertia and coupling, <span class="m">h</span> head imbalance, <span class="m">b, C, c_a</span> viscous, dry and aerodynamic friction:</p>
+      <div class="formule">\begin{aligned} J(\varphi)\,\ddot\alpha &= -G_1\sin\alpha - G_2\sin(\alpha + \varphi) - a\,T\sin\varphi \\ &\quad - K(\varphi)\,\ddot\varphi + h\sin\varphi\,\big(2\,\dot\alpha\dot\varphi + \dot\varphi^{2}\big) \\ &\quad - b\,\dot\alpha - C\tanh(\dot\alpha/\varepsilon) - c_a\,\dot\alpha\lvert\dot\alpha\rvert \end{aligned}</div>
+      <p class="sm-source">Same structure as the rocket: a thrust vectored by a slow servo (<span class="m">a\,T\sin\varphi</span> ↔ <span class="m">\mathbf r_P \times T\,\mathbf a(\delta)</span>), the reaction of the steerable part on the body (<span class="m">K(\varphi)\,\ddot\varphi</span> ↔ <span class="m">\dot{\mathbf h}</span>), friction and aerodynamics. Measured versus simulated for this model: see the section "Does the model match reality?".</p>
+    </div>
+    <ul class="fil-liste" id="fil-liste" aria-label="Rocket constants identified on the bench"></ul>
+  </div>
+</section>
+
+<section id="methode">
+  <h2>An MPC expert, amortized into a small network, against baselines under the same protocol</h2>
+  <ol class="etapes large" style="grid-column:1/-1">
+    <li><b>JAX simulator</b><span>6 DOF, vectorized on GPU, 111 sourced parameters (CAD, bench)</span></li>
+    <li class="expert"><b>iLQR MPC</b><span>the expert: 25 Hz, 0.8 s horizon, disturbance estimation</span></li>
+    <li><b>DAgger</b><span>the student flies, the expert corrects; domain randomization</span></li>
+    <li class="eleve"><b>48×48 network</b><span>3,891 parameters, 0.17 ms per decision (estimated)</span></li>
+  </ol>
+  <p><strong>Baselines</strong>: cascade PID, LQR, ZEM/ZEV guidance (D'Souza 1997), with the same estimator, the same observations, the same constraints and the same touchdown logic; their CMA-ES-tuned versions (tuned on seeds outside the test set), an MPPI, and PPO, trained from scratch or fine-tuned from the policy.</p>
+  <p><strong>Evaluation</strong>: 1,000 paired episodes per battery (same start, same wind, same noise for every method). Seen batteries: N (nominal) and V (varied). Unseen, frozen before training: U-states, U-wind, U-model (wrong model), U-sensors (no rangefinder), U-all.</p>
+</section>
+
+<section id="vols" class="large">
+  <h2>Every method flies exactly the same flight</h2>
+  <p style="max-width:var(--texte)">Pick a test battery (hover over the list to see what varies) and an episode: every controller restarts from the same state, under the same wind and the same noise. Each rocket carries the name of its controller and leaves a trail in its own style; at the end, the outcome is shown next to each one. Hover over a method in the legend to isolate it, click to follow it. The figures below the scene are those of the 1,000 episodes of this battery.</p>
+  <div class="outils">
+    <div id="vols-bat"></div>
+    <div id="vols-ep"></div>
+    <label>In front <select id="vols-principal"></select></label>
+    <button type="button" id="vols-jouer">Replay</button>
+    <button type="button" id="vols-vitesse">Speed 1×</button>
+  </div>
+  <div class="legende3d claire" id="vols-legende" role="group" aria-label="Controllers: hover to isolate, click to follow"></div>
+  <div class="toile ratio-large"><canvas id="vols-scene" aria-label="3D replay of the selected flight, all controllers"></canvas>
+    <span class="etiquette" id="vols-info"></span></div>
+  <div id="vols-courbes" style="margin-top:14px"></div>
+  <div class="tuiles" id="vols-tuiles"></div>
+  <p class="discret" style="font-family:var(--sans);font-size:.82rem;margin-top:8px" id="vols-source"></p>
+</section>
+
+<section id="resultats" class="large">
+  <h2>The MPC and the learned policy dominate the baselines, except when information is missing</h2>
+  <div class="outils">
+    <span>Metric</span>
+    <button type="button" data-g="taux" aria-pressed="true">Success rate</button>
+    <button type="button" data-g="cout" aria-pressed="false">Horizon cost J</button>
+    <button type="button" data-g="violation" aria-pressed="false">Flights with a violation</button>
+  </div>
+  <div class="panneau"><div id="g-resultats"></div></div>
+  <div class="legende" id="leg-resultats"></div>
+  <figure style="margin-top:.4rem"><figcaption><strong>On V, the policy (seed 2, 92.3%) exceeds the LQR by 18 points and the PID by 23 points, with no detectable difference from the MPC (92.9%, paired McNemar p = 0.34); depending on the battery, the gap to the untuned baselines ranges from 18 to 53 points.</strong> Bars: 1,000 paired episodes; whiskers: 95% Wilson interval. The cost J and the share of flights with at least one constraint violation are measured on the same flights, seen and unseen.<span class="source">Sources: campaigns D and E, 1,000 paired episodes per battery, recorded simulator traces; full table below.</span></figcaption></figure>
+  <details><summary>Demonstrator table (every method, every battery)</summary><div class="tab" id="tableau-final"></div></details>
+</section>
+
+<section id="horizon" class="large">
+  <h2 id="horizon-titre">The horizon matters: too short, the MPC brakes too late; too long, it gets it wrong</h2>
+  <div class="cao-grille">
+    <div>
+      <div class="outils">
+        <label>MPC horizon <input type="range" id="hz-curseur" min="0" max="4" step="1" value="1"> <output id="hz-val">0.8 s</output></label>
+        <button type="button" id="hz-jouer">Replay</button>
+      </div>
+      <div class="toile ratio-large"><canvas id="hz-vue" aria-label="Trajectories of the six episodes for the selected horizon, side view"></canvas></div>
+      <p class="sous-toile" id="hz-info"></p>
+    </div>
+    <div><div id="g-horizon"></div></div>
+  </div>
+  <figure style="margin-top:.6rem"><figcaption><strong>Same MPC, same battery V, only the horizon length changes.</strong> Left: six recorded flights replayed in side view (horizontal distance to the target, altitude); right: success rate over 1,000 episodes with its Wilson interval. At 0.4 s the MPC is myopic; beyond 1.6 s, its model (no fuselage aerodynamics) and the unstable mode make the prediction ill-conditioned.<span class="source">Sources: the MPC on battery V at each horizon (1,000 episodes per horizon); recorded simulator traces for the six replayed flights.</span></figcaption></figure>
+</section>
+
+<section id="cardan" class="large">
+  <h2>The learned policy tolerates a gimbal four times slower; at 5 m/s of wind, 7 out of 10 starts fail</h2>
+  <div class="outils">
+    <label>Max gimbal speed <input type="range" id="gr-v" min="0" max="3" step="1" value="3"> <output id="gr-v-val"></output></label>
+    <label>Mean wind <input type="range" id="gr-w" min="0" max="3" step="1" value="1"> <output id="gr-w-val"></output></label>
+    <button type="button" id="gr-jouer">Replay</button>
+  </div>
+  <div class="toile ratio-large" id="gr-toile"><canvas id="gr-vue" aria-label="Three starts, three controllers, for the selected cell"></canvas></div>
+  <p class="sous-toile" id="gr-info"></p>
+  <div style="margin-top:14px" id="g-grille"></div>
+  <figure style="margin-top:.4rem"><figcaption><strong>Precomputed grid: the gimbal servos are slowed down and the wind is increased in the simulator; the controllers keep their nominal model.</strong> Ten starts from V per cell and three controllers (MPC, learned policy, LQR): the map counts the successful starts out of 10; the view replays the first three. Click a cell to replay it.<span class="source">Recorded simulator traces of the precomputed grid (modified simulator setup: servo speed, mean wind, turbulence = 0.15 × wind).</span></figcaption></figure>
+</section>
+
+<section id="calcul" class="large">
+  <h2>At equal onboard compute, no MPC beats the learned policy</h2>
+  <p style="max-width:var(--texte)">On the target processor (ESP32-S3, 50 MFLOP/s assumed, operations counted by XLA), a full MPC solve takes ≈ 318 ms while a decision is due every 40 ms; the policy costs 0.17 ms. The ESP32-S3 is the rocket's computer (no Raspberry Pi on board); on the pendulum bench, the control law ran on a Raspberry Pi Zero 2 W. The MPC was therefore replayed delayed by its own compute time.</p>
+  <div class="outils">
+    <label>MPC compute latency <input type="range" id="lat-curseur" min="0" max="4" step="1" value="4"> <output id="lat-val"></output></label>
+    <button type="button" data-lb="V" aria-pressed="true">Battery V</button>
+    <button type="button" data-lb="U-modele" aria-pressed="false">U-model</button>
+  </div>
+  <div class="panneau"><div id="g-latence"></div></div>
+  <figure><figcaption><strong>Delayed by its 318 ms, the full MPC drops to 81.9% (latency-compensated); the reduced MPC that fits in 40 ms reaches 91.2%, the policy 92.3% (p = 0.13).</strong> Latency-compensated: the MPC predicts the state at the instant its command will be applied. Onboard times are estimated, not measured on the board (an ESP32-S3 benchmark is provided in the repository).<span class="source">Source: compute-budget study, 1,000 paired episodes per battery.</span></figcaption></figure>
+</section>
+
+<section id="pourquoi" class="large">
+  <h2>Why not 100%: a landing almost always exists; what is missing is mostly information</h2>
+  <p style="max-width:var(--texte)">For each of the 7,000 episodes, a hindsight bound is sought: either a successful landing exists (an oracle that knows the exact state, parameters and disturbances, then an exact-model MPPI) or impossibility is proven (maximum vertical braking is not enough). Each MPC failure is then attributed by giving it back the information it was missing.</p>
+  <div class="panneau"><div id="g-borne"></div></div>
+  <div class="legende" id="leg-borne"></div>
+  <h3>Four failures replayed</h3>
+  <div class="outils" id="echecs-choix"></div>
+  <div class="toile ratio-large"><canvas id="echecs-scene" aria-label="3D replay of a failure and its counterfactual"></canvas><span class="etiquette" id="echecs-info"></span></div>
+  <p id="echecs-texte" style="max-width:var(--texte);margin-top:12px"></p>
+  <figure><figcaption><strong>Without a rangefinder, the MPC goes from 9% to 95% when given the true state; upcoming gusts cost 45 points on U-wind; physics rules out only 4.3% of U-states.</strong> In green, the same MPC with the true state (no estimator), on the same episode.<span class="source">Sources: hindsight bound and oracle runs over the 7,000 episodes, reruns with restored information); recorded simulator traces for the four replayed failures.</span></figcaption></figure>
+  <h3 id="info-titre">With the laser rangefinder actually purchased, U-sensors goes from 8 to 57% for the policy</h3>
+  <div class="panneau"><div id="g-information"></div></div>
+  <figure><figcaption><strong>The sensor matters more than the controller.</strong> The MTF-01 rangefinder (8 m range, noise max(4 cm, 2%), more conservative than the 2 cm standard deviation of the sensor table) is given back to the controllers on the same episodes. Light bars: without rangefinder; dark: with. Policies: mean ± standard deviation over 3 seeds; significant gain for every controller (paired McNemar, p &lt; 10<sup>−123</sup>).<span class="source">Source: 1,000 paired episodes of U-sensors with and without the rangefinder.</span></figcaption></figure>
+</section>
+
+<section id="etage" class="large">
+  <h2 id="etage-titre">Same method at the scale of a 4 t stage: the broadened policy holds where the published baseline fails</h2>
+  <p style="max-width:var(--texte)">CALLISTO-class reusable stage (planar model, 40–100 kN thrust, 15°/s gimbal, after Lee &amp; Lee 2023 and Carradori 2024). The minimum thrust exceeds the weight: no hover is possible, the engine must be lit at the right moment and brake all the way to the ground.</p>
+  <div class="outils">
+    <div id="et-cas"></div>
+    <button type="button" id="et-jouer">Replay</button>
+  </div>
+  <div class="toile ratio-large"><canvas id="et-vue" aria-label="Side view of the stage landing, four controllers"></canvas></div>
+  <p class="sous-toile" id="et-info"></p>
+  <div class="legende" id="et-legende"></div>
+  <div class="panneau" style="margin-top:16px"><div id="g-etage"></div></div>
+  <figure><figcaption><strong>The published baseline (convex guidance at 2 Hz + PD) succeeds on 97.5% of the seen set with the least propellant, but 0% as soon as thrust falls 5% short; the broadened policy (DAgger, privileged teacher) goes from 6.6 to 78.5% on the combined unseen set.</strong> Top: four controllers replayed on the same case; bottom: success rate over 1,000 episodes per battery, background: share of episodes proven feasible.<span class="source">Sources: reusable stage, 1,000 episodes per battery; recorded simulator traces for the replayed case.</span></figcaption></figure>
+</section>
+
+<section id="banc" class="large">
+  <h2>From the simulator to the real vehicle: every actuator has its formula, its measured values and their deviation</h2>
+  <h3>The test bench: a thrust-vectored inverted pendulum, built before the rocket</h3>
+  <p>The bench is an inverted pendulum: an arm pivoting on an encoder, carrying at its tip a head that a servo can tilt. The head spins the same EMAX ECO II 2207 motor and the same Gemfan 51466 propeller as the rocket, with an electronic speed controller of the same family, and its servo is a Feetech of the same family and firmware as the gimbal servos. The pendulum was designed, machined and wired for this project; its acquisition and actuator loop runs on an ESP32-S3 at 100 Hz, as on the rocket, and the control law itself is computed on a Raspberry Pi Zero 2 W connected over USB.</p>
+  <p>It served three purposes. First, to <b>measure</b> what no datasheet gives: the propeller's thrust and torque against rotational speed (strain-gauge thrust stand, 39 steps), the motor's time constant and delay (41 steps), the servo's response to random commands (delay, maximum speed, acceleration limit) and the propeller's effective pitch. Second, to <b>validate the modeling approach</b>: the pendulum's equations were written the same way as the rocket's (frames, projections, angular momentum about the pivot, identified actuators), then confronted with free drops and closed-loop logs the model had never seen. Third, to <b>fly real control laws</b>: a model predictive controller and a learned policy swung the pendulum up and held it on the bench, with the same actuator delays as those assumed for the rocket (the law ran on the Raspberry Pi, not on the ESP32-S3).</p>
+  <p>Sixteen constants of the rocket simulator come directly from these measurements; the others come from the CAD, from the datasheets of the purchased components or from the literature, with an uncertainty range drawn at every episode. The raw measurements (steps, encoder logs) are published with the code, and an automated test re-derives the constants from them. What the bench cannot measure — the coaxial rotor, the airframe aerodynamics, the 6S battery — is flagged below. The bench's own code — firmware, identification scripts, pendulum model, model predictive control and learned policy — is in the <a href="https://github.com/MaxFR56/fusee-rl/tree/main/pendule">pendulum folder of the repository</a>.</p>
+  <div class="cao-grille">
+    <div>
+      <div class="toile ratio-cao" id="cao-pendule"><canvas aria-label="Navigable 3D model of the pendulum bench"></canvas>
+        <span class="etiquette sombre" id="cao-pendule-info">Pendulum bench (FreeCAD CAD); click a part to name it.</span></div>
+      <div class="outils" style="margin-top:12px">
+        <label>Real log <select id="pend-journal"></select></label>
+        <button type="button" id="pend-jouer">Replay the log</button>
+        <label>Exploded view <input type="range" id="cao-pendule-eclate" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <div id="g-pendule-journal"></div>
+    </div>
+    <div class="pieces" id="cao-pendule-pieces" aria-label="Bench parts"></div>
+  </div>
+
+  <h3>What the measurements gave back, compared with what the simulator uses</h3>
+  <div class="code-couleurs" aria-label="Color code of the section">
+    <span><i class="pt-mesure"></i>measured on the bench</span>
+    <span><i class="tr-modele"></i>simulator model</span>
+    <span><mark class="ident">1.56</mark> value identified from these measurements</span>
+    <span><span class="src banc">bench</span><span class="src cao">CAD</span><span class="src fiche">datasheet</span><span class="src litt">literature</span><span class="src calcul">derived</span><span class="src estim">estimate</span> origin of each value</span>
+  </div>
+  <div class="tab"><table class="recalcul" id="tab-recalcul"><thead><tr><th>Constant</th><th class="n">Simulator</th><th class="n">Re-derived from the raw data</th><th class="n">Deviation</th><th>Data</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Green: deviation ≤ 10%; ocher: 10 to 20%; red: beyond. Deviations of the delays are in milliseconds. The two largest are intentional: the simulator keeps τ<sub>m</sub> = 30 ms and a 10 ms motor delay, which are more conservative, because the pendulum (real thrust, ESP32 loop included) gives 39 ms and 10 ms.</p>
+
+  <article class="sous-modele" id="sm-helice">
+    <div class="sm-texte">
+      <h3>Propeller: thrust follows the square of the rotational speed, to within 4.5%</h3>
+      <p class="notations">For propeller <span class="m">i \in \{\mathrm{h}, \mathrm{b}\}</span> (upper, lower): <span class="m">\Omega_i</span> its rotational speed (rad/s), <span class="m">T_i</span> its thrust (N), <span class="m">k_T</span> the thrust coefficient (N·s²/rad²). On the bench, a single isolated propeller:</p>
+      <div class="formule">\begin{aligned} T_i &= k_T\,\Omega_i^{2} \\ k_T &= \id{ 1.557\cdot 10^{-6} }\ \mathrm{N\,s^2\,rad^{-2}} \end{aligned}</div>
+      <p class="notations">In the simulator, with <span class="m">\kappa_i</span> the coaxial factor of propeller <span class="m">i</span>, <span class="m">K_{\mathrm{obs}}</span> the blockage factor and <span class="m">f_{\mathrm{in},i}</span> the inflow factor (coaxial rotor, below):</p>
+      <div class="formule">\begin{aligned} T_i &= k_T\,\kappa_i\,K_{\mathrm{obs}}\,\Omega_i^{2}\,f_{\mathrm{in},i} \\ k_T &= 1.57\cdot 10^{-6}\ \mathrm{N\,s^2\,rad^{-2}} \end{aligned}</div>
+      <p class="sm-source">39 steps of 3 s, DShot staircase 0 → 100% on 28 October 2026, calibrated 5 kg load cell (19 points, residuals ≤ 3.5 g), rotational speed from the electronic speed controller (ESC) telemetry. <span class="src banc">bench</span></p>
+    </div>
+    <figure class="sm-graphe"><div id="g-poussee"></div><figcaption>Dots: measured steps. Line: identified <span class="m">k_T\,\Omega^2</span>.<span class="source">thrust-stand steps of 28 October 2026</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-regime">
+    <div class="sm-texte">
+      <h3>Motor at steady state: a four-constant electrical model predicts the rotational speed to within 8%</h3>
+      <p class="notations"><span class="m">u_i \in [0, 1]</span> throttle command of motor <span class="m">i</span>; <span class="m">d(u_i)</span> duty cycle applied by the ESC, zero below the threshold <span class="m">u_s</span>; <span class="m">V_b</span> battery voltage (V); <span class="m">I_i</span> motor current (A); <span class="m">R</span> resistance of motor, ESC and wires (Ω); <span class="m">K_t</span> torque constant (N·m/A); <span class="m">Q_0</span> loss torque (N·m); <span class="m">k_Q</span> propeller torque coefficient (N·m·s²/rad²).</p>
+      <div class="formule">\begin{aligned} d(u_i) &= d_0 + d_1\,u_i \\ d(u_i)\,V_b &= R\,I_i + K_t\,\Omega_i \\ K_t\,I_i &= Q_0 + k_Q\,\Omega_i^{2} \end{aligned}</div>
+      <p class="notations">The steady-state rotational speed <span class="m">\Omega_{\mathrm{ss},i}</span> is the positive root of the resulting quadratic equation:</p>
+      <div class="formule">\frac{R\,k_Q}{K_t}\,\Omega_{\mathrm{ss},i}^{2} + K_t\,\Omega_{\mathrm{ss},i} + \frac{R\,Q_0}{K_t} - d(u_i)\,V_b = 0</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">d_0,\ d_1</span></td><td>0.037; 0.905</td><td>213 PWM steps of 21 October 2026</td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">R</span></td><td>0.11 Ω (range 0.08–0.13)</td><td>59 mΩ of the motor + ESC and wires, via τ<sub>m</sub></td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">K_t</span></td><td>5.026·10⁻³ N·m/A</td><td>1/KV, KV = 1,900 rpm/V</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td><span class="m">Q_0</span></td><td>0.010 N·m; re-derived <mark class="ident">0.0097</mark></td><td>staircase of 28 October 2026, power-supply current</td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">k_Q</span></td><td>1.62·10⁻⁸; re-derived <mark class="ident">1.66·10⁻⁸</mark></td><td>same, <span class="m">K_t I = Q_0 + k_Q \Omega^2</span></td><td><span class="src banc">bench</span></td></tr>
+      </tbody></table>
+    </div>
+    <figure class="sm-graphe"><div id="g-regime"></div><div id="g-couple" style="margin-top:10px"></div><figcaption>Top: steady-state rotational speed measured at 12.0 V (dots; dips: power supply at its current limit) and root of the equation opposite with the simulator constants (line). Bottom: measured torque <span class="m">K_t I_{\mathrm{supply}}/u</span> and <span class="m">Q_0 + k_Q \Omega^2</span>.<span class="source">thrust-stand steps of 28 October 2026; steady-state motor model of the simulator</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-dynamique">
+    <div class="sm-texte">
+      <h3>Motor dynamics: a delayed first-order response; the simulator keeps τ<sub>m</sub> = 30 ms</h3>
+      <p class="notations"><span class="m">\tau_m</span> motor time constant (s); <span class="m">t_m</span> delay between the command and the rotational speed (s):</p>
+      <div class="formule">\dot\Omega_i(t) = \frac{\Omega_{\mathrm{ss}}\big(u_i(t - t_m),\, V_b(t)\big) - \Omega_i(t)}{\tau_m}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">\tau_m</span></td><td>30 ms (range 20–45); median of 41 step responses <mark class="ident">25.9 ms</mark></td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">t_m</span></td><td>10 ms (range 5–20); median <mark class="ident">4.6 ms</mark></td><td><span class="src banc">bench</span></td></tr>
+      </tbody></table>
+      <p class="sm-source">Fit of <span class="m">\Omega(t) = \Omega_1 + (\Omega_0 - \Omega_1)\,e^{-(t - t_0 - t_m)/\tau_m}</span> on the rotational-speed telemetry (without the load-cell filter), 41 step responses between nonzero throttle levels on 29 October 2026. Large steps are slower (τ<sub>m</sub> from 34 to 44 ms).</p>
+    </div>
+    <figure class="sm-graphe"><div id="g-echelon"></div><div id="g-taus" style="margin-top:10px"></div><figcaption>Top: one step from 30 to 45%, measured rotational speed (dots) and fitted delayed first-order response (line). Bottom: τ<sub>m</sub> of the 41 step responses, simulator value in blue.<span class="source">throttle step responses of 29 October 2026</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-coax">
+    <div class="sm-texte">
+      <h3>Coaxial rotor and airflow: not measured on the bench, hence wide ranges</h3>
+      <p class="notations"><span class="m">s_{\mathrm{h}} = -1,\ s_{\mathrm{b}} = +1</span> rotation directions of the propellers; <span class="m">\kappa_{Q,i}</span> coaxial torque factor; <span class="m">Q_i</span> air torque on propeller <span class="m">i</span> (N·m); <span class="m">\mathbf a</span> unit vector of the motor-block axis; <span class="m">\mathbf M_{\mathrm{roll}}</span> roll torque transmitted to the body:</p>
+      <div class="formule">\begin{aligned} Q_i &= k_Q\,\kappa_{Q,i}\,\Omega_i^{2} \\ \mathbf M_{\mathrm{roll}} &= -\big(s_{\mathrm{h}}\,Q_{\mathrm{h}} + s_{\mathrm{b}}\,Q_{\mathrm{b}}\big)\,\mathbf a \end{aligned}</div>
+      <p class="notations"><span class="m">v_{\mathrm{in}}</span> air velocity along <span class="m">\mathbf a</span> at the pivot, positive in climb (m/s); <span class="m">k_p</span> effective propeller pitch (m/rad); <span class="m">\rho</span> air density; <span class="m">A</span> disk area; <span class="m">v_h</span> induced velocity in hover; <span class="m">v_i(v_{\mathrm{in}})</span> Leishman's induced velocity in descent:</p>
+      <div class="formule">\begin{aligned} f_{\mathrm{in},i} &= 1 - \frac{\Delta\lambda}{k_p\,\Omega_i} \\ \Delta\lambda &= \begin{cases} v_{\mathrm{in}} & \text{if } v_{\mathrm{in}} \ge 0 \\ v_{\mathrm{in}} + v_i(v_{\mathrm{in}}) - v_h & \text{if } v_{\mathrm{in}} < 0 \end{cases} \\ v_h &= \sqrt{\frac{T_{\mathrm{h}} + T_{\mathrm{b}}}{2\,\rho\,A}} \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">\kappa_{\mathrm{h}},\ \kappa_{\mathrm{b}}</span></td><td>0.98; 0.747 (range 0.65–0.85)</td><td>Coleman 1997; Froude momentum theory</td><td><span class="src litt">literature</span><span class="src calcul">derived</span></td></tr>
+        <tr><td><span class="m">\kappa_{Q,\mathrm{b}}</span></td><td>0.95 (range 0.85–1.05)</td><td>Froude 0.91 + swirl recovery</td><td><span class="src estim">estimate</span></td></tr>
+        <tr><td><span class="m">K_{\mathrm{obs}}</span></td><td>0.96 (range 0.92–1.00)</td><td>bench cage: −1 to −3.6%</td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">k_p</span></td><td>0.0195 m/rad</td><td>effective pitch 123 mm/rev (nominal 118)</td><td><span class="src banc">pendulum</span></td></tr>
+        <tr><td>thrust noise</td><td>±25% in the core of the vortex ring state, correlated over 0.15 s</td><td>Leishman; Johnson 2005</td><td><span class="src litt">literature</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sm-graphe sm-note"><p>The bench carried only one propeller. The coaxial factors come from the literature and from a momentum calculation; they are drawn within their range at every episode, and the U-model test battery shifts them together. In fast axial descent, thrust drops and becomes noisy: the descents of the problem (6 to 30 m/s) fall within this range.</p></div>
+  </article>
+
+  <article class="sous-modele" id="sm-servo">
+    <div class="sm-texte">
+      <h3>Gimbal servo: the simulator's form tracks the measurement to within 0.29°</h3>
+      <p class="notations">Identification on the pendulum: <span class="m">\varphi</span> servo shaft angle (rad), <span class="m">\varphi_c</span> its setpoint, <span class="m">t_d</span> delay from the setpoint to the read position, <span class="m">\omega_s</span> natural frequency and <span class="m">\zeta</span> damping ratio of the inner loop, <span class="m">A</span> maximum acceleration, <span class="m">v_{\max}</span> maximum speed:</p>
+      <div class="formule">\ddot\varphi = \mathrm{sat}_{A}\!\Big(\omega_s^{2}\,\big(\varphi_c(t - t_d) - \varphi\big) - 2\,\zeta\,\omega_s\,\dot\varphi\Big), \qquad |\dot\varphi| \le v_{\max}</div>
+      <p class="notations">Simulator, for each gimbal axis: <span class="m">\delta</span> angle (rad), <span class="m">\delta_c</span> setpoint, <span class="m">t_s</span> bus delay, <span class="m">\tau_s</span> equivalent first-order time constant, <span class="m">k_v</span> velocity gain, <span class="m">\dot\delta_{\max}</span> and <span class="m">\ddot\delta_{\max}</span> bounds:</p>
+      <div class="formule">\begin{aligned} \dot\delta_d &= \mathrm{sat}_{\dot\delta_{\max}}\!\Big(\frac{\delta_c(t - t_s) - \delta}{\tau_s}\Big) \\ \ddot\delta &= \mathrm{sat}_{\ddot\delta_{\max}}\!\big(k_v\,(\dot\delta_d - \dot\delta)\big) \\ |\delta_c| &\le 15^\circ, \qquad |\delta| \le 19^\circ\ (\text{mechanical stop}) \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">t_s</span></td><td>15 ms; identified <mark class="ident">17.0 ms</mark> from the command to the head</td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">\tau_s</span></td><td>20 ms; identified <span class="m">2\zeta/\omega_s</span> = <mark class="ident">18.1 ms</mark> (ζ = <mark class="ident">1.92</mark>)</td><td><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">\dot\delta_{\max}</span></td><td>364°/s at the gimbal; identified shaft speed <mark class="ident">8.9 rad/s</mark> under load</td><td><span class="src fiche">datasheet</span><span class="src banc">bench</span></td></tr>
+        <tr><td><span class="m">\ddot\delta_{\max},\ k_v</span></td><td>1,500 rad/s²; 200 s⁻¹</td><td><span class="src estim">estimate</span></td></tr>
+        <tr><td>quantization, backlash</td><td>0.06°; backlash of 0.34°, hence a misalignment drawn within ± half of it at every episode</td><td><span class="src fiche">datasheet</span><span class="src estim">estimate</span></td></tr>
+      </tbody></table>
+    </div>
+    <figure class="sm-graphe"><div id="g-servo"></div><figcaption>Six seconds of the random-command test of 14 November 2026 (194 setpoints, motor running): setpoint, read position, identified model and simulator form, with its constants brought back to the shaft through the linkage rod (ratio 0.682). The full identified model (delayed, saturated second order, fitted on 20 to 45 s of test) follows the measurement to 0.38° rms: that is the poster's figure; the deviation in the heading is that of the simulator's simplified form on the excerpt shown.<span class="source">random-command servo test of 14 November 2026</span></figcaption></figure>
+  </article>
+
+  <article class="sous-modele" id="sm-batterie">
+    <div class="sm-texte">
+      <h3>Battery: voltage drops with current, so the maximum thrust decreases during the flight</h3>
+      <p class="notations"><span class="m">\mathrm{SoC}</span> state of charge (0 to 1); <span class="m">\mathrm{OCV}(\mathrm{SoC})</span> open-circuit voltage of one cell (lookup table); <span class="m">n_c</span> number of cells; <span class="m">R_{\mathrm{int}}</span> internal resistance; <span class="m">I_b</span> battery current; <span class="m">I_{\mathrm{av}}</span> avionics current; <span class="m">C</span> capacity (A·h):</p>
+      <div class="formule">\begin{aligned} V_b &= n_c\,\mathrm{OCV}(\mathrm{SoC}) - R_{\mathrm{int}}\,I_b \\ I_b &= \frac{\sum_{i} \big(R\,I_i^{2} + K_t\,\Omega_i\,I_i\big)}{V_b} + I_{\mathrm{av}} \\ \frac{\mathrm{d}\,\mathrm{SoC}}{\mathrm{d}t} &= -\frac{I_b}{3600\,C} \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">n_c,\ C</span></td><td>6; 1.3 A·h (Tattu R-Line 1300 6S)</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td><span class="m">R_{\mathrm{int}}</span></td><td>39 mΩ (range 25–65)</td><td><span class="src estim">estimate</span></td></tr>
+        <tr><td><span class="m">I_{\mathrm{av}}</span></td><td>0.6 A</td><td><span class="src estim">estimate</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sm-graphe sm-note"><p>Not measured: the rocket's battery has not flown yet. Computed consequence: thrust-to-weight ratio of 2.31 with a full battery, 1.98 at half charge, 1.87 with a low battery; the initial state of charge is drawn between 0.6 and 1.</p></div>
+  </article>
+
+  <article class="sous-modele" id="sm-capteurs">
+    <div class="sm-texte">
+      <h3>Sensors: every measurement is noisy, biased and delayed like that of the purchased component</h3>
+      <p class="notations">For channel <span class="m">k</span>: <span class="m">h_k</span> the measured quantity, <span class="m">t_k</span> its delay, <span class="m">b_k</span> a bias drawn at the start of the episode, <span class="m">n_k</span> a Gaussian noise of standard deviation <span class="m">\sigma_k</span>:</p>
+      <div class="formule">z_k(t) = h_k\big(x(t - t_k)\big) + b_k + n_k(t), \qquad n_k \sim \mathcal N(0, \sigma_k^{2})</div>
+      <div class="tab"><table class="valeurs capteurs"><thead><tr><th>Sensor</th><th>Standard deviation σ<sub>k</sub></th><th>Bias, delay, rate</th><th></th></tr></thead><tbody>
+        <tr><td>Gyroscope ICM-42688-P</td><td>0.004 rad/s</td><td>bias 0.005 rad/s; 100 Hz</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td>Accelerometer</td><td>0.05 m/s²</td><td>bias 0.1 m/s²</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td>BNO085 attitude</td><td>0.5°</td><td>internal fusion</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td>Barometer BMP390</td><td>0.05 m</td><td>drift 0.5 m; 20 ms</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td>GPS u-blox M10</td><td>0.5 m horizontal, 1.0 m vertical, 0.05 m/s</td><td>100 ms; 100 ms between two measurements</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td>Laser rangefinder MTF-01</td><td>0.02 m</td><td>range 8 m, tilt &lt; 30°</td><td><span class="src fiche">datasheet</span></td></tr>
+        <tr><td>Optical flow MTF-01</td><td>0.05 m/s</td><td>20 ms</td><td><span class="src estim">estimate</span></td></tr>
+        <tr><td>Gimbal encoders</td><td>0.06°</td><td>quantization</td><td><span class="src fiche">datasheet</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="sm-graphe sm-note"><p>A single extended Kalman filter, ported as is into the firmware, receives these measurements for all methods. Removing the rangefinder (U-sensors test battery) costs more than changing the controller: see "Why not 100%".</p></div>
+  </article>
+
+  <article class="sous-modele" id="sm-aero">
+    <div class="sm-texte">
+      <h3>Aerodynamics: stable in climb, unstable in descent</h3>
+      <p class="notations"><span class="m">\mathbf v_{\perp,k}</span> air velocity perpendicular to the axis at the center of strip <span class="m">k</span>, rotation included; <span class="m">D_k L_k</span> lateral area of the strip; <span class="m">C_{d,\perp}</span> crossflow drag coefficient; <span class="m">A_{\mathrm{ref}}</span> reference area; <span class="m">C_{N\alpha,j}</span> lift slope of component <span class="m">j</span> (nose, transition, base) located at <span class="m">z_j</span>; <span class="m">c_{\mathrm{ram}}</span> ingested-air coefficient; <span class="m">\mathbf v_r</span> air velocity at point <span class="m">z_{\mathrm{ram}}</span>; <span class="m">T</span> total thrust; <span class="m">m</span> mass; <span class="m">g</span> gravity:</p>
+      <div class="formule">\begin{aligned} \mathbf F_k &= -\tfrac{1}{2}\,\rho\,C_{d,\perp}\,D_k L_k\,\|\mathbf v_{\perp,k}\|\,\mathbf v_{\perp,k} \qquad (k = 1, \dots, 24) \\ \mathbf F_j &= -\tfrac{1}{2}\,\rho\,A_{\mathrm{ref}}\,C_{N\alpha,j}\,\|\mathbf v\|\,\mathbf v_{\perp}(z_j) \\ \mathbf F_{\mathrm{ram}} &= -c_{\mathrm{ram}}\,\sqrt{T\,m\,g}\,\big(\mathbf v_r - (\mathbf v_r \cdot \mathbf a)\,\mathbf a\big) \end{aligned}</div>
+      <table class="valeurs"><tbody>
+        <tr><td><span class="m">C_{d,\perp}</span></td><td>1.0 (range 0.7–1.2)</td><td>cylinder in crossflow, Re ≈ 10⁵</td><td><span class="src litt">literature</span></td></tr>
+        <tr><td>axial drag</td><td>0.9 in climb, 1.1 in descent</td><td>Hoerner, ch. 3 and 13</td><td><span class="src estim">estimate</span></td></tr>
+        <tr><td><span class="m">C_{N\alpha}</span> of the fins</td><td>1.04 rad⁻¹</td><td>Barrowman, static margin +0.27 caliber in climb, −4.36 in descent</td><td><span class="src litt">literature</span></td></tr>
+        <tr><td><span class="m">c_{\mathrm{ram}},\ z_{\mathrm{ram}}</span></td><td>0.025 s/m; 0.05 m (range 0.00–0.10)</td><td>air mass flow ∝ √T</td><td><span class="src calcul">derived</span><span class="src estim">estimate</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sm-graphe sm-note"><p>The ingested-air drag, applied below the center of mass, couples translation and attitude: the hover linearization has a pair of real poles at +1.97 s<sup>−1</sup>. The controller stabilizes it without difficulty, but no method can afford to let go of the gimbal.</p></div>
+  </article>
+
+  <h3>Bench videos</h3>
+  <p>Two takes of the real pendulum: they show the bench and its motion, not a rocket flight. The clips have no sound.</p>
+  <div class="videos" id="videos">
+    <figure>
+      <video controls preload="none" playsinline poster="media/pendule-essai.jpg" aria-labelledby="video-pendule-essai">
+        <source src="media/pendule-essai.mp4" type="video/mp4">
+        <a href="media/pendule-essai.mp4">Download the test video</a>
+      </video>
+      <figcaption id="video-pendule-essai"><b>The pendulum in motion.</b> The arm tilts, then returns toward vertical during a bench test.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="none" playsinline poster="media/pendule-tete.jpg" aria-labelledby="video-pendule-tete">
+        <source src="media/pendule-tete.mp4" type="video/mp4">
+        <a href="media/pendule-tete.mp4">Download the tilting-head video</a>
+      </video>
+      <figcaption id="video-pendule-tete"><b>Close-up of the tilting head.</b> The propeller and its cage tilt relative to the pendulum arm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="realite" class="large">
+  <h2>Does the model match reality? On never-seen (held-out) drops, the period is predicted to within 2.8%</h2>
+  <p style="max-width:var(--texte)">The rocket has not flown yet: a measured flight cannot be compared with a simulated one yet. What can be compared are its actuators and the bench pendulum, which carries the same motor, the same propeller and a servo running the same firmware. Two realities must be distinguished:</p>
+  <dl class="deux-realites">
+    <dt>Measured reality</dt><dd>physical sensors (load cell, ESC telemetry, encoders) recorded what the real hardware does; the same inputs are replayed in the model and the two are compared.</dd>
+    <dt>Numerical reality</dt><dd>the simulator is checked against the physics it claims to solve (free fall, energy conservation, poles): this proves that it integrates its equations correctly, not that its equations are correct.</dd>
+  </dl>
+  <div class="code-couleurs" aria-label="Color code of the section">
+    <span><i class="pt-mesure"></i>measured on the bench</span>
+    <span><i class="tr-modele"></i>simulated (identified model, measured inputs)</span>
+  </div>
+
+  <h3>Free drops of the arm: the period and damping of tests the model has never seen</h3>
+  <p style="max-width:var(--texte)">On 14 November 2026, with the motor off and the head held in line with the arm, the pendulum arm was released 21 times from angles of 11° to 141° (three series: small, medium, large). The arm model (gravity, viscous, dry (Coulomb) and aerodynamic friction) is fitted on two series, then predicts the third, which it has never seen: each oscillation starts from the first measured extreme and runs on its own until it stops.</p>
+  <p class="notations" style="max-width:var(--texte)"><span class="m">\alpha</span> angle from the hanging position, <span class="m">\omega_0</span> natural angular frequency, <span class="m">\beta</span>, <span class="m">\gamma</span>, <span class="m">\kappa_a</span> viscous, dry (Coulomb) and aerodynamic friction divided by the inertia, <span class="m">\varepsilon</span> = 0.005 rad/s:</p>
+  <div class="formule" style="max-width:var(--texte)">\begin{aligned} \ddot\alpha &= -\omega_0^{2}\sin(\alpha - \alpha_{\mathrm{eq}}) - \beta\,\dot\alpha - \gamma\tanh(\dot\alpha/\varepsilon) - \kappa_a\,\dot\alpha\lvert\dot\alpha\rvert \\ \omega_0^{2} &= \id{ 23.11 }\ \mathrm{s^{-2}}\ \text{(fitted on the three series)} \end{aligned}</div>
+  <div class="trois-graphes">
+    <figure class="sm-graphe"><div id="g-lacher-petit"></div></figure>
+    <figure class="sm-graphe"><div id="g-lacher-moyen"></div></figure>
+    <figure class="sm-graphe"><div id="g-lacher-grand"></div></figure>
+  </div>
+  <div class="tab"><table class="recalcul" id="tab-lachers"><thead><tr><th>Series</th><th class="n">Oscillations</th><th class="n">Release amplitude</th><th class="n">RMS error, fitted on all</th><th class="n">RMS error, never seen</th><th class="n">relative to amplitude</th><th class="n">Period deviation</th><th class="n">Amplitude deviation at 10 s</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Median errors per oscillation (cross-validation: fitted on the other two series). The RMS error in degrees grows with amplitude, but stays near 7 to 9% of the amplitude; a good part of it comes from a slight phase drift accumulated over 20 to 40 s of oscillation (period deviation of at most 2.8%), while the amplitude after 10 s stays correct to within a few percent. Data: encoder logs at 500 Hz, published with the code.</p>
+
+  <h3>Closed-loop test logs: the model predicts the arm to within 2.0° at 0.5 s, versus 33° for an extrapolation</h3>
+  <p style="max-width:var(--texte)">On tests that the identification did not use (the model predictive control run of 15 November that swings the pendulum up, the learned policy run of the evening of 14 November), the model starts from the measured state, is driven by the head angle and throttle actually sent, and the identified model alone predicts the arm angle. Only the starts where the arm moves by more than 2° over the horizon are kept. Naive baseline: carry the measured velocity forward.</p>
+  <figure class="large"><div class="panneau"><div id="g-prediction"></div></div>
+    <figcaption><strong>Six seconds of the model predictive control log (swing-up and passage through the top): the measurement (dots) and a 1 s prediction launched every 0.5 s from the measured state (lines).</strong> Near the unstable upright position, small errors in the initial state grow quickly: the 1 s prediction degrades there, as expected for an unstable system, which is why the control is recomputed in a loop. The predictions that all land on the same side also reveal a systematic bias of the 14 November model, which the subsequent pendulum identification attributed to the head lever arm and the pivot friction.<span class="source">closed-loop log of the model predictive control run and validation results, published with the code</span></figcaption></figure>
+  <div class="tab"><table class="recalcul" id="tab-predictions"><thead><tr><th>Log</th><th class="n">Horizon</th><th class="n">Starts kept</th><th class="n">Arm moves by</th><th class="n">Model median error</th><th class="n">90th percentile</th><th class="n">Naive extrapolation</th><th class="n">Model better</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>All measured-versus-simulated comparisons</h3>
+  <div class="tab"><table class="recalcul" id="tab-bilan"><thead><tr><th>Quantity</th><th>Measured (bench)</th><th>Simulated</th><th class="n">Deviation</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+  <h3>Numerical reality: the simulator does solve its own equations</h3>
+  <div class="tab"><table class="recalcul" id="tab-numerique"><thead><tr><th>Check</th><th class="n">Result</th><th>Test</th></tr></thead><tbody></tbody></table></div>
+  <p class="discret note-ecart">Not yet validated against a measurement: the coaxial rotor (the bench had a single propeller), the fuselage aerodynamics, the 6S battery in flight and the complete flight of the rocket. These terms are drawn from wide ranges, and the U-model battery shifts them together.</p>
+</section>
+
+<section id="demonstrateur">
+  <h2>The demonstrator carries the policy as is; it has not flown yet</h2>
+  <p>The flight firmware (ESP32-S3, PlatformIO) ports the Kalman estimator line by line and embeds the 28-48-48-3 network exported to C from the training run, copied unchanged. On 34 simulator episodes replayed through the firmware loop (39,879 steps at 100 Hz), the maximum deviation between the firmware's commands and Python's is 8.3·10<sup>−6</sup> (threshold 10<sup>−4</sup>). Nothing is flashed yet: the hardware was ordered in November.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Function</th><th>Component</th></tr></thead>
+    <tbody>
+      <tr><td>propulsion</td><td>2 coaxial counter-rotating EMAX ECO II 2207 1900KV motors, Gemfan 51466 propellers, T-Motor F55A PRO II electronic speed controller</td></tr>
+      <tr><td>gimbal</td><td>2 axes, 2 Feetech STS3032 serial-bus servos, pushrods</td></tr>
+      <tr><td>power</td><td>6S 1300 mAh LiPo</td></tr>
+      <tr><td>computing</td><td>ESP32-S3 (100 Hz control loop, microSD log of 442 bytes per step)</td></tr>
+      <tr><td>sensors</td><td>BNO085 and ICM-42688-P inertial measurement units, BMP390 barometer, u-blox M10 GPS, MicoAir MTF-01 optical flow and rangefinder</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="verification">
+  <h2>Every number can be checked: tests, published results reproduced, paired episodes</h2>
+  <ul>
+    <li><strong>75 tests</strong> (<code>make tests</code>; 45 fast ones: <code>pytest -m "not lent"</code>): free fall, equilibrium, energy, poles, estimator, MPC, learning, bench data, latency, stage (Tsiolkovsky, bounds).</li>
+    <li><strong>Published results reproduced</strong>: Açıkmeşe &amp; Ploen 2007 (propellant: 399.5 kg published, 398.9 kg here); Lee &amp; Lee 2023 (247.4 kg, 247.0 kg here in 3 DOF); the DR/DV controller of Gaudet et al. 2020 over 10,000 episodes (279 ± 14 kg published, 241 ± 15 kg here, the gap explained by an unpublished parameter).</li>
+    <li><strong>Paired episodes</strong>: 1,000 per battery and per method, test seed 20261203 + index, unseen test batteries frozen before training; 95% Wilson CI; exact McNemar on the pairs; 3 training seeds (92.1 ± 0.1% on V).</li>
+    <li><strong>Action-response simulator</strong> rather than logs: each method is run in the same simulator, whose parameters come from the CAD and the bench; U-model tests model mismatch.</li>
+    <li><strong>Traces on this page</strong>: replayed with the same controllers on the same episodes; 502 of the 504 (episode, method) pairs replayed have the same outcome as in the 1,000-episode campaigns (non-deterministic GPU reductions).</li>
+  </ul>
+  <details class="exigences" id="exigences"><summary>Course requirements (IFT6162 project page) and where to find them on this page</summary>
+    <div class="tab"><table class="recalcul">
+      <thead><tr><th>Requirement</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>A real system from the engineering literature, with a model or data and reference numbers; no Gym or MuJoCo toy</td><td><a href="#engin">The vehicle</a> (real CAD), <a href="#origines">Where the numbers come from</a>, <a href="#banc">Real test bench</a>, <a href="#realite">Measured versus simulated</a>, <a href="#etage">Reusable stage</a> (Lee &amp; Lee 2023, Carradori 2024), <a href="#verification">published results reproduced</a></td></tr>
+        <tr><td>Formulation: what the policy observes, what it changes and when, how the action changes the state and the information, objective over the horizon, constraints</td><td><a href="#probleme">The problem</a> (system diagram, state, observation, control and rate, disturbances, constraints, objective), <a href="#dynamique">The full dynamics</a></td></tr>
+        <tr><td>Why deciding step by step, without a horizon, would miss something</td><td><a href="#probleme">The problem</a>, <a href="#horizon">Horizon</a> (slider: the myopic MPC at 0.4 s)</td></tr>
+        <tr><td>Baseline: published controller, PID, rule or myopic policy, same observations and constraints; a posteriori bound</td><td><a href="#methode">The method</a>, <a href="#resultats">Results</a> (PID, LQR, ZEM/ZEV on every chart), <a href="#pourquoi">Why not 100%</a> (oracle that knows the future)</td></tr>
+        <tr><td>Learning does real work: it changes the decisions, evaluated on complete trajectories</td><td><a href="#vols">Replay a flight</a>, <a href="#resultats">Results</a>, <a href="#calcul">Onboard compute</a></td></tr>
+        <tr><td>Trust your numbers: units, edge cases, reproduced result; cost over the horizon and constraint violations on unseen conditions</td><td><a href="#verification">Verification</a>, <a href="#resultats">Results</a> ("Horizon cost J" and "Flights with a violation" buttons, unseen batteries)</td></tr>
+        <tr><td>Simulator justified for actions never taken in the logs, explicit assumptions</td><td><a href="#dynamique">The full dynamics</a> (assumptions), <a href="#realite">Does the model match reality?</a>, <a href="#limites">Limitations</a></td></tr>
+        <tr><td>One-page website with at least one interactive figure (disturbance, horizon or cost weight) on the real results; the baseline next to the method; how the numbers were checked</td><td><a href="#horizon">Horizon</a>, <a href="#cardan">Gimbal and wind</a>, <a href="#calcul">Compute latency</a>, <a href="#vols">Replay a flight</a>: recorded simulator traces; <a href="#verification">Verification</a></td></tr>
+        <tr><td>Published from the repository, linked by the poster's QR code</td><td><a href="#reproduire">Reproduce</a> (same address as the poster's QR code)</td></tr>
+        <tr><td>Code repository with a README and tests</td><td><a href="#reproduire">Reproduce</a>, <a href="#verification">75 tests</a></td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <h3 id="methode-travail">Working method</h3>
+  <p>The code of this repository was written with an AI assistant. The problem formulation, the modeling choices, the experimental protocol, the verification of the results and their interpretation are the author's, who answers for them line by line. The bench data come from real tests on this bench.</p>
+</section>
+
+<section id="limites">
+  <h2>Limitations</h2>
+  <ul>
+    <li>Everything is simulated: the MPC and the simulator share the same family of equations (nominal parameters in the MPC); U-model is the only model-mismatch test. The demonstrator has not flown yet.</li>
+    <li>Estimated onboard cost, not measured (FLOPs counted by XLA, assumed ESP32-S3 throughput). If the board is twice as slow, the reduced MPC drops to 30% on V.</li>
+    <li>31 simulator quantities come from a complementary set (sensors, wind, ground); the bench has an isolated propeller (not coaxial), at 12 V instead of 6S, and an ST3025 servo instead of the STS3032.</li>
+    <li>Seen/unseen hygiene: three documented deviations (MPC horizon changed after a look at the unseen batteries, touchdown impact detection, stage expert v2); both versions are reported.</li>
+    <li>Stage in a planar model, without detailed aerodynamics or fins. Non-deterministic GPU reductions: ±1 to 2 points from one rerun to the next.</li>
+  </ul>
+</section>
+
+<section id="reproduire">
+  <h2>Reproduce</h2>
+  <p>Public repository: <a href="https://github.com/MaxFR56/fusee-rl">https://github.com/MaxFR56/fusee-rl</a> — code (Python/JAX), tests, sourced parameters, raw bench data, per-episode results, poster and this page (README in English, summary in French; MIT and CC BY 4.0 licenses). The commands below run from there.</p>
+  <div class="commandes-make">
+    <code>make figures</code><span>figures, tables and data of this page from the raw results (CPU, ≈ 2 min)</span>
+    <code>make tout</code><span>recompute everything from scratch: campaigns, training runs, evaluation (≈ 6–8 h on an RTX 5090)</span>
+    <code>make tests</code><span>75 tests (≈ 8 min on GPU; <code>make tests-rapides</code>: CPU, ≈ 2 min)</span>
+    <code>make site</code><span>data of this page only; <code>make tester-site</code>: end-to-end test in Chromium</span>
+    <code>make traces-site</code><span>3D traces replayed for this page (same controllers and same episodes, GPU, ≈ 50 min)</span>
+  </div>
+  <div class="qr"><img src="qr.png" alt="QR code to https://maxfr56.github.io/fusee-rl/" width="132" height="132"><span>Same address as the poster's QR code:<br><a href="https://maxfr56.github.io/fusee-rl/">https://maxfr56.github.io/fusee-rl/</a></span></div>
+  <footer>IFT6162 course project, Mila / Université de Montréal, fall 2026. Static page, no tracker and no external request. three.js and KaTeX (MIT license), Archivo and Source Serif 4 fonts (SIL Open Font License), "Studio Small 09" lighting from Poly Haven (CC0), all bundled.</footer>
+</section>
+
+</main>
+
+<script src="vendor/three.min.js"></script>
+<script src="donnees/index.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/traductions.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/cas.js"></script>
+<script src="js/scene3d.js"></script>
+<script src="js/cao.js"></script>
+<script src="js/graphes.js"></script>
+<script src="js/vue2d.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/corps_libre.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

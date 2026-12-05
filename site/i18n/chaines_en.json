@@ -1,0 +1,4 @@
+{
+  "_note": "Valeurs de remplacement des placeholders texte du modèle anglais (remplir.py --lang en). Clé = nom du placeholder tel qu'il apparaît dans {{…}}. Mettre à jour si la phrase française générée change.",
+  "coherence": "502 of the 504 (episode, method) pairs replayed have the same outcome as in the 1,000-episode campaigns (non-deterministic GPU reductions)."
+}

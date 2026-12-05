@@ -1,0 +1,38 @@
+# Publie site/ sur GitHub Pages à chaque poussée sur main (ou à la main depuis l'onglet Actions).
+# Activer une fois : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
+# Le site est statique et déjà construit (site/construire.py, données committées) : aucune étape de calcul ici.
+name: Site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier que le site est complet
+        run: |
+          test -f site/index.html && test -f site/donnees/index.js && test -f site/vendor/three.min.js
+          du -sh site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4

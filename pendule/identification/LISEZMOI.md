@@ -1,0 +1,8 @@
+# Scripts d'acquisition et d'identification
+
+- `codeur/` — `codeur_direct.py` : lecture du codeur par l'ESP32 et tracé ; `angle_pendule.py` : angle du bras en direct, exécuté sur le Pi à travers SSH (hôtes à renseigner en tête de fichier).
+- `servo/` — `servo.py` (lien série avec `campagne_servo`), `run_bench.py`, `run_campagne.py`, `run_grande_campagne.py` (campagne complète : échelons, sinus, chirp, aléatoire, avec surveillance de la température et de l'alimentation), `test_st3025.py`, `servo_calage.json` (zéro et bornes du servo).
+- `poussee/` — banc de poussée : `moteur.py` (acquisition : paliers, escaliers, échelons, télémétrie, alimentation), `analyse_moteur.py` / `analyse_rpm.py` / `_rpm_paliers.py` (poussée et couple vs régime : k_T, k_Q, Q₀), `analyse_echelons_rpm.py` (τ et retard sur le régime), `analyse_dynamique_io.py`, `analyse_validation_prbs.py`, `analyse_cage.py` (effet de la cage), `analyse_regen.py` (surtension de freinage), `analyse_etalonnage.py` + `etalonnage_jauge.md` (jauge), `fit_rapport_cyclique.py` (rapport cyclique du contrôleur), `campagne_hacheur.py` / `capture_hacheur.py` (hacheur de freinage), `valider_modele_physique.py` / `valider_prod.py` (validation du modèle du moteur), `fig_*.py` (figures).
+- `riden/` — alimentation de laboratoire RD6012W pilotée par le PC (`rd_serveur.py` + `rd`) : tension, courant, protection, suivi CSV.
+
+Les données brutes publiées sont dans `../../donnees/` ; les scripts lisent les journaux d'origine (`resultats/`, `banc/essais/donnees/`) et écrivent dans `sorties/` : la racine du projet d'origine se règle par la variable `PENDULE_RL`.

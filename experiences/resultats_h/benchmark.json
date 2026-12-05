@@ -1,0 +1,96 @@
+{
+ "note": "Modèle plan, toucher à 0,1 m (|v_z| ≈ 0,7-1,2 m/s), départ vertical supposé, 200 tirages de bruit de mesure.",
+ "boucle_ouverte_convexe_sans_trainee": {
+  "ergols": 247.43116347452178,
+  "tf": 11.25
+ },
+ "resultats": {
+  "borne convexe 3 DDL (boucle ouverte, sans traînée ni attitude)": {
+   "succes": "—",
+   "ergols": "247.4",
+   "duree": "11.25"
+  },
+  "expert_v1": {
+   "succes": "193 / 200",
+   "ergols": "316.3 ± 13.0",
+   "duree": "17.73 ± 0.98",
+   "toucher": "|x| 0.83 m, v_z -1.15 m/s, |v_x| 0.27 m/s, |θ| 1.07°, |ω| 0.58 °/s",
+   "classes_echec": {
+    "trop_dur": 0.005,
+    "incline_ou_rotation": 0.03
+   }
+  },
+  "expert_v2": {
+   "succes": "193 / 200",
+   "ergols": "316.3 ± 13.0",
+   "duree": "17.73 ± 0.98",
+   "toucher": "|x| 0.83 m, v_z -1.15 m/s, |v_x| 0.27 m/s, |θ| 1.07°, |ω| 0.58 °/s",
+   "classes_echec": {
+    "trop_dur": 0.005,
+    "incline_ou_rotation": 0.03
+   }
+  },
+  "expert_v3": {
+   "succes": "200 / 200",
+   "ergols": "335.0 ± 8.7",
+   "duree": "19.14 ± 0.66",
+   "toucher": "|x| 0.08 m, v_z -1.03 m/s, |v_x| 0.04 m/s, |θ| 0.11°, |ω| 0.13 °/s",
+   "classes_echec": {}
+  },
+  "convexe": {
+   "succes": "0 / 200",
+   "ergols": "293.1 ± 0.4",
+   "duree": "16.00 ± 0.02",
+   "toucher": "|x| 2.48 m, v_z -1.16 m/s, |v_x| 2.74 m/s, |θ| 4.40°, |ω| 0.26 °/s",
+   "classes_echec": {
+    "trop_dur": 1.0
+   }
+  },
+  "cascade_vu": {
+   "succes": "200 / 200",
+   "ergols": "344.7 ± 0.5",
+   "duree": "19.79 ± 0.03",
+   "toucher": "|x| 1.76 m, v_z -1.10 m/s, |v_x| 0.47 m/s, |θ| 0.24°, |ω| 0.72 °/s",
+   "classes_echec": {}
+  },
+  "cascade_E": {
+   "succes": "200 / 200",
+   "ergols": "309.1 ± 0.5",
+   "duree": "17.19 ± 0.03",
+   "toucher": "|x| 0.35 m, v_z -1.17 m/s, |v_x| 0.22 m/s, |θ| 0.85°, |ω| 0.29 °/s",
+   "classes_echec": {}
+  },
+  "amortie_E": {
+   "succes": "191 / 200",
+   "ergols": "296.1 ± 0.5",
+   "duree": "16.20 ± 0.03",
+   "toucher": "|x| 0.50 m, v_z -1.12 m/s, |v_x| 1.43 m/s, |θ| 1.26°, |ω| 2.51 °/s",
+   "classes_echec": {
+    "trop_dur": 0.045
+   }
+  },
+  "amortie_elargie_nominal_v3": {
+   "succes": "200 / 200",
+   "ergols": "329.1 ± 0.4",
+   "duree": "18.70 ± 0.02",
+   "toucher": "|x| 0.06 m, v_z -0.99 m/s, |v_x| 0.04 m/s, |θ| 0.09°, |ω| 0.12 °/s",
+   "classes_echec": {}
+  },
+  "amortie_elargie_privilegie_v3": {
+   "succes": "200 / 200",
+   "ergols": "326.3 ± 0.4",
+   "duree": "18.49 ± 0.03",
+   "toucher": "|x| 0.06 m, v_z -1.00 m/s, |v_x| 0.07 m/s, |θ| 0.09°, |ω| 0.18 °/s",
+   "classes_echec": {}
+  },
+  "expert v2 privilégié (sans bruit)": {
+   "succes": "0 / 200",
+   "ergols": "293.9 ± 0.0",
+   "duree": "16.05 ± 0.00",
+   "toucher": "|x| 1.07 m, v_z -1.16 m/s, |v_x| 0.18 m/s, |θ| 3.16°, |ω| 0.94 °/s",
+   "classes_echec": {
+    "incline_ou_rotation": 1.0
+   }
+  }
+ }
+}

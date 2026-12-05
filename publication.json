@@ -1,0 +1,6 @@
+{
+ "_mode_d_emploi": "Adresse du site (GitHub Pages, servi depuis site/) et du dépôt, utilisée par site/construire.py pour les liens et le code QR. La variable d'environnement FUSEE_COMPTE_GITHUB remplace compte_github ; url_site non vide remplace l'adresse GitHub Pages par défaut (https://<compte>.github.io/<depot>/).",
+ "compte_github": "MaxFR56",
+ "depot": "fusee-rl",
+ "url_site": "https://maxfr56.github.io/fusee-rl/"
+}

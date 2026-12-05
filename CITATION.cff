@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+title: "fusee-rl: landing a thrust-vectored rocket with slow actuators — MPC versus amortized policies (JAX)"
+abstract: >-
+  Course project for IFT6162 (reinforcement learning and optimal control, Université de Montréal / Mila, fall 2026).
+  6-DoF JAX simulator of an electric thrust-vectored rocket with real parameters, baselines (PID, LQR, ZEM/ZEV),
+  nonlinear MPC (iLQR), amortized policy (DAgger), PPO, a-posteriori feasibility bound, and a planar model of a
+  CALLISTO-class reusable stage. 1,000 paired episodes per test battery.
+type: software
+repository-code: "https://github.com/MaxFR56/fusee-rl"
+url: "https://maxfr56.github.io/fusee-rl/"
+authors:
+  - given-names: Maxime
+    family-names: Fromentin
+    affiliation: "Université de Montréal / Mila"
+date-released: "2026-12-03"
+version: "0.1.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - model predictive control
+  - imitation learning
+  - DAgger
+  - reinforcement learning
+  - thrust vector control
+  - powered descent
+  - JAX

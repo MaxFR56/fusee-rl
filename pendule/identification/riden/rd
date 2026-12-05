@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Commander la RD6012W depuis le terminal (passe par rd_serveur.py, qui doit tourner).
+
+  rd etat                  tension, courant, puissance, protections
+  rd tension 12            régler la tension (refus au-dessus de 13 V sans --force)
+  rd courant 1.5           régler la limite de courant
+  rd ovp 13 | rd ocp 3     protections
+  rd on | rd off           sortie
+  rd suivi 30 [f.csv]      relever V, I, P pendant 30 s (CSV si fichier donné)
+"""
+import json
+import socket
+import sys
+import time
+
+
+def envoyer(c):
+    with socket.create_connection(('127.0.0.1', 8081), timeout=5) as s:
+        s.sendall((json.dumps(c) + '\n').encode())
+        rep = b''
+        while not rep.endswith(b'\n'):
+            d = s.recv(4096)
+            if not d:
+                break
+            rep += d
+    r = json.loads(rep)
+    if not r['ok']:
+        sys.exit('ERREUR : ' + r['erreur'])
+    return r['res']
+
+
+def afficher(e):
+    print(f"sortie {'ON ' if e['sortie'] else 'OFF'} | {e['mode']} | {e['V']:.2f} V  {e['I']:.3f} A  {e['P']:.2f} W"
+          f" | réglé {e['V_reglee']:.2f} V / {e['I_reglee']:.3f} A | OVP {e['OVP']:.2f} V OCP {e['OCP']:.3f} A"
+          f" | protection : {e['protection']} | entrée {e['V_entree']:.1f} V | {e['temp_C']} °C")
+
+
+def main(a):
+    force = '--force' in a
+    a = [x for x in a if x != '--force']
+    if not a or a[0] in ('-h', '--help'):
+        print(__doc__)
+        return
+    c = a[0]
+    if c == 'suivi':
+        duree = float(a[1]) if len(a) > 1 else 10
+        f = open(a[2], 'w') if len(a) > 2 else None
+        if f:
+            f.write('t,V,I,P,sortie,mode\n')
+        t0 = time.time()
+        while time.time() - t0 < duree:
+            e = envoyer({'cmd': 'etat'})
+            t = time.time() - t0
+            print(f"{t:6.1f} s  {e['V']:.2f} V  {e['I']:.3f} A  {e['P']:.2f} W  {e['mode']}")
+            if f:
+                f.write(f"{t:.3f},{e['V']},{e['I']},{e['P']},{int(e['sortie'])},{e['mode']}\n")
+        if f:
+            f.close()
+        return
+    if c == 'ping':
+        print(envoyer({'cmd': 'ping'}))
+        return
+    msg = {'cmd': c, 'force': force}
+    if c in ('tension', 'courant', 'ovp', 'ocp'):
+        msg['val'] = a[1]
+    afficher(envoyer(msg))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

@@ -1,0 +1,231 @@
+{
+ "moteur_helice_isole": {
+  "kT": 1.57e-06,
+  "kQ": 1.62e-08,
+  "Q0": 0.01,
+  "Kt": 0.005025945571323011,
+  "R": 0.11,
+  "d0": 0.037,
+  "d1": 0.905,
+  "u_seuil": 0.04,
+  "Jr_eff": 8.6e-06,
+  "kp": 0.0195,
+  "R_helice": 0.0647,
+  "R_moyeu": 0.008
+ },
+ "A_disque_m2": 0.012949927661435948,
+ "verif_fiche_EMAX": {
+  "modele_plein_gaz": {
+   "22.2 V": {
+    "T_g": 1779,
+    "I_bat_A": 35.6,
+    "rpm": 31832
+   },
+   "24.0 V": {
+    "T_g": 2029,
+    "I_bat_A": 40.4,
+    "rpm": 34000
+   },
+   "25.2 V": {
+    "T_g": 2202,
+    "I_bat_A": 43.6,
+    "rpm": 35419
+   }
+  },
+  "fiche": "2020 g, 40,6 A, 1023 W (6S, 5x4,6)",
+  "conclusion": "à 24-25 V le modèle du banc (12 V) extrapolé donne 1,9-2,1 kg et 40-45 A : cohérent avec la fiche à ±7 %"
+ },
+ "coaxial": {
+  "x_v_sur_kpOmega": 0.36074348909163534,
+  "kappa_T_haut": 0.98,
+  "kappa_T_bas": 0.7474795576358553,
+  "kappa_Q_haut": 1.0,
+  "kappa_Q_bas_froude": 0.9107205414080433,
+  "kappa_Q_bas": 0.95,
+  "K_obstruction": 0.96,
+  "h_sur_D": 0.7650695517774344,
+  "incertitudes": {
+   "kappa_T_bas": [
+    0.65,
+    0.85
+   ],
+   "kappa_T_haut": [
+    0.93,
+    1.0
+   ],
+   "kappa_Q_bas": [
+    0.85,
+    1.05
+   ],
+   "K_obstruction": [
+    0.92,
+    1.0
+   ]
+  },
+  "litterature": "Harrington 1951 (NACA TN-2318), Coleman 1997 (NASA TP-3675), Leishman & Ananthan 2008 (J. AHS 53(4)) : hélice basse 0,7-0,85 de la poussée isolée à régime égal, pertes totales 15-20 % vs 2 rotors isolés ; petits rotors coaxiaux (Bohorquez 2007, Brazinskas 2016, Simões 2015) : même ordre ; ici modèle de tranche Froude + avance du pendule -> κ_bas = 0.75 ; à mesurer au banc coaxial"
+ },
+ "batterie": {
+  "n_cell": 6,
+  "C_Ah": 1.3,
+  "R_cell": 0.0055,
+  "R_fils": 0.006,
+  "masse_kg": 0.2,
+  "R_pack": 0.039,
+  "SoC": [
+   0.0,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "OCV_element_V": [
+   3.3,
+   3.5,
+   3.6,
+   3.68,
+   3.73,
+   3.77,
+   3.81,
+   3.86,
+   3.92,
+   4.0,
+   4.08,
+   4.2
+  ],
+  "modele": "V_bus = OCV(SoC) − R_pack · I_total ; dSoC/dt = −I_total/(3600 C) ; (option : branche RC τ ≈ 10-30 s pour la remontée)",
+  "incertitudes": {
+   "R_pack_ohm": [
+    0.025,
+    0.065
+   ],
+   "C_Ah_utile": [
+    1.1,
+    1.3
+   ]
+  },
+  "source": "fiche Tattu (200 g, 130C) ; R : 4-8 mΩ/élément relevés (neuf) + connectique ; OCV : courbe LiPo typique"
+ },
+ "points_de_fonctionnement": {
+  "masse_kg": 1.29297,
+  "points": {
+   "pleine (SoC 100 %)": {
+    "OCV_V": 25.2,
+    "V_bus_vol_stationnaire_V": 24.46,
+    "u_haut": 0.541,
+    "u_bas": 0.554,
+    "rpm_haut": 20837,
+    "rpm_bas": 21379,
+    "T_haut_N": 7.03,
+    "T_bas_N": 5.65,
+    "I_batterie_A": 19.1,
+    "P_elec_W": 466,
+    "V_bus_plein_gaz_V": 22.37,
+    "I_plein_gaz_A": 72.7,
+    "T_max_N": 29.3,
+    "T_max_sur_poids": 2.31,
+    "tau_regime_CAO_ms": 16.0,
+    "tau_regime_Jeff_ms": 28.6
+   },
+   "nominale (SoC 50 %)": {
+    "OCV_V": 22.86,
+    "V_bus_vol_stationnaire_V": 22.04,
+    "u_haut": 0.605,
+    "u_bas": 0.619,
+    "rpm_haut": 20837,
+    "rpm_bas": 21379,
+    "T_haut_N": 7.03,
+    "T_bas_N": 5.65,
+    "I_batterie_A": 21.1,
+    "P_elec_W": 465,
+    "V_bus_plein_gaz_V": 20.41,
+    "I_plein_gaz_A": 62.8,
+    "T_max_N": 25.07,
+    "T_max_sur_poids": 1.98,
+    "tau_regime_CAO_ms": 16.0,
+    "tau_regime_Jeff_ms": 28.6
+   },
+   "basse (SoC 20 %)": {
+    "OCV_V": 22.08,
+    "V_bus_vol_stationnaire_V": 21.23,
+    "u_haut": 0.629,
+    "u_bas": 0.644,
+    "rpm_haut": 20837,
+    "rpm_bas": 21379,
+    "T_haut_N": 7.03,
+    "T_bas_N": 5.65,
+    "I_batterie_A": 21.9,
+    "P_elec_W": 464,
+    "V_bus_plein_gaz_V": 19.75,
+    "I_plein_gaz_A": 59.6,
+    "T_max_N": 23.7,
+    "T_max_sur_poids": 1.87,
+    "tau_regime_CAO_ms": 16.0,
+    "tau_regime_Jeff_ms": 28.6
+   }
+  }
+ },
+ "autonomie_vol_stationnaire_s": 177,
+ "lacet": {
+  "Q_aero_un_rotor_vol_Nm": 0.0771,
+  "couple_lacet_pour_pm10pct_regime_Nm": 0.0309,
+  "dN_d_epsilon_Nm": 0.3085,
+  "note": "N_z = Q_bas − Q_haut (+ J_r dΩ_bas/dt − J_r dΩ_haut/dt, réaction) ; ε = ΔΩ/Ω antisymétrique ; poussée change au 2e ordre si κ égaux. Rapport de trim Ω_bas/Ω_haut = sqrt(κ_Q,haut/κ_Q,bas) = 1.026"
+ },
+ "ecoulement_axial": {
+  "montee_ou_vent_entrant": "T = T_ss · max(0, 1 − V_in/(k_p Ω)), V_in = vitesse de l'air entrant par l'admission (le long de +z_corps vers −z), k_p = 0,0195 m/rad (validé au pendule jusqu'à ~3 m/s ; au-delà extrapolé)",
+  "v_h_m_s": 20.0,
+  "v_h_note": "vitesse induite idéale du système coaxial (disque unique A, poussée = poids) : charge du disque 979 N/m² (très élevée)",
+  "descente": "ÉTAT D'ANNEAU TOURBILLONNAIRE (VRS) pour une descente axiale de ~0,3 à ~1,5 v_h, soit 6 à 30 m/s : poussée moyenne incertaine et fluctuante (±20-30 %), perte d'efficacité de commande ; au-delà de ~2 v_h, frein à hélice (windmill brake). Modèle conseillé : vitesse induite empirique de Leishman (Principles of Helicopter Aerodynamics, 2e éd., éq. 2.135 : v_i/v_h = κ + k1 x + k2 x² + k3 x³ + k4 x⁴, x = V_c/v_h ∈ [−2, 0], κ = 1,15, k1..k4 = −1,125, −1,372, −1,718, −0,655) + bruit de poussée multiplicatif (Johnson 2005, NASA TP-2005-213477). Une vitesse latérale > ~0,3 v_h souffle le tourbillon.",
+  "leishman_k": [
+   1.15,
+   -1.125,
+   -1.372,
+   -1.718,
+   -0.655
+  ]
+ },
+ "trainee_quantite_mouvement": {
+  "mdot_vol_kg_s": 0.317,
+  "modele": "F_perp = −k_md · v_perp,air (corps), k_md ≈ ṁ = ρ A v_i ∝ sqrt(T) ; appliquée près du plan des hélices / admission (z ≈ 0..0,10 m)",
+  "k_md_vol_N_s_m": 0.317,
+  "plage": [
+   0.159,
+   0.381
+  ],
+  "source": "quantité de mouvement (ram drag), cf. Martin & Salaün 2010 (ICRA) « rotor drag » ; ordre de grandeur, à identifier"
+ },
+ "dynamique": {
+  "modele": "ODE physique ci-dessus avec J_r_eff, ou 1er ordre T ← (T_cmd − T)/τ_m après retard t_d",
+  "tau_m_s": 0.03,
+  "tau_m_plage_s": [
+   0.02,
+   0.045
+  ],
+  "t_d_s": 0.01,
+  "t_d_plage_s": [
+   0.005,
+   0.02
+  ],
+  "montee_plus_lente_que_descente": true,
+  "source": "banc 29/10 (τ 17-53 ms selon la transition, t_d 9-72 ms jauge filtrée ; régime : retard 2-5 ms, τ 20-30 ms) ; pendule 14/11 (τ_m 39 ms + t_d 10 ms, 12 V) ; à 6S Ω plus grand -> τ un peu plus court (2 k_Q Ω)",
+  "freinage_actif": "ESC BLHeli_32 avec freinage (damped light) : descente de régime active ; énergie renvoyée sur la batterie"
+ },
+ "saturations": {
+  "u": [
+   0.0,
+   1.0
+  ],
+  "u_ralenti_vol": 0.05,
+  "I_moteur_crete_A": 45,
+  "I_ESC_continu_A_par_voie": 65,
+  "rpm_max_estime": 31832,
+  "source": "fiches EMAX (45 A crête 6S), Holybro Tekko32 (65 A)"
+ }
+}

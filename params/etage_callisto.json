@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "version": "E-2026-11-22",
+  "description": "étage réutilisable de classe CALLISTO, modèle plan",
+  "sources": [
+   "Lee & Lee 2023, Proc. IMechE G 237(8), doi:10.1177/09544100221138350",
+   "Carradori 2024, MSc TU Delft, uuid:bf2a598c-9694-40cd-8dec-03b73d539b54",
+   "docs/litterature.md §1bis"
+  ]
+ },
+ "parametres": {
+  "m_ref0": {
+   "valeur": 4000.0,
+   "unite": "kg",
+   "source": "masse initiale, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "m_ref1": {
+   "valeur": 3753.0,
+   "unite": "kg",
+   "source": "masse à l'arrivée du cas benchmark (4000 − 247 kg), calcul de docs/litterature.md §1bis"
+  },
+  "m_sec": {
+   "valeur": 2750.0,
+   "unite": "kg",
+   "source": "masse sèche, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "T_min": {
+   "valeur": 40000.0,
+   "unite": "N",
+   "source": "poussée minimale, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "T_max": {
+   "valeur": 100000.0,
+   "unite": "N",
+   "source": "poussée maximale, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "isp": {
+   "valeur": 282.0,
+   "unite": "s",
+   "source": "impulsion spécifique, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "g0": {
+   "valeur": 9.807,
+   "unite": "m/s2",
+   "source": "constante de l'Isp"
+  },
+  "g": {
+   "valeur": 9.81,
+   "unite": "m/s2",
+   "source": "gravité (Terre plate)"
+  },
+  "delta_max": {
+   "valeur": 0.17453292519943295,
+   "unite": "rad",
+   "source": "débattement du cardan ±10°, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "delta_vit": {
+   "valeur": 0.2617993877991494,
+   "unite": "rad/s",
+   "source": "vitesse max du cardan 15 °/s, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023"
+  },
+  "tau_delta": {
+   "valeur": 0.05,
+   "unite": "s",
+   "source": "HYPOTHÈSE : constante de temps de l'asservissement du cardan (non publiée), la vitesse max domine"
+  },
+  "tau_T": {
+   "valeur": 0.15,
+   "unite": "s",
+   "source": "HYPOTHÈSE : constante de temps de la poussée (non publiée chez Carradori ; ordre de grandeur des moteurs à ergols liquides réglables)"
+  },
+  "l0": {
+   "valeur": 4.3,
+   "unite": "m",
+   "source": "bras pivot -> CdG à 4000 kg, calcul de docs/litterature.md §1bis (Carradori éq. 3.38-3.41, réservoirs pleins)"
+  },
+  "l1": {
+   "valeur": 4.01,
+   "unite": "m",
+   "source": "bras pivot -> CdG à 3753 kg, calcul de docs/litterature.md §1bis"
+  },
+  "J0": {
+   "valeur": 58900.0,
+   "unite": "kg.m2",
+   "source": "inertie latérale à 4000 kg, calcul de docs/litterature.md §1bis"
+  },
+  "J1": {
+   "valeur": 51800.0,
+   "unite": "kg.m2",
+   "source": "inertie latérale à 3753 kg, calcul de docs/litterature.md §1bis"
+  },
+  "rho": {
+   "valeur": 1.225,
+   "unite": "kg/m3",
+   "source": "masse volumique de l'air au sol (atmosphère standard ; variation avec l'altitude négligée sur 2,5 km : −22 %)"
+  },
+  "CdA_ax": {
+   "valeur": 1.41,
+   "unite": "m2",
+   "source": "HYPOTHÈSE : Cd 0,8 x section (diamètre 1,5 m, Carradori 2024 (MSc TU Delft) tab. 2.1, repris de Lee & Lee 2023)"
+  },
+  "CdA_lat": {
+   "valeur": 11.25,
+   "unite": "m2",
+   "source": "HYPOTHÈSE : Cd 0,5 x surface latérale 15 m x 1,5 m"
+  }
+ }
+}

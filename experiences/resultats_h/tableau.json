@@ -1,0 +1,2215 @@
+{
+ "succes": {
+  "vu__expert_v1": [
+   96.0,
+   94.59900625744302,
+   97.04891907260907
+  ],
+  "vu__expert_v2": [
+   97.39999999999999,
+   96.21759154980226,
+   98.21961846420791
+  ],
+  "vu__expert_v3": [
+   99.6,
+   98.97602795701941,
+   99.84434370321067
+  ],
+  "vu__convexe": [
+   97.5,
+   96.33544581334903,
+   98.30099882094389
+  ],
+  "vu__cascade_vu": [
+   99.3,
+   98.5621503073051,
+   99.6605174920768
+  ],
+  "vu__cascade_E": [
+   99.6,
+   98.97602795701941,
+   99.84434370321067
+  ],
+  "vu__amortie_E": [
+   97.39999999999999,
+   96.21759154980226,
+   98.21961846420791
+  ],
+  "vu__amortie_elargie_nominal": [
+   98.5,
+   97.53988052083976,
+   99.08891031628036
+  ],
+  "vu__amortie_elargie_privilegie": [
+   99.1,
+   98.2983992177176,
+   99.52579934109885
+  ],
+  "vu__amortie_elargie_nominal_v3": [
+   99.0,
+   98.1690334694608,
+   99.45593046907295
+  ],
+  "vu__amortie_elargie_privilegie_v3": [
+   98.6,
+   97.66377520234698,
+   99.16425025505588
+  ],
+  "U-cardan__expert_v1": [
+   94.3,
+   92.68626022720123,
+   95.57467655804457
+  ],
+  "U-cardan__expert_v2": [
+   95.1,
+   93.58089847812472,
+   96.27391526938285
+  ],
+  "U-cardan__expert_v3": [
+   99.8,
+   99.27370411104123,
+   99.94513678975429
+  ],
+  "U-cardan__convexe": [
+   97.3,
+   96.10010105865643,
+   98.13787433507103
+  ],
+  "U-cardan__cascade_vu": [
+   30.7,
+   27.919525562966257,
+   33.62819272246843
+  ],
+  "U-cardan__cascade_E": [
+   80.80000000000001,
+   78.24270733559523,
+   83.12155571148313
+  ],
+  "U-cardan__amortie_E": [
+   97.1,
+   95.8661377168108,
+   97.97336843635122
+  ],
+  "U-cardan__amortie_elargie_nominal": [
+   98.4,
+   97.41677180358003,
+   99.01278441325736
+  ],
+  "U-cardan__amortie_elargie_privilegie": [
+   99.1,
+   98.2983992177176,
+   99.52579934109885
+  ],
+  "U-cardan__amortie_elargie_nominal_v3": [
+   99.0,
+   98.1690334694608,
+   99.45593046907295
+  ],
+  "U-cardan__amortie_elargie_privilegie_v3": [
+   98.6,
+   97.66377520234698,
+   99.16425025505588
+  ],
+  "U-vent__expert_v1": [
+   78.8,
+   76.15893349217455,
+   81.22063714924937
+  ],
+  "U-vent__expert_v2": [
+   78.8,
+   76.15893349217455,
+   81.22063714924937
+  ],
+  "U-vent__expert_v3": [
+   99.7,
+   99.1216828210572,
+   99.89792345945557
+  ],
+  "U-vent__convexe": [
+   82.69999999999999,
+   80.2316058436354,
+   84.91811498881464
+  ],
+  "U-vent__cascade_vu": [
+   97.1,
+   95.8661377168108,
+   97.97336843635122
+  ],
+  "U-vent__cascade_E": [
+   97.1,
+   95.8661377168108,
+   97.97336843635122
+  ],
+  "U-vent__amortie_E": [
+   88.0,
+   85.83905000527203,
+   89.8701057021623
+  ],
+  "U-vent__amortie_elargie_nominal": [
+   81.6,
+   79.07896944900146,
+   83.87917056033865
+  ],
+  "U-vent__amortie_elargie_privilegie": [
+   93.4,
+   91.68903772338007,
+   94.77878747932127
+  ],
+  "U-vent__amortie_elargie_nominal_v3": [
+   98.5,
+   97.53988052083976,
+   99.08891031628036
+  ],
+  "U-vent__amortie_elargie_privilegie_v3": [
+   98.9,
+   98.04104032716243,
+   99.38468899108858
+  ],
+  "U-etats__expert_v1": [
+   41.099999999999994,
+   38.090167501917186,
+   44.17795129292056
+  ],
+  "U-etats__expert_v2": [
+   59.199999999999996,
+   56.124302879124365,
+   62.205282186886045
+  ],
+  "U-etats__expert_v3": [
+   96.5,
+   95.17130967996695,
+   97.47278875149873
+  ],
+  "U-etats__convexe": [
+   39.5,
+   36.515790674005466,
+   42.56457419630875
+  ],
+  "U-etats__cascade_vu": [
+   71.1,
+   68.21390163916011,
+   73.82460324049421
+  ],
+  "U-etats__cascade_E": [
+   95.1,
+   93.58089847812472,
+   96.27391526938285
+  ],
+  "U-etats__amortie_E": [
+   49.3,
+   46.209884225129734,
+   52.395473432891215
+  ],
+  "U-etats__amortie_elargie_nominal": [
+   64.4,
+   61.382336737848355,
+   67.3074485828636
+  ],
+  "U-etats__amortie_elargie_privilegie": [
+   64.5,
+   61.48381407568445,
+   67.40520586531024
+  ],
+  "U-etats__amortie_elargie_nominal_v3": [
+   92.80000000000001,
+   91.02878591617453,
+   94.24363156483045
+  ],
+  "U-etats__amortie_elargie_privilegie_v3": [
+   89.5,
+   87.44642376371891,
+   91.25125124795623
+  ],
+  "U-poussee__expert_v1": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__expert_v2": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__expert_v3": [
+   96.2,
+   94.82727912457905,
+   97.21911544603846
+  ],
+  "U-poussee__convexe": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__cascade_vu": [
+   100.0,
+   99.61731014136095,
+   100.0
+  ],
+  "U-poussee__cascade_E": [
+   100.0,
+   99.61731014136095,
+   100.0
+  ],
+  "U-poussee__amortie_E": [
+   30.9,
+   28.11363607125768,
+   33.83255145474245
+  ],
+  "U-poussee__amortie_elargie_nominal": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__amortie_elargie_privilegie": [
+   98.7,
+   97.78853478989853,
+   99.23872528778702
+  ],
+  "U-poussee__amortie_elargie_nominal_v3": [
+   80.10000000000001,
+   77.51230014375366,
+   82.45732056134564
+  ],
+  "U-poussee__amortie_elargie_privilegie_v3": [
+   100.0,
+   99.61731014136095,
+   100.0
+  ],
+  "U-modele__expert_v1": [
+   85.3,
+   82.97018143400393,
+   87.3596395257969
+  ],
+  "U-modele__expert_v2": [
+   87.4,
+   85.19900644290522,
+   89.31474154283279
+  ],
+  "U-modele__expert_v3": [
+   99.5,
+   98.83488743952387,
+   99.78624960042349
+  ],
+  "U-modele__convexe": [
+   96.0,
+   94.59900625744302,
+   97.04891907260907
+  ],
+  "U-modele__cascade_vu": [
+   96.39999999999999,
+   95.05640561361824,
+   97.3884581975647
+  ],
+  "U-modele__cascade_E": [
+   99.1,
+   98.2983992177176,
+   99.52579934109885
+  ],
+  "U-modele__amortie_E": [
+   91.3,
+   89.39131380174493,
+   92.89258437501923
+  ],
+  "U-modele__amortie_elargie_nominal": [
+   93.4,
+   91.68903772338007,
+   94.77878747932127
+  ],
+  "U-modele__amortie_elargie_privilegie": [
+   95.39999999999999,
+   93.91874888881304,
+   96.53376871954269
+  ],
+  "U-modele__amortie_elargie_nominal_v3": [
+   98.6,
+   97.66377520234698,
+   99.16425025505588
+  ],
+  "U-modele__amortie_elargie_privilegie_v3": [
+   98.0,
+   96.93097584861027,
+   98.70164188709624
+  ],
+  "U-tout__expert_v1": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-tout__expert_v2": [
+   0.1,
+   0.01765418290572713,
+   0.5642702960160471
+  ],
+  "U-tout__expert_v3": [
+   82.39999999999999,
+   79.91692067448056,
+   84.63509629712132
+  ],
+  "U-tout__convexe": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-tout__cascade_vu": [
+   65.9,
+   62.90598496719452,
+   68.77231965775826
+  ],
+  "U-tout__cascade_E": [
+   77.4,
+   74.70571078650103,
+   79.88457517096478
+  ],
+  "U-tout__amortie_E": [
+   6.6000000000000005,
+   5.221212520678748,
+   8.310962276619952
+  ],
+  "U-tout__amortie_elargie_nominal": [
+   5.6000000000000005,
+   4.337460969160231,
+   7.202367625311249
+  ],
+  "U-tout__amortie_elargie_privilegie": [
+   42.1,
+   39.07583833154082,
+   45.18462666612415
+  ],
+  "U-tout__amortie_elargie_nominal_v3": [
+   59.0,
+   55.92278714615878,
+   62.008328679286194
+  ],
+  "U-tout__amortie_elargie_privilegie_v3": [
+   78.5,
+   75.84716775357235,
+   80.9346990270034
+  ]
+ },
+ "faisabilite": {
+  "vu": {
+   "faisable": [
+    99.9,
+    99.43572970398398,
+    99.98234581709428
+   ],
+   "impossible": 0,
+   "indetermine": 1
+  },
+  "U-cardan": {
+   "faisable": [
+    99.9,
+    99.43572970398398,
+    99.98234581709428
+   ],
+   "impossible": 0,
+   "indetermine": 1
+  },
+  "U-vent": {
+   "faisable": [
+    99.7,
+    99.1216828210572,
+    99.89792345945557
+   ],
+   "impossible": 0,
+   "indetermine": 3
+  },
+  "U-etats": {
+   "faisable": [
+    98.0,
+    96.93097584861027,
+    98.70164188709624
+   ],
+   "impossible": 0,
+   "indetermine": 20
+  },
+  "U-poussee": {
+   "faisable": [
+    100.0,
+    99.61731014136095,
+    100.0
+   ],
+   "impossible": 0,
+   "indetermine": 0
+  },
+  "U-modele": {
+   "faisable": [
+    99.7,
+    99.1216828210572,
+    99.89792345945557
+   ],
+   "impossible": 0,
+   "indetermine": 3
+  },
+  "U-tout": {
+   "faisable": [
+    94.3,
+    92.68626022720123,
+    95.57467655804457
+   ],
+   "impossible": 0,
+   "indetermine": 57
+  }
+ },
+ "succes_parmi_faisables": {
+  "vu__expert_v1": [
+   96.09609609609609,
+   94.70779188858208,
+   97.1312383231682
+  ],
+  "vu__expert_v2": [
+   97.4974974974975,
+   96.33180378923879,
+   98.29929248758098
+  ],
+  "vu__expert_v3": [
+   99.5995995995996,
+   98.97500759031945,
+   99.84418778410458
+  ],
+  "vu__convexe": [
+   97.5975975975976,
+   96.4501596347466,
+   98.38036993243527
+  ],
+  "vu__cascade_vu": [
+   99.3993993993994,
+   98.69586777223552,
+   99.72446102146431
+  ],
+  "vu__cascade_E": [
+   99.69969969969969,
+   99.12080743552194,
+   99.89782122926418
+  ],
+  "vu__amortie_E": [
+   97.4974974974975,
+   96.33180378923879,
+   98.29929248758098
+  ],
+  "vu__amortie_elargie_nominal": [
+   98.5985985985986,
+   97.6614505870942,
+   99.16341188370875
+  ],
+  "vu__amortie_elargie_privilegie": [
+   99.1991991991992,
+   98.42778377682791,
+   99.59367843614768
+  ],
+  "vu__amortie_elargie_nominal_v3": [
+   99.09909909909909,
+   98.29670495936396,
+   99.52532396324952
+  ],
+  "vu__amortie_elargie_privilegie_v3": [
+   98.69869869869869,
+   97.78633404254039,
+   99.23796171862467
+  ],
+  "U-cardan__expert_v1": [
+   94.3943943943944,
+   92.79049222925364,
+   95.65817204634084
+  ],
+  "U-cardan__expert_v2": [
+   95.1951951951952,
+   93.68710420524444,
+   96.3570263932469
+  ],
+  "U-cardan__expert_v3": [
+   99.7997997997998,
+   99.27298010071236,
+   99.9450818544359
+  ],
+  "U-cardan__convexe": [
+   97.3973973973974,
+   96.2138327571767,
+   98.21783022928098
+  ],
+  "U-cardan__cascade_vu": [
+   30.73073073073073,
+   27.947996700821438,
+   33.66109490447295
+  ],
+  "U-cardan__cascade_E": [
+   80.88088088088088,
+   78.32584527223257,
+   83.19932480447744
+  ],
+  "U-cardan__amortie_E": [
+   97.1971971971972,
+   95.97896430566196,
+   98.05383210007149
+  ],
+  "U-cardan__amortie_elargie_nominal": [
+   98.49849849849849,
+   97.53743292070003,
+   99.08799625974083
+  ],
+  "U-cardan__amortie_elargie_privilegie": [
+   99.1991991991992,
+   98.42778377682791,
+   99.59367843614768
+  ],
+  "U-cardan__amortie_elargie_nominal_v3": [
+   99.09909909909909,
+   98.29670495936396,
+   99.52532396324952
+  ],
+  "U-cardan__amortie_elargie_privilegie_v3": [
+   98.69869869869869,
+   97.78633404254039,
+   99.23796171862467
+  ],
+  "U-vent__expert_v1": [
+   79.037111334002,
+   76.40137206059528,
+   81.44994027494315
+  ],
+  "U-vent__expert_v2": [
+   79.037111334002,
+   76.40137206059528,
+   81.44994027494315
+  ],
+  "U-vent__expert_v3": [
+   99.69909729187563,
+   99.11905141922702,
+   99.8976161533439
+  ],
+  "U-vent__convexe": [
+   82.94884653961886,
+   80.48894939009371,
+   85.15580398546541
+  ],
+  "U-vent__cascade_vu": [
+   97.39217652958877,
+   96.206292716413,
+   98.2142429607611
+  ],
+  "U-vent__cascade_E": [
+   97.39217652958877,
+   96.206292716413,
+   98.2142429607611
+  ],
+  "U-vent__amortie_E": [
+   88.26479438314945,
+   86.1185759386525,
+   90.11726397847325
+  ],
+  "U-vent__amortie_elargie_nominal": [
+   81.84553660982948,
+   79.33201996741677,
+   84.11458337121344
+  ],
+  "U-vent__amortie_elargie_privilegie": [
+   93.68104312938816,
+   91.99670602538579,
+   95.03005225484557
+  ],
+  "U-vent__amortie_elargie_nominal_v3": [
+   98.79638916750251,
+   97.90801247808088,
+   99.31016870063911
+  ],
+  "U-vent__amortie_elargie_privilegie_v3": [
+   99.19759277833501,
+   98.4246462074767,
+   99.59286225739929
+  ],
+  "U-etats__expert_v1": [
+   41.93877551020408,
+   38.886587946454085,
+   45.053916297318494
+  ],
+  "U-etats__expert_v2": [
+   60.40816326530612,
+   57.311317291301876,
+   63.42372786230823
+  ],
+  "U-etats__expert_v3": [
+   97.34693877551021,
+   96.14096902870911,
+   98.18315794457602
+  ],
+  "U-etats__convexe": [
+   40.30612244897959,
+   37.278645741935264,
+   43.40930239931025
+  ],
+  "U-etats__cascade_vu": [
+   72.55102040816327,
+   69.67302624728799,
+   75.25290491886723
+  ],
+  "U-etats__cascade_E": [
+   97.0408163265306,
+   95.78241946260012,
+   97.93185324146117
+  ],
+  "U-etats__amortie_E": [
+   50.30612244897959,
+   47.180608085775155,
+   53.42924618344868
+  ],
+  "U-etats__amortie_elargie_nominal": [
+   65.71428571428571,
+   62.686231326373196,
+   68.6196211604499
+  ],
+  "U-etats__amortie_elargie_privilegie": [
+   65.81632653061224,
+   62.78998352627876,
+   68.71915371695228
+  ],
+  "U-etats__amortie_elargie_nominal_v3": [
+   94.6938775510204,
+   93.10783849037396,
+   95.9308848163047
+  ],
+  "U-etats__amortie_elargie_privilegie_v3": [
+   91.3265306122449,
+   89.39908927287425,
+   92.9312370723423
+  ],
+  "U-poussee__expert_v1": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__expert_v2": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__expert_v3": [
+   96.2,
+   94.82727912457905,
+   97.21911544603846
+  ],
+  "U-poussee__convexe": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__cascade_vu": [
+   100.0,
+   99.61731014136095,
+   100.0
+  ],
+  "U-poussee__cascade_E": [
+   100.0,
+   99.61731014136095,
+   100.0
+  ],
+  "U-poussee__amortie_E": [
+   30.9,
+   28.11363607125768,
+   33.83255145474245
+  ],
+  "U-poussee__amortie_elargie_nominal": [
+   0.0,
+   0.0,
+   0.3826898586390522
+  ],
+  "U-poussee__amortie_elargie_privilegie": [
+   98.7,
+   97.78853478989853,
+   99.23872528778702
+  ],
+  "U-poussee__amortie_elargie_nominal_v3": [
+   80.10000000000001,
+   77.51230014375366,
+   82.45732056134564
+  ],
+  "U-poussee__amortie_elargie_privilegie_v3": [
+   100.0,
+   99.61731014136095,
+   100.0
+  ],
+  "U-modele__expert_v1": [
+   85.45636910732196,
+   83.13189065397913,
+   87.50865826005483
+  ],
+  "U-modele__expert_v2": [
+   87.56268806419257,
+   85.36888839338987,
+   89.46812877296294
+  ],
+  "U-modele__expert_v3": [
+   99.5987963891675,
+   98.97296074411531,
+   99.84387500691662
+  ],
+  "U-modele__convexe": [
+   96.28886659979939,
+   94.92663629696933,
+   97.29574934327583
+  ],
+  "U-modele__cascade_vu": [
+   96.6900702106319,
+   95.3881190997483,
+   97.63359382665287
+  ],
+  "U-modele__cascade_E": [
+   99.39819458375125,
+   98.69326439099677,
+   99.72390771695719
+  ],
+  "U-modele__amortie_E": [
+   91.57472417251755,
+   89.68687128642316,
+   93.14341874148936
+  ],
+  "U-modele__amortie_elargie_nominal": [
+   93.68104312938816,
+   91.99670602538579,
+   95.03005225484557
+  ],
+  "U-modele__amortie_elargie_privilegie": [
+   95.68706118355065,
+   94.24094222519395,
+   96.78245248581727
+  ],
+  "U-modele__amortie_elargie_nominal_v3": [
+   98.89669007021064,
+   98.03517875118128,
+   99.38283424907773
+  ],
+  "U-modele__amortie_elargie_privilegie_v3": [
+   98.29488465396189,
+   97.28629178900559,
+   98.93273028201945
+  ],
+  "U-tout__expert_v1": [
+   0.0,
+   0.0,
+   0.40572784296760944
+  ],
+  "U-tout__expert_v2": [
+   0.10604453870625664,
+   0.018721436692565457,
+   0.5982349792486016
+  ],
+  "U-tout__expert_v3": [
+   84.41145281018028,
+   81.95704213896873,
+   86.58662979095071
+  ],
+  "U-tout__convexe": [
+   0.0,
+   0.0,
+   0.40572784296760944
+  ],
+  "U-tout__cascade_vu": [
+   68.39872746553553,
+   65.36176097785994,
+   71.28639643305227
+  ],
+  "U-tout__cascade_E": [
+   80.9119830328738,
+   78.28017454593451,
+   83.2929544758575
+  ],
+  "U-tout__amortie_E": [
+   6.892895015906681,
+   5.4446908359035024,
+   8.69089425034535
+  ],
+  "U-tout__amortie_elargie_nominal": [
+   5.832449628844114,
+   4.508159896795371,
+   7.515139459717904
+  ],
+  "U-tout__amortie_elargie_privilegie": [
+   42.20572640509014,
+   39.09128675025865,
+   45.38341313618488
+  ],
+  "U-tout__amortie_elargie_nominal_v3": [
+   59.490986214209975,
+   56.325306746214366,
+   62.579650534919054
+  ],
+  "U-tout__amortie_elargie_privilegie_v3": [
+   78.4729586426299,
+   75.7368886662737,
+   80.97798317712653
+  ]
+ },
+ "mcnemar": {
+  "vu__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 12,
+   "second_seul": 0,
+   "p": 0.00048828125
+  },
+  "U-cardan__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 15,
+   "second_seul": 0,
+   "p": 6.103515625e-05
+  },
+  "U-vent__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 113,
+   "second_seul": 4,
+   "p": 9.245353271951796e-29
+  },
+  "U-etats__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 411,
+   "second_seul": 9,
+   "p": 7.762493259134833e-109
+  },
+  "U-poussee__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 691,
+   "second_seul": 0,
+   "p": 1.9467177638862437e-208
+  },
+  "U-modele__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 69,
+   "second_seul": 2,
+   "p": 2.165863246129246e-18
+  },
+  "U-tout__amortie_elargie_privilegie_v3_vs_amortie_E": {
+   "premier_seul": 721,
+   "second_seul": 2,
+   "p": 1.1862921532910664e-212
+  },
+  "vu__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 19,
+   "second_seul": 7,
+   "p": 0.028959274291992188
+  },
+  "U-cardan__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 43,
+   "second_seul": 8,
+   "p": 6.867117736675254e-07
+  },
+  "U-vent__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 206,
+   "second_seul": 5,
+   "p": 2.0690294954530565e-54
+  },
+  "U-etats__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 350,
+   "second_seul": 47,
+   "p": 2.2550924975720278e-58
+  },
+  "U-poussee__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 1000,
+   "second_seul": 0,
+   "p": 1.8665272370064378e-301
+  },
+  "U-modele__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 117,
+   "second_seul": 11,
+   "p": 1.5756792637503377e-23
+  },
+  "U-tout__amortie_elargie_privilegie_v3_vs_expert_v2": {
+   "premier_seul": 784,
+   "second_seul": 0,
+   "p": 1.9656826079092814e-236
+  },
+  "vu__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 2,
+   "second_seul": 12,
+   "p": 0.012939453125
+  },
+  "U-cardan__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 1,
+   "second_seul": 13,
+   "p": 0.0018310546875
+  },
+  "U-vent__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 2,
+   "second_seul": 10,
+   "p": 0.03857421875
+  },
+  "U-etats__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 12,
+   "second_seul": 82,
+   "p": 5.6223687374767304e-14
+  },
+  "U-poussee__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 38,
+   "second_seul": 0,
+   "p": 7.275957614183426e-12
+  },
+  "U-modele__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 3,
+   "second_seul": 18,
+   "p": 0.0014896392822265625
+  },
+  "U-tout__amortie_elargie_privilegie_v3_vs_expert_v3": {
+   "premier_seul": 95,
+   "second_seul": 134,
+   "p": 0.011869354708873125
+  },
+  "vu__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 18,
+   "second_seul": 7,
+   "p": 0.043285250663757324
+  },
+  "U-cardan__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 20,
+   "second_seul": 7,
+   "p": 0.0191572904586792
+  },
+  "U-vent__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 167,
+   "second_seul": 5,
+   "p": 4.07284672569642e-43
+  },
+  "U-etats__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 530,
+   "second_seul": 30,
+   "p": 2.6790255973152855e-119
+  },
+  "U-poussee__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 1000,
+   "second_seul": 0,
+   "p": 1.8665272370064378e-301
+  },
+  "U-modele__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 28,
+   "second_seul": 8,
+   "p": 0.0011932429624721408
+  },
+  "U-tout__amortie_elargie_privilegie_v3_vs_convexe": {
+   "premier_seul": 785,
+   "second_seul": 0,
+   "p": 9.828413039546407e-237
+  },
+  "vu__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 0,
+   "second_seul": 10,
+   "p": 0.001953125
+  },
+  "U-cardan__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 189,
+   "second_seul": 11,
+   "p": 5.12121787597151e-43
+  },
+  "U-vent__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 22,
+   "second_seul": 4,
+   "p": 0.0005335211753845215
+  },
+  "U-etats__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 6,
+   "second_seul": 62,
+   "p": 8.181953378705309e-13
+  },
+  "U-poussee__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 0,
+   "second_seul": 0,
+   "p": 1.0
+  },
+  "U-modele__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 1,
+   "second_seul": 12,
+   "p": 0.00341796875
+  },
+  "U-tout__amortie_elargie_privilegie_v3_vs_cascade_E": {
+   "premier_seul": 197,
+   "second_seul": 186,
+   "p": 0.6094255935834155
+  },
+  "vu__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 1,
+   "second_seul": 8,
+   "p": 0.0390625
+  },
+  "U-cardan__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 684,
+   "second_seul": 5,
+   "p": 1.0003172796968807e-195
+  },
+  "U-vent__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 21,
+   "second_seul": 3,
+   "p": 0.0002771615982055664
+  },
+  "U-etats__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 228,
+   "second_seul": 44,
+   "p": 4.085223036152592e-31
+  },
+  "U-poussee__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 0,
+   "second_seul": 0,
+   "p": 1.0
+  },
+  "U-modele__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 25,
+   "second_seul": 9,
+   "p": 0.00904118549078703
+  },
+  "U-tout__amortie_elargie_privilegie_v3_vs_cascade_vu": {
+   "premier_seul": 269,
+   "second_seul": 143,
+   "p": 5.438281650752808e-10
+  },
+  "vu__expert_v3_vs_expert_v2": {
+   "premier_seul": 24,
+   "second_seul": 2,
+   "p": 1.049041748046875e-05
+  },
+  "U-cardan__expert_v3_vs_expert_v2": {
+   "premier_seul": 48,
+   "second_seul": 1,
+   "p": 1.7763568394002505e-13
+  },
+  "U-vent__expert_v3_vs_expert_v2": {
+   "premier_seul": 212,
+   "second_seul": 3,
+   "p": 6.292051853599914e-59
+  },
+  "U-etats__expert_v3_vs_expert_v2": {
+   "premier_seul": 377,
+   "second_seul": 4,
+   "p": 3.546808465117903e-106
+  },
+  "U-poussee__expert_v3_vs_expert_v2": {
+   "premier_seul": 962,
+   "second_seul": 0,
+   "p": 5.1306710016229703e-290
+  },
+  "U-modele__expert_v3_vs_expert_v2": {
+   "premier_seul": 124,
+   "second_seul": 3,
+   "p": 4.014360227832145e-33
+  },
+  "U-tout__expert_v3_vs_expert_v2": {
+   "premier_seul": 823,
+   "second_seul": 0,
+   "p": 3.5755558345213674e-248
+  },
+  "vu__convexe_vs_expert_v2": {
+   "premier_seul": 17,
+   "second_seul": 16,
+   "p": 1.0
+  },
+  "U-cardan__convexe_vs_expert_v2": {
+   "premier_seul": 40,
+   "second_seul": 18,
+   "p": 0.005354859650800292
+  },
+  "U-vent__convexe_vs_expert_v2": {
+   "premier_seul": 105,
+   "second_seul": 66,
+   "p": 0.003537977507549087
+  },
+  "U-etats__convexe_vs_expert_v2": {
+   "premier_seul": 48,
+   "second_seul": 245,
+   "p": 5.472601299594458e-33
+  },
+  "U-poussee__convexe_vs_expert_v2": {
+   "premier_seul": 0,
+   "second_seul": 0,
+   "p": 1.0
+  },
+  "U-modele__convexe_vs_expert_v2": {
+   "premier_seul": 113,
+   "second_seul": 27,
+   "p": 1.0374925647730656e-13
+  },
+  "U-tout__convexe_vs_expert_v2": {
+   "premier_seul": 0,
+   "second_seul": 1,
+   "p": 1.0
+  },
+  "vu__cascade_E_vs_convexe": {
+   "premier_seul": 21,
+   "second_seul": 0,
+   "p": 9.5367431640625e-07
+  },
+  "U-cardan__cascade_E_vs_convexe": {
+   "premier_seul": 20,
+   "second_seul": 185,
+   "p": 1.180248795124483e-34
+  },
+  "U-vent__cascade_E_vs_convexe": {
+   "premier_seul": 159,
+   "second_seul": 15,
+   "p": 1.5356700258747185e-31
+  },
+  "U-etats__cascade_E_vs_convexe": {
+   "premier_seul": 561,
+   "second_seul": 5,
+   "p": 3.973141154300918e-159
+  },
+  "U-poussee__cascade_E_vs_convexe": {
+   "premier_seul": 1000,
+   "second_seul": 0,
+   "p": 1.8665272370064378e-301
+  },
+  "U-modele__cascade_E_vs_convexe": {
+   "premier_seul": 32,
+   "second_seul": 1,
+   "p": 7.916241884231567e-09
+  },
+  "U-tout__cascade_E_vs_convexe": {
+   "premier_seul": 774,
+   "second_seul": 0,
+   "p": 2.0128589904991042e-233
+  },
+  "vu__cascade_E_vs_expert_v3": {
+   "premier_seul": 3,
+   "second_seul": 3,
+   "p": 1.0
+  },
+  "U-cardan__cascade_E_vs_expert_v3": {
+   "premier_seul": 2,
+   "second_seul": 192,
+   "p": 1.5067463295490734e-54
+  },
+  "U-vent__cascade_E_vs_expert_v3": {
+   "premier_seul": 2,
+   "second_seul": 28,
+   "p": 8.67992639541626e-07
+  },
+  "U-etats__cascade_E_vs_expert_v3": {
+   "premier_seul": 16,
+   "second_seul": 30,
+   "p": 0.054076031858869555
+  },
+  "U-poussee__cascade_E_vs_expert_v3": {
+   "premier_seul": 38,
+   "second_seul": 0,
+   "p": 7.275957614183426e-12
+  },
+  "U-modele__cascade_E_vs_expert_v3": {
+   "premier_seul": 4,
+   "second_seul": 8,
+   "p": 0.3876953125
+  },
+  "U-tout__cascade_E_vs_expert_v3": {
+   "premier_seul": 133,
+   "second_seul": 183,
+   "p": 0.005757135707069283
+  },
+  "vu__cascade_vu_vs_cascade_E": {
+   "premier_seul": 0,
+   "second_seul": 3,
+   "p": 0.25
+  },
+  "U-cardan__cascade_vu_vs_cascade_E": {
+   "premier_seul": 22,
+   "second_seul": 523,
+   "p": 1.6660213310085612e-125
+  },
+  "U-vent__cascade_vu_vs_cascade_E": {
+   "premier_seul": 10,
+   "second_seul": 10,
+   "p": 1.0
+  },
+  "U-etats__cascade_vu_vs_cascade_E": {
+   "premier_seul": 5,
+   "second_seul": 245,
+   "p": 8.819690233198441e-66
+  },
+  "U-poussee__cascade_vu_vs_cascade_E": {
+   "premier_seul": 0,
+   "second_seul": 0,
+   "p": 1.0
+  },
+  "U-modele__cascade_vu_vs_cascade_E": {
+   "premier_seul": 1,
+   "second_seul": 28,
+   "p": 1.1175870895385742e-07
+  },
+  "U-tout__cascade_vu_vs_cascade_E": {
+   "premier_seul": 42,
+   "second_seul": 157,
+   "p": 8.081851755030689e-17
+  }
+ },
+ "ergols": {
+  "vu__expert_v1": [
+   541.0385635375976,
+   539.619682744344,
+   542.4764740816752
+  ],
+  "vu__expert_v2": [
+   540.6595180754299,
+   539.2610401130065,
+   542.1085155322567
+  ],
+  "vu__expert_v3": [
+   567.835648747333,
+   566.4547769263087,
+   569.206947976231
+  ],
+  "vu__convexe": [
+   523.7558986879006,
+   522.3376902857071,
+   525.165510541867
+  ],
+  "vu__cascade_vu": [
+   580.8201794888438,
+   580.0974373163413,
+   581.5257887918063
+  ],
+  "vu__cascade_E": [
+   543.3059886028489,
+   542.2995626242764,
+   544.3413527155498
+  ],
+  "vu__amortie_E": [
+   531.5787130430249,
+   530.2796988610614,
+   532.9845128805486
+  ],
+  "vu__amortie_elargie_nominal": [
+   532.4842880016656,
+   531.0926278702015,
+   533.8652500768362
+  ],
+  "vu__amortie_elargie_privilegie": [
+   525.9324390707776,
+   524.5870899681606,
+   527.3660410737655
+  ],
+  "vu__amortie_elargie_nominal_v3": [
+   562.2687593710543,
+   561.0135498293481,
+   563.6761041876282
+  ],
+  "vu__amortie_elargie_privilegie_v3": [
+   553.9184557932143,
+   552.566008048222,
+   555.3334569903948
+  ],
+  "U-cardan__expert_v1": [
+   540.5386135712156,
+   539.1911312875919,
+   541.9945665507149
+  ],
+  "U-cardan__expert_v2": [
+   540.1724834261632,
+   538.7627513608722,
+   541.67367393261
+  ],
+  "U-cardan__expert_v3": [
+   567.4295744809932,
+   565.971632553437,
+   568.8580255481667
+  ],
+  "U-cardan__convexe": [
+   523.8012411778167,
+   522.4953483181647,
+   525.2757844679892
+  ],
+  "U-cardan__cascade_vu": [
+   584.8430772216002,
+   583.2799965526071,
+   586.5241801209093
+  ],
+  "U-cardan__cascade_E": [
+   543.7554720132658,
+   542.6115292313076,
+   544.7987881197788
+  ],
+  "U-cardan__amortie_E": [
+   531.5607198603244,
+   530.1747823917534,
+   532.9312507982971
+  ],
+  "U-cardan__amortie_elargie_nominal": [
+   532.3861927559706,
+   531.0279475948676,
+   533.7703599945316
+  ],
+  "U-cardan__amortie_elargie_privilegie": [
+   525.9466908721462,
+   524.5989978840324,
+   527.384324336509
+  ],
+  "U-cardan__amortie_elargie_nominal_v3": [
+   562.3100220959597,
+   561.054830704506,
+   563.7157595301156
+  ],
+  "U-cardan__amortie_elargie_privilegie_v3": [
+   553.9283972192729,
+   552.5745888174184,
+   555.3445097329409
+  ],
+  "U-vent__expert_v1": [
+   539.2618042611833,
+   537.7929321598887,
+   540.7588947354234
+  ],
+  "U-vent__expert_v2": [
+   539.2549921800643,
+   537.7578112607074,
+   540.7025476213639
+  ],
+  "U-vent__expert_v3": [
+   566.9818687018086,
+   565.5822773986021,
+   568.4294790193334
+  ],
+  "U-vent__convexe": [
+   523.8550734606447,
+   522.3961596340193,
+   525.4258274876365
+  ],
+  "U-vent__cascade_vu": [
+   579.7990911230369,
+   579.0877597105614,
+   580.5537968581541
+  ],
+  "U-vent__cascade_E": [
+   544.6911789553295,
+   543.5826927365775,
+   545.7996634014848
+  ],
+  "U-vent__amortie_E": [
+   532.2452744917437,
+   530.856585929177,
+   533.6537810724432
+  ],
+  "U-vent__amortie_elargie_nominal": [
+   531.7666461420994,
+   530.2475997850007,
+   533.4013818179859
+  ],
+  "U-vent__amortie_elargie_privilegie": [
+   526.609790614126,
+   525.2943182412255,
+   528.0939002876364
+  ],
+  "U-vent__amortie_elargie_nominal_v3": [
+   561.781108472795,
+   560.4554873889593,
+   563.1025381578164
+  ],
+  "U-vent__amortie_elargie_privilegie_v3": [
+   555.4537238727565,
+   554.1379240061082,
+   556.8229996514392
+  ],
+  "U-etats__expert_v1": [
+   550.1842537019085,
+   546.2869895619488,
+   554.4845368842429
+  ],
+  "U-etats__expert_v2": [
+   531.7050269874367,
+   527.4966265085582,
+   536.0256994711385
+  ],
+  "U-etats__expert_v3": [
+   536.5409683148478,
+   532.9237429730509,
+   540.0632933115588
+  ],
+  "U-etats__convexe": [
+   522.8634302066852,
+   518.7240128220184,
+   527.0261833094343
+  ],
+  "U-etats__cascade_vu": [
+   614.0594518476398,
+   611.4036162686248,
+   616.87943542738
+  ],
+  "U-etats__cascade_E": [
+   537.0372318303923,
+   534.2820641807452,
+   539.7210585986277
+  ],
+  "U-etats__amortie_E": [
+   531.7336683292659,
+   528.0021458252448,
+   535.3768004256862
+  ],
+  "U-etats__amortie_elargie_nominal": [
+   513.7853780237044,
+   510.11789166942145,
+   517.5905147576184
+  ],
+  "U-etats__amortie_elargie_privilegie": [
+   511.26023800872093,
+   507.5804672738009,
+   515.0075572311047
+  ],
+  "U-etats__amortie_elargie_nominal_v3": [
+   519.4833271421235,
+   516.3480126479577,
+   522.6705859874857
+  ],
+  "U-etats__amortie_elargie_privilegie_v3": [
+   516.6970430342179,
+   513.2854475070378,
+   520.0129665268199
+  ],
+  "U-poussee__expert_v1": null,
+  "U-poussee__expert_v2": null,
+  "U-poussee__expert_v3": [
+   544.4290807014196,
+   542.9501140887921,
+   545.8837516546745
+  ],
+  "U-poussee__convexe": null,
+  "U-poussee__cascade_vu": [
+   577.0999990234375,
+   576.3973933532715,
+   577.8455154968262
+  ],
+  "U-poussee__cascade_E": [
+   529.60640625,
+   528.948880859375,
+   530.2790009521485
+  ],
+  "U-poussee__amortie_E": [
+   510.3586338870348,
+   508.82179664192074,
+   511.8503968865354
+  ],
+  "U-poussee__amortie_elargie_nominal": null,
+  "U-poussee__amortie_elargie_privilegie": [
+   500.33838632693767,
+   499.37776220876276,
+   501.41773749663594
+  ],
+  "U-poussee__amortie_elargie_nominal_v3": [
+   531.9864058476709,
+   530.6432844412014,
+   533.3433402186477
+  ],
+  "U-poussee__amortie_elargie_privilegie_v3": [
+   524.3591076660156,
+   523.2785814941407,
+   525.4968446594239
+  ],
+  "U-modele__expert_v1": [
+   543.2119990680869,
+   541.5619537174631,
+   544.7562725035833
+  ],
+  "U-modele__expert_v2": [
+   542.4405274554848,
+   540.8140626257017,
+   544.0854255728646
+  ],
+  "U-modele__expert_v3": [
+   568.3685983629083,
+   566.9834369601915,
+   569.866377449994
+  ],
+  "U-modele__convexe": [
+   524.8276629130046,
+   523.3249768320719,
+   526.3883116467794
+  ],
+  "U-modele__cascade_vu": [
+   581.9831190940256,
+   581.1570011946175,
+   582.7675031669902
+  ],
+  "U-modele__cascade_E": [
+   544.6415949108382,
+   543.5542926684398,
+   545.7088303705517
+  ],
+  "U-modele__amortie_E": [
+   532.9135359798569,
+   531.5075066022257,
+   534.403736207258
+  ],
+  "U-modele__amortie_elargie_nominal": [
+   533.8440234165886,
+   532.4126738848471,
+   535.2901021299832
+  ],
+  "U-modele__amortie_elargie_privilegie": [
+   526.6755880359833,
+   525.2898111339385,
+   528.1848384961143
+  ],
+  "U-modele__amortie_elargie_nominal_v3": [
+   562.4087800496006,
+   560.974043283211,
+   563.8598079410576
+  ],
+  "U-modele__amortie_elargie_privilegie_v3": [
+   554.1538282744739,
+   552.8202009862782,
+   555.6495844128667
+  ],
+  "U-tout__expert_v1": null,
+  "U-tout__expert_v2": [
+   646.076416015625,
+   646.076416015625,
+   646.076416015625
+  ],
+  "U-tout__expert_v3": [
+   523.5840302995108,
+   520.0440700938401,
+   527.0947077853009
+  ],
+  "U-tout__convexe": null,
+  "U-tout__cascade_vu": [
+   601.913868002537,
+   598.9439192683635,
+   604.8237918095451
+  ],
+  "U-tout__cascade_E": [
+   532.1671562096253,
+   529.4853925601457,
+   535.1314958518174
+  ],
+  "U-tout__amortie_E": [
+   530.3024976325758,
+   520.1105788722183,
+   540.713579859878
+  ],
+  "U-tout__amortie_elargie_nominal": [
+   522.2882036481585,
+   512.1556071690151,
+   532.2614898681641
+  ],
+  "U-tout__amortie_elargie_privilegie": [
+   500.24127008796023,
+   495.9009271979615,
+   504.6526738472619
+  ],
+  "U-tout__amortie_elargie_nominal_v3": [
+   500.50326527741,
+   496.6526009666313,
+   504.23740074028404
+  ],
+  "U-tout__amortie_elargie_privilegie_v3": [
+   513.9175426701831,
+   510.56290776149484,
+   517.0788734309689
+  ]
+ },
+ "classes": {
+  "vu__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.008,
+   "delai": 0.001,
+   "hors_cible": 0.0,
+   "trop_dur": 0.011,
+   "incline_ou_rotation": 0.02
+  },
+  "vu__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.008,
+   "delai": 0.001,
+   "hors_cible": 0.0,
+   "trop_dur": 0.004,
+   "incline_ou_rotation": 0.013
+  },
+  "vu__expert_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.002,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.001
+  },
+  "vu__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.0,
+   "hors_cible": 0.005,
+   "trop_dur": 0.002,
+   "incline_ou_rotation": 0.004
+  },
+  "vu__cascade_vu": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.002,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.005,
+   "incline_ou_rotation": 0.0
+  },
+  "vu__cascade_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.004,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "vu__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.024,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.001
+  },
+  "vu__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.0
+  },
+  "vu__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.008,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.001
+  },
+  "vu__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.01,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "vu__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-cardan__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.011,
+   "delai": 0.002,
+   "hors_cible": 0.002,
+   "trop_dur": 0.009,
+   "incline_ou_rotation": 0.033
+  },
+  "U-cardan__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.011,
+   "delai": 0.002,
+   "hors_cible": 0.002,
+   "trop_dur": 0.008,
+   "incline_ou_rotation": 0.026
+  },
+  "U-cardan__expert_v3": {
+   "perte_de_controle": 0.001,
+   "ergols_epuises": 0.0,
+   "delai": 0.001,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-cardan__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.0,
+   "hors_cible": 0.005,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.007
+  },
+  "U-cardan__cascade_vu": {
+   "perte_de_controle": 0.548,
+   "ergols_epuises": 0.015,
+   "delai": 0.0,
+   "hors_cible": 0.059,
+   "trop_dur": 0.054,
+   "incline_ou_rotation": 0.017
+  },
+  "U-cardan__cascade_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.002,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.151,
+   "incline_ou_rotation": 0.039
+  },
+  "U-cardan__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.025,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.002,
+   "incline_ou_rotation": 0.002
+  },
+  "U-cardan__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.015,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.0
+  },
+  "U-cardan__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.008,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.001
+  },
+  "U-cardan__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.01,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-cardan__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-vent__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.015,
+   "delai": 0.0,
+   "hors_cible": 0.001,
+   "trop_dur": 0.021,
+   "incline_ou_rotation": 0.175
+  },
+  "U-vent__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.015,
+   "delai": 0.0,
+   "hors_cible": 0.001,
+   "trop_dur": 0.018,
+   "incline_ou_rotation": 0.178
+  },
+  "U-vent__expert_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.001,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.002
+  },
+  "U-vent__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.019,
+   "delai": 0.0,
+   "hors_cible": 0.027,
+   "trop_dur": 0.043,
+   "incline_ou_rotation": 0.084
+  },
+  "U-vent__cascade_vu": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.008,
+   "delai": 0.0,
+   "hors_cible": 0.01,
+   "trop_dur": 0.011,
+   "incline_ou_rotation": 0.0
+  },
+  "U-vent__cascade_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.013,
+   "delai": 0.0,
+   "hors_cible": 0.016,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-vent__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.035,
+   "delai": 0.0,
+   "hors_cible": 0.002,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.082
+  },
+  "U-vent__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.033,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.004,
+   "incline_ou_rotation": 0.147
+  },
+  "U-vent__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.017,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.005,
+   "incline_ou_rotation": 0.044
+  },
+  "U-vent__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.013,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.002,
+   "incline_ou_rotation": 0.0
+  },
+  "U-vent__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.011,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-etats__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.027,
+   "delai": 0.001,
+   "hors_cible": 0.374,
+   "trop_dur": 0.095,
+   "incline_ou_rotation": 0.092
+  },
+  "U-etats__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.027,
+   "delai": 0.003,
+   "hors_cible": 0.145,
+   "trop_dur": 0.065,
+   "incline_ou_rotation": 0.168
+  },
+  "U-etats__expert_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.006,
+   "delai": 0.0,
+   "hors_cible": 0.004,
+   "trop_dur": 0.017,
+   "incline_ou_rotation": 0.008
+  },
+  "U-etats__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.086,
+   "delai": 0.007,
+   "hors_cible": 0.354,
+   "trop_dur": 0.107,
+   "incline_ou_rotation": 0.051
+  },
+  "U-etats__cascade_vu": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.245,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.043,
+   "incline_ou_rotation": 0.001
+  },
+  "U-etats__cascade_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.048,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.0
+  },
+  "U-etats__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.128,
+   "delai": 0.13,
+   "hors_cible": 0.044,
+   "trop_dur": 0.135,
+   "incline_ou_rotation": 0.07
+  },
+  "U-etats__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.057,
+   "delai": 0.095,
+   "hors_cible": 0.052,
+   "trop_dur": 0.054,
+   "incline_ou_rotation": 0.098
+  },
+  "U-etats__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.062,
+   "delai": 0.023,
+   "hors_cible": 0.126,
+   "trop_dur": 0.097,
+   "incline_ou_rotation": 0.047
+  },
+  "U-etats__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.063,
+   "delai": 0.002,
+   "hors_cible": 0.002,
+   "trop_dur": 0.003,
+   "incline_ou_rotation": 0.002
+  },
+  "U-etats__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.076,
+   "delai": 0.0,
+   "hors_cible": 0.003,
+   "trop_dur": 0.009,
+   "incline_ou_rotation": 0.017
+  },
+  "U-poussee__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.003,
+   "hors_cible": 0.007,
+   "trop_dur": 0.99,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.003,
+   "hors_cible": 0.007,
+   "trop_dur": 0.99,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__expert_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.038,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.01,
+   "trop_dur": 0.99,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__cascade_vu": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__cascade_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.587,
+   "incline_ou_rotation": 0.104
+  },
+  "U-poussee__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 1.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.012
+  },
+  "U-poussee__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.199,
+   "incline_ou_rotation": 0.0
+  },
+  "U-poussee__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-modele__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.013,
+   "delai": 0.001,
+   "hors_cible": 0.002,
+   "trop_dur": 0.058,
+   "incline_ou_rotation": 0.073
+  },
+  "U-modele__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.013,
+   "delai": 0.001,
+   "hors_cible": 0.001,
+   "trop_dur": 0.044,
+   "incline_ou_rotation": 0.067
+  },
+  "U-modele__expert_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.001,
+   "delai": 0.002,
+   "hors_cible": 0.0,
+   "trop_dur": 0.002,
+   "incline_ou_rotation": 0.0
+  },
+  "U-modele__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.019,
+   "delai": 0.0,
+   "hors_cible": 0.006,
+   "trop_dur": 0.007,
+   "incline_ou_rotation": 0.008
+  },
+  "U-modele__cascade_vu": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.006,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.023,
+   "incline_ou_rotation": 0.007
+  },
+  "U-modele__cascade_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.009,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-modele__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.036,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.02,
+   "incline_ou_rotation": 0.031
+  },
+  "U-modele__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.016,
+   "delai": 0.0,
+   "hors_cible": 0.001,
+   "trop_dur": 0.033,
+   "incline_ou_rotation": 0.016
+  },
+  "U-modele__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.017,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.013,
+   "incline_ou_rotation": 0.016
+  },
+  "U-modele__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.0,
+   "incline_ou_rotation": 0.0
+  },
+  "U-modele__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.019,
+   "delai": 0.0,
+   "hors_cible": 0.0,
+   "trop_dur": 0.001,
+   "incline_ou_rotation": 0.0
+  },
+  "U-tout__expert_v1": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.001,
+   "delai": 0.001,
+   "hors_cible": 0.436,
+   "trop_dur": 0.562,
+   "incline_ou_rotation": 0.0
+  },
+  "U-tout__expert_v2": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.001,
+   "delai": 0.001,
+   "hors_cible": 0.251,
+   "trop_dur": 0.745,
+   "incline_ou_rotation": 0.001
+  },
+  "U-tout__expert_v3": {
+   "perte_de_controle": 0.007,
+   "ergols_epuises": 0.0,
+   "delai": 0.0,
+   "hors_cible": 0.058,
+   "trop_dur": 0.058,
+   "incline_ou_rotation": 0.053
+  },
+  "U-tout__convexe": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.02,
+   "delai": 0.007,
+   "hors_cible": 0.448,
+   "trop_dur": 0.525,
+   "incline_ou_rotation": 0.0
+  },
+  "U-tout__cascade_vu": {
+   "perte_de_controle": 0.188,
+   "ergols_epuises": 0.007,
+   "delai": 0.0,
+   "hors_cible": 0.062,
+   "trop_dur": 0.069,
+   "incline_ou_rotation": 0.015
+  },
+  "U-tout__cascade_E": {
+   "perte_de_controle": 0.082,
+   "ergols_epuises": 0.002,
+   "delai": 0.0,
+   "hors_cible": 0.094,
+   "trop_dur": 0.048,
+   "incline_ou_rotation": 0.0
+  },
+  "U-tout__amortie_E": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.01,
+   "delai": 0.22,
+   "hors_cible": 0.177,
+   "trop_dur": 0.397,
+   "incline_ou_rotation": 0.13
+  },
+  "U-tout__amortie_elargie_nominal": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.032,
+   "delai": 0.037,
+   "hors_cible": 0.202,
+   "trop_dur": 0.593,
+   "incline_ou_rotation": 0.08
+  },
+  "U-tout__amortie_elargie_privilegie": {
+   "perte_de_controle": 0.0,
+   "ergols_epuises": 0.014,
+   "delai": 0.061,
+   "hors_cible": 0.154,
+   "trop_dur": 0.179,
+   "incline_ou_rotation": 0.171
+  },
+  "U-tout__amortie_elargie_nominal_v3": {
+   "perte_de_controle": 0.001,
+   "ergols_epuises": 0.001,
+   "delai": 0.0,
+   "hors_cible": 0.03,
+   "trop_dur": 0.364,
+   "incline_ou_rotation": 0.014
+  },
+  "U-tout__amortie_elargie_privilegie_v3": {
+   "perte_de_controle": 0.002,
+   "ergols_epuises": 0.005,
+   "delai": 0.001,
+   "hors_cible": 0.04,
+   "trop_dur": 0.073,
+   "incline_ou_rotation": 0.094
+  }
+ },
+ "retenue": [
+  "privilegie_v3",
+  0.946,
+  3,
+  0.988
+ ]
+}

@@ -1,0 +1,12 @@
+# Environnement Python du dépôt (versions testées ; GPU : jax[cuda12])
+jax[cuda12]==0.12.0.1
+jaxlib==0.12.0.1
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+optax==0.2.9
+pytest==9.2.0
+cvxpy==1.9.3        # guidage convexe (reproductions R1/R2, tests/test_reproduction.py)
+clarabel==0.11.1
+qrcode==8.2         # QR code du site et de l'affiche (site/construire.py)
+pypng==0.20220715.0 # sortie PNG pure de qrcode

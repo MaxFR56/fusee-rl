@@ -1,0 +1,41 @@
+{
+ "source_params": "paramètres CAO et banc (v1, 22/11/2026) + 31 valeurs complémentaires (capteurs, vent, sol)",
+ "chute_libre_err_max_m": 5.8601928714097085e-05,
+ "energie_derive_rel_10s": 6.963127423745344e-05,
+ "moment_cinetique_derive_rel_10s": 2.2013957732269773e-06,
+ "quaternion_ecart_max": 1.1920928955078125e-07,
+ "pole_instable_stationnaire": 1.9790277169374015,
+ "cardan_t90_ms": 58.0,
+ "impact_0p5m_force_max_sur_poids": 44.67687106269719,
+ "v_h_m_s": 19.99115184745144,
+ "debit_gpu": {
+  "gpu": "cuda:0",
+  "mesures": [
+   {
+    "n": 256,
+    "pas_physiques_par_s": 553976.7964340365,
+    "pas_commande_par_s": 110795.35928680729
+   },
+   {
+    "n": 1024,
+    "pas_physiques_par_s": 2139695.6161069656,
+    "pas_commande_par_s": 427939.1232213931
+   },
+   {
+    "n": 4096,
+    "pas_physiques_par_s": 8351246.38686588,
+    "pas_commande_par_s": 1670249.277373176
+   },
+   {
+    "n": 16384,
+    "pas_physiques_par_s": 28309967.85257893,
+    "pas_commande_par_s": 5661993.570515786
+   },
+   {
+    "n": 65536,
+    "pas_physiques_par_s": 49456915.038581535,
+    "pas_commande_par_s": 9891383.007716307
+   }
+  ]
+ }
+}

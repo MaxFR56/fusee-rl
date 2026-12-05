@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "params": "paramètres CAO et banc (v1, 22/11/2026) + 31 valeurs complémentaires (capteurs, vent, sol)",
+  "graine_test": 20261203,
+  "frequence_Hz": 20,
+  "seuils": {
+   "xy": 0.5,
+   "vz": 1.0,
+   "vxy": 0.3,
+   "incl_deg": 5.0,
+   "om": 0.5
+  },
+  "unites": {
+   "t": "s",
+   "x": "m",
+   "y": "m",
+   "z": "m",
+   "vz": "m/s",
+   "incl": "deg",
+   "cardan": "deg",
+   "gaz": "0-1"
+  },
+  "methodes": [
+   "cascade",
+   "lqr",
+   "guidage",
+   "mpc",
+   "amortie",
+   "amortie48",
+   "ppo",
+   "ppo_zero"
+  ],
+  "date": "2026-11-22 10:08"
+ },
+ "batteries": {
+  "N": {
+   "fichier": "traces_N.json",
+   "indices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "taille_ko": 1266
+  },
+  "V": {
+   "fichier": "traces_V.json",
+   "indices": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    22
+   ],
+   "taille_ko": 2285
+  },
+  "U-etats": {
+   "fichier": "traces_U-etats.json",
+   "indices": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    12
+   ],
+   "taille_ko": 2693
+  },
+  "U-vent": {
+   "fichier": "traces_U-vent.json",
+   "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "taille_ko": 3730
+  },
+  "U-modele": {
+   "fichier": "traces_U-modele.json",
+   "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "taille_ko": 2702
+  },
+  "U-capteurs": {
+   "fichier": "traces_U-capteurs.json",
+   "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "taille_ko": 2168
+  }
+ }
+}

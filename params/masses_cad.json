@@ -1,0 +1,5602 @@
+{
+ "note": "Repère fusée : Z axe vers le nez, origine = centre du cardan (axes des pivots X et Y s'y coupent). Cardan au neutre.",
+ "source_cad": {
+  "source": "fusee-tvc cad/assemblages/Fusée.FCStd",
+  "commit_fusee_tvc": "8916f31",
+  "date": "2026-11-21T23:14:29"
+ },
+ "fusee": {
+  "masse_kg": 1.29297,
+  "cdg_m": [
+   0.00049,
+   0.00234,
+   0.14152
+  ],
+  "inertie_au_cdg_kg_m2": [
+   [
+    0.0321209,
+    -4.08151e-05,
+    0.000307224
+   ],
+   [
+    -4.08151e-05,
+    0.0323254,
+    0.000881408
+   ],
+   [
+    0.000307224,
+    0.000881408,
+    0.00304012
+   ]
+  ],
+  "inerties_principales_kg_m2": [
+   0.00301035,
+   0.0321199,
+   0.0323562
+  ],
+  "cdg_au_dessus_du_cardan_m": 0.14152
+ },
+ "cardan": {
+  "pivots": {
+   "axe_X_paliers_m": [
+    [
+     0.0375,
+     0,
+     0
+    ],
+    [
+     -0.0375,
+     0,
+     0
+    ]
+   ],
+   "axe_Y_paliers_m": [
+    [
+     0,
+     0.025,
+     0
+    ],
+    [
+     0,
+     -0.025,
+     0
+    ]
+   ],
+   "centre_m": [
+    0,
+    0,
+    0
+   ],
+   "note": "roulements 684ZZ (CAO) ; les 2 axes se coupent au centre (z = 0)"
+  },
+  "bloc_moteur": {
+   "masse_kg": 0.14785,
+   "cdg_m": [
+    -9e-05,
+    0.00039,
+    -0.00076
+   ],
+   "inertie_au_cdg_kg_m2": [
+    [
+     0.000162787,
+     2.14541e-07,
+     -9.70957e-07
+    ],
+    [
+     2.14541e-07,
+     0.000161909,
+     -1.47204e-06
+    ],
+    [
+     -9.70957e-07,
+     -1.47204e-06,
+     2.79932e-05
+    ]
+   ],
+   "inertie_au_centre_cardan_kg_m2": [
+    [
+     0.000162894,
+     2.19678e-07,
+     -9.81025e-07
+    ],
+    [
+     2.19678e-07,
+     0.000161995,
+     -1.42877e-06
+    ],
+    [
+     -9.81025e-07,
+     -1.42877e-06,
+     2.80165e-05
+    ]
+   ],
+   "axe_pivot": "Y (par rapport au cadre), passe par l'origine",
+   "J_autour_axe_Y_pivot_kg_m2": 0.000161995,
+   "J_autour_axe_X_pivot_kg_m2": 0.000162894
+  },
+  "cadre": {
+   "masse_kg": 0.02584,
+   "cdg_m": [
+    0.00313,
+    0.00031,
+    0.00214
+   ],
+   "inertie_au_cdg_kg_m2": [
+    [
+     1.12586e-05,
+     -2.20545e-07,
+     -1.40988e-06
+    ],
+    [
+     -2.20545e-07,
+     1.08415e-05,
+     -1.60032e-07
+    ],
+    [
+     -1.40988e-06,
+     -1.60032e-07,
+     1.97325e-05
+    ]
+   ],
+   "inertie_au_centre_cardan_kg_m2": [
+    [
+     1.13796e-05,
+     -2.45797e-07,
+     -1.58331e-06
+    ],
+    [
+     -2.45797e-07,
+     1.12137e-05,
+     -1.77296e-07
+    ],
+    [
+     -1.58331e-06,
+     -1.77296e-07,
+     1.99887e-05
+    ]
+   ],
+   "axe_pivot": "X (par rapport au bâti/corps), passe par l'origine",
+   "J_autour_axe_X_pivot_kg_m2": 1.13796e-05
+  },
+  "partie_mobile": {
+   "masse_kg": 0.17369,
+   "J_axe_X_bloc_plus_cadre_kg_m2": 0.000174274,
+   "J_axe_Y_bloc_seul_kg_m2": 0.000161995,
+   "cdg_m": [
+    0.00039,
+    0.00038,
+    -0.00033
+   ]
+  },
+  "corps_sans_partie_mobile": {
+   "masse_kg": 1.11928,
+   "cdg_m": [
+    0.00051,
+    0.00264,
+    0.16354
+   ],
+   "inertie_au_cdg_kg_m2": [
+    [
+     0.0279086,
+     -4.07733e-05,
+     0.000312784
+    ],
+    [
+     -4.07733e-05,
+     0.0281149,
+     0.000938848
+    ],
+    [
+     0.000312784,
+     0.000938848,
+     0.00299139
+    ]
+   ],
+   "inertie_au_centre_cardan_kg_m2": [
+    [
+     0.0578509,
+     -4.22814e-05,
+     0.000219384
+    ],
+    [
+     -4.22814e-05,
+     0.0580498,
+     0.000455505
+    ],
+    [
+     0.000219384,
+     0.000455505,
+     0.00299948
+    ]
+   ]
+  },
+  "ordre": "corps -> (rotation X) cadre -> (rotation Y) bloc moteur"
+ },
+ "rotors": {
+  "J_rotor_moteur_kg_m2": 1.589e-06,
+  "J_helice_kg_m2": 3.185e-06,
+  "J_ecrou_kg_m2": 3.41e-08,
+  "J_total_un_rotor_kg_m2": 4.808e-06,
+  "incertitude_rel": 0.25,
+  "masse_tournante_un_rotor_kg": 0.02079,
+  "positions_helices_m": [
+   [
+    0,
+    0,
+    0.0496
+   ],
+   [
+    0,
+    0,
+    -0.0496
+   ]
+  ],
+  "positions_moteurs_m": [
+   [
+    0,
+    0,
+    0.0371
+   ],
+   [
+    0,
+    0,
+    -0.0371
+   ]
+  ],
+  "sens": "hélice haute CW, basse CCW (vues de dessus)",
+  "source": "estimation : 2207 ~14 g tournants sur 33,5 g (stator ~19,5 g), géométrie fiche Ø27,5 ; hélice : forme du STEP Gemfan à 4,3 g",
+  "comparaison": "pendule : J_r ≈ 8,6e-6 kg·m² déduit de τ ≈ 34 ms (non séparable de R) — valeur effective, pas une inertie"
+ },
+ "par_poste_g": {
+  "PETG coques": {
+   "masse_g": 465.2,
+   "incertitude_g": 13.1
+  },
+  "batterie": {
+   "masse_g": 190.0,
+   "incertitude_g": 9.5
+  },
+  "PETG TVC": {
+   "masse_g": 159.7,
+   "incertitude_g": 6.1
+  },
+  "visserie": {
+   "masse_g": 106.8,
+   "incertitude_g": 0.6
+  },
+  "électronique": {
+   "masse_g": 97.8,
+   "incertitude_g": 3.6
+  },
+  "câblage": {
+   "masse_g": 97.4,
+   "incertitude_g": 2.8
+  },
+  "moteurs": {
+   "masse_g": 67.0,
+   "incertitude_g": 0.9
+  },
+  "porte-câbles": {
+   "masse_g": 57.0,
+   "incertitude_g": 2.7
+  },
+  "servos": {
+   "masse_g": 41.2,
+   "incertitude_g": 0.9
+  },
+  "hélices": {
+   "masse_g": 8.6,
+   "incertitude_g": 0.4
+  },
+  "PETG pièces massives": {
+   "masse_g": 2.3,
+   "incertitude_g": 0.1
+  }
+ },
+ "monte_carlo": {
+  "n": 4000,
+  "modele": "uniforme ; écart-type du poste = somme quadratique des pièces ; 70 % commun au poste, 30 % par pièce",
+  "stats": {
+   "masse_g": {
+    "moy": 1292.81,
+    "ecart_type": 13.78,
+    "p2.5": 1266.17,
+    "p97.5": 1319.04
+   },
+   "cdg_x_mm": {
+    "moy": 0.494771,
+    "ecart_type": 0.04657,
+    "p2.5": 0.40431,
+    "p97.5": 0.583182
+   },
+   "cdg_y_mm": {
+    "moy": 2.33612,
+    "ecart_type": 0.06271,
+    "p2.5": 2.21611,
+    "p97.5": 2.46099
+   },
+   "cdg_z_mm": {
+    "moy": 141.511,
+    "ecart_type": 0.8976,
+    "p2.5": 139.743,
+    "p97.5": 143.237
+   },
+   "Ixx_g_mm2": {
+    "moy": 32114000.0,
+    "ecart_type": 344600.0,
+    "p2.5": 31448400.0,
+    "p97.5": 32768400.0
+   },
+   "Iyy_g_mm2": {
+    "moy": 32318400.0,
+    "ecart_type": 345900.0,
+    "p2.5": 31651100.0,
+    "p97.5": 32974700.0
+   },
+   "Izz_g_mm2": {
+    "moy": 3039910.0,
+    "ecart_type": 43960.0,
+    "p2.5": 2957080.0,
+    "p97.5": 3120980.0
+   }
+  }
+ },
+ "hypotheses_materiaux": {
+  "rho_g_cm3": {
+   "petg": 1.27,
+   "acier": 7.9,
+   "laiton": 8.5,
+   "alu": 2.7,
+   "pc": 1.2
+  },
+  "K_FDM": 0.98,
+  "peau_mm": 1.6,
+  "remplissage_TVC": 0.4,
+  "remplissage_plage": [
+   0.3,
+   0.5
+  ],
+  "coques": "pleines (périmètres) : Aileron, Jupe basse, Cage d'admission, Cône d'entrée, Tube batterie, Tube électronique, Châssis électronique, Nez, Traîneau baie vidéo"
+ },
+ "detail": [
+  [
+   "TVC / Bâti",
+   87.936,
+   [
+    -0.5,
+    9.0,
+    -2.8
+   ],
+   "PETG 4 périm. + 40 % -> x 0.84",
+   "PETG TVC",
+   "corps",
+   0.05858523752588417
+  ],
+  [
+   "TVC / Insert fuselage haut 70",
+   0.453,
+   [
+    26.7,
+    73.4,
+    5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage haut 160",
+   0.453,
+   [
+    -73.4,
+    26.7,
+    5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage haut 250",
+   0.453,
+   [
+    -26.7,
+    -73.4,
+    5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage haut 340",
+   0.453,
+   [
+    73.4,
+    -26.7,
+    5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage bas 90",
+   0.453,
+   [
+    0.0,
+    78.1,
+    -5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage bas 210",
+   0.453,
+   [
+    -67.7,
+    -39.1,
+    -5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage bas 280",
+   0.453,
+   [
+    13.6,
+    -76.9,
+    -5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert fuselage bas 320",
+   0.453,
+   [
+    59.8,
+    -50.2,
+    -5.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Cadre",
+   16.035,
+   [
+    1.8,
+    -0.0,
+    1.1
+   ],
+   "PETG 4 périm. + 40 % -> x 0.93",
+   "PETG TVC",
+   "cadre",
+   0.03856749615688626
+  ],
+  [
+   "TVC / Bloc moteur / Demi-moyeu haut",
+   26.433,
+   [
+    -0.0,
+    1.1,
+    10.6
+   ],
+   "PETG 4 périm. + 40 % -> x 0.69",
+   "PETG TVC",
+   "bloc",
+   0.10133141705768314
+  ],
+  [
+   "TVC / Bloc moteur / Demi-moyeu bas",
+   20.239,
+   [
+    0.1,
+    0.0,
+    -15.1
+   ],
+   "PETG 4 périm. + 40 % -> x 0.73",
+   "PETG TVC",
+   "bloc",
+   0.0869184768938398
+  ],
+  [
+   "TVC / Bloc moteur / Moteur haut",
+   33.5,
+   [
+    0.0,
+    -0.0,
+    37.1
+   ],
+   "catalogue : fiche EMAX (sans fils ; fils de phase comptés dans le câblage)",
+   "moteurs",
+   "bloc",
+   0.02
+  ],
+  [
+   "TVC / Bloc moteur / Moteur bas",
+   33.5,
+   [
+    0.0,
+    0.0,
+    -37.1
+   ],
+   "catalogue : fiche EMAX (sans fils ; fils de phase comptés dans le câblage)",
+   "moteurs",
+   "bloc",
+   0.02
+  ],
+  [
+   "TVC / Bloc moteur / Hélice haut CW",
+   4.3,
+   [
+    -0.0,
+    -0.0,
+    49.6
+   ],
+   "catalogue : fiche Gemfan 51466 (4,1-4,5 g selon revendeur) ; inertie : forme du STEP",
+   "hélices",
+   "bloc",
+   0.06
+  ],
+  [
+   "TVC / Bloc moteur / Hélice bas CCW",
+   4.3,
+   [
+    -0.0,
+    -0.0,
+    -49.6
+   ],
+   "catalogue : fiche Gemfan 51466 (4,1-4,5 g selon revendeur) ; inertie : forme du STEP",
+   "hélices",
+   "bloc",
+   0.06
+  ],
+  [
+   "TVC / Bloc moteur / Écrou hélice haut",
+   2.509,
+   [
+    0.0,
+    0.0,
+    54.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Écrou hélice bas",
+   2.509,
+   [
+    0.0,
+    -0.0,
+    -54.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur haut 1",
+   0.927,
+   [
+    5.7,
+    5.7,
+    21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur bas 1",
+   0.927,
+   [
+    5.7,
+    5.7,
+    -21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert jonction 1",
+   0.453,
+   [
+    12.7,
+    12.7,
+    -1.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis jonction 1",
+   1.374,
+   [
+    12.7,
+    12.7,
+    -21.3
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur haut 2",
+   0.927,
+   [
+    -5.7,
+    5.7,
+    21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur bas 2",
+   0.927,
+   [
+    -5.7,
+    5.7,
+    -21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert jonction 2",
+   0.453,
+   [
+    -12.7,
+    12.7,
+    -1.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis jonction 2",
+   1.374,
+   [
+    -12.7,
+    12.7,
+    -21.3
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur haut 3",
+   0.927,
+   [
+    -5.7,
+    -5.7,
+    21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur bas 3",
+   0.927,
+   [
+    -5.7,
+    -5.7,
+    -21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert jonction 3",
+   0.453,
+   [
+    -12.7,
+    -12.7,
+    -1.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis jonction 3",
+   1.374,
+   [
+    -12.7,
+    -12.7,
+    -21.3
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur haut 4",
+   0.927,
+   [
+    5.7,
+    -5.7,
+    21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis moteur bas 4",
+   0.927,
+   [
+    5.7,
+    -5.7,
+    -21.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert jonction 4",
+   0.453,
+   [
+    12.7,
+    -12.7,
+    -1.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Vis jonction 4",
+   1.374,
+   [
+    12.7,
+    -12.7,
+    -21.3
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert pivot plusY",
+   0.453,
+   [
+    -0.0,
+    16.4,
+    0.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert pivot moinsY",
+   0.453,
+   [
+    -0.0,
+    -16.4,
+    -0.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Bloc moteur / Insert levier",
+   0.231,
+   [
+    0.0,
+    24.2,
+    22.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Roulement plusY",
+   1.554,
+   [
+    0.0,
+    25.0,
+    0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "cadre",
+   0.1
+  ],
+  [
+   "TVC / Vis pivot plusY",
+   2.029,
+   [
+    -0.0,
+    23.9,
+    0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Roulement moinsY",
+   1.554,
+   [
+    0.0,
+    -25.0,
+    -0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "cadre",
+   0.1
+  ],
+  [
+   "TVC / Vis pivot moinsY",
+   2.029,
+   [
+    -0.0,
+    -23.9,
+    -0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Insert pivot plusX",
+   0.453,
+   [
+    28.9,
+    0.0,
+    -0.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Roulement plusX",
+   1.554,
+   [
+    37.5,
+    0.0,
+    -0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.1
+  ],
+  [
+   "TVC / Vis pivot plusX",
+   2.029,
+   [
+    36.4,
+    0.0,
+    0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert pivot moinsX",
+   0.453,
+   [
+    -28.9,
+    0.0,
+    0.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Roulement moinsX",
+   1.554,
+   [
+    -37.5,
+    0.0,
+    0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.1
+  ],
+  [
+   "TVC / Vis pivot moinsX",
+   2.029,
+   [
+    -36.4,
+    0.0,
+    -0.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert poteau",
+   0.231,
+   [
+    26.7,
+    -0.0,
+    22.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Servo Y",
+   20.6,
+   [
+    -34.2,
+    43.0,
+    -5.1
+   ],
+   "catalogue : fiche Feetech (20-20,6 g)",
+   "servos",
+   "corps",
+   0.03
+  ],
+  [
+   "TVC / Palonnier Y",
+   0.801,
+   [
+    -40.0,
+    43.0,
+    13.5
+   ],
+   "alu (2.70 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Bras Y",
+   1.509,
+   [
+    -40.0,
+    38.0,
+    17.0
+   ],
+   "PETG 4 périm. + 40 % -> x 0.98",
+   "PETG TVC",
+   "corps",
+   0.03
+  ],
+  [
+   "TVC / Insert rotule bras Y",
+   0.231,
+   [
+    -40.0,
+    28.0,
+    18.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier Y 1",
+   0.28,
+   [
+    -43.5,
+    39.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier Y 2",
+   0.28,
+   [
+    -36.5,
+    39.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier Y 3",
+   0.28,
+   [
+    -36.5,
+    46.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier Y 4",
+   0.28,
+   [
+    -43.5,
+    46.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Bride Y",
+   3.0,
+   [
+    -34.2,
+    53.0,
+    -2.7
+   ],
+   "PETG 4 périm. + 40 % -> x 0.98",
+   "PETG TVC",
+   "corps",
+   0.03
+  ],
+  [
+   "TVC / Insert bride Y 1",
+   0.453,
+   [
+    -19.0,
+    49.9,
+    -2.7
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis bride Y 1",
+   0.927,
+   [
+    -19.0,
+    54.3,
+    -2.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert bride Y 2",
+   0.453,
+   [
+    -49.5,
+    49.9,
+    -2.7
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis bride Y 2",
+   0.927,
+   [
+    -49.5,
+    54.3,
+    -2.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Servo X",
+   20.6,
+   [
+    45.5,
+    35.2,
+    -5.1
+   ],
+   "catalogue : fiche Feetech (20-20,6 g)",
+   "servos",
+   "corps",
+   0.03
+  ],
+  [
+   "TVC / Palonnier X",
+   0.801,
+   [
+    45.5,
+    41.0,
+    13.5
+   ],
+   "alu (2.70 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Bras X",
+   1.509,
+   [
+    40.5,
+    41.0,
+    17.0
+   ],
+   "PETG 4 périm. + 40 % -> x 0.98",
+   "PETG TVC",
+   "corps",
+   0.03
+  ],
+  [
+   "TVC / Insert rotule bras X",
+   0.231,
+   [
+    30.5,
+    41.0,
+    18.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier X 1",
+   0.28,
+   [
+    42.0,
+    44.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier X 2",
+   0.28,
+   [
+    42.0,
+    37.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier X 3",
+   0.28,
+   [
+    49.0,
+    37.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis palonnier X 4",
+   0.28,
+   [
+    49.0,
+    44.5,
+    16.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Bride X",
+   3.0,
+   [
+    55.5,
+    35.2,
+    -2.7
+   ],
+   "PETG 4 périm. + 40 % -> x 0.98",
+   "PETG TVC",
+   "corps",
+   0.03
+  ],
+  [
+   "TVC / Insert bride X 1",
+   0.453,
+   [
+    52.4,
+    20.0,
+    -2.7
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis bride X 1",
+   0.927,
+   [
+    56.8,
+    20.0,
+    -2.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Insert bride X 2",
+   0.453,
+   [
+    52.4,
+    50.5,
+    -2.7
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Vis bride X 2",
+   0.927,
+   [
+    56.8,
+    50.5,
+    -2.7
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Rotule cardan Y",
+   0.862,
+   [
+    -2.6,
+    28.0,
+    22.0
+   ],
+   "alu (2.70 g/cm³)",
+   "visserie",
+   "bloc",
+   0.1
+  ],
+  [
+   "TVC / Vis rotule cardan y",
+   0.355,
+   [
+    0.0,
+    28.2,
+    22.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Rotule servo Y",
+   0.862,
+   [
+    -37.4,
+    28.0,
+    22.0
+   ],
+   "alu (2.70 g/cm³)",
+   "visserie",
+   "corps",
+   0.1
+  ],
+  [
+   "TVC / Vis rotule servo y",
+   0.355,
+   [
+    -40.0,
+    28.0,
+    22.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Tige Y (½ mobile)",
+   0.27,
+   [
+    -20.0,
+    28.0,
+    22.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "bloc",
+   0.05
+  ],
+  [
+   "TVC / Tige Y (½ corps)",
+   0.27,
+   [
+    -20.0,
+    28.0,
+    22.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Rotule cardan X",
+   0.862,
+   [
+    30.5,
+    2.6,
+    22.0
+   ],
+   "alu (2.70 g/cm³)",
+   "visserie",
+   "cadre",
+   0.1
+  ],
+  [
+   "TVC / Vis rotule cardan x",
+   0.355,
+   [
+    30.7,
+    -0.0,
+    22.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Rotule servo X",
+   0.862,
+   [
+    30.5,
+    38.4,
+    22.0
+   ],
+   "alu (2.70 g/cm³)",
+   "visserie",
+   "corps",
+   0.1
+  ],
+  [
+   "TVC / Vis rotule servo x",
+   0.355,
+   [
+    30.5,
+    41.0,
+    22.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "TVC / Tige X (½ mobile)",
+   0.282,
+   [
+    30.5,
+    20.5,
+    22.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "cadre",
+   0.05
+  ],
+  [
+   "TVC / Tige X (½ corps)",
+   0.282,
+   [
+    30.5,
+    20.5,
+    22.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Jupe basse",
+   70.737,
+   [
+    3.8,
+    3.8,
+    -47.9
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Cage d'admission",
+   147.552,
+   [
+    -0.0,
+    -1.1,
+    104.2
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Cône d'entrée",
+   27.442,
+   [
+    -0.0,
+    0.0,
+    139.7
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Tube batterie",
+   26.528,
+   [
+    -0.0,
+    0.5,
+    214.2
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Tube électronique",
+   39.668,
+   [
+    -0.0,
+    -0.0,
+    288.3
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Châssis électronique",
+   35.437,
+   [
+    0.3,
+    -5.2,
+    342.4
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Nez",
+   54.377,
+   [
+    0.0,
+    -0.0,
+    404.4
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Batterie 6S / Pack",
+   190.0,
+   [
+    -0.0,
+    -3.4,
+    210.5
+   ],
+   "catalogue : fiche Tattu 200 g (±10) dont ~10 g de fils/XT60/équilibrage tracés dans le câblage",
+   "batterie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert J3 0",
+   0.453,
+   [
+    28.6,
+    0.0,
+    179.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert J3 180",
+   0.453,
+   [
+    -28.6,
+    0.0,
+    179.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert J4 0",
+   0.453,
+   [
+    28.6,
+    0.0,
+    248.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert J4 180",
+   0.453,
+   [
+    -28.6,
+    0.0,
+    248.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert J5 90",
+   0.453,
+   [
+    0.0,
+    28.6,
+    334.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert J5 270",
+   0.453,
+   [
+    -0.0,
+    -28.6,
+    334.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert entree 90",
+   0.453,
+   [
+    0.0,
+    26.8,
+    161.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert entree 210",
+   0.453,
+   [
+    -23.2,
+    -13.4,
+    161.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert entree 330",
+   0.453,
+   [
+    23.2,
+    -13.4,
+    161.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert chassis 1 0",
+   0.453,
+   [
+    26.7,
+    -5.8,
+    269.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert chassis 1 180",
+   0.453,
+   [
+    -26.7,
+    -5.8,
+    269.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert chassis 2 0",
+   0.453,
+   [
+    26.7,
+    -5.8,
+    324.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert chassis 2 180",
+   0.453,
+   [
+    -26.7,
+    -5.8,
+    324.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J1 70",
+   0.62,
+   [
+    27.3,
+    75.1,
+    5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J1 160",
+   0.62,
+   [
+    -75.1,
+    27.3,
+    5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J1 250",
+   0.62,
+   [
+    -27.3,
+    -75.1,
+    5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J1 340",
+   0.62,
+   [
+    75.1,
+    -27.3,
+    5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J2 90",
+   0.62,
+   [
+    -0.0,
+    79.9,
+    -5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J2 210",
+   0.62,
+   [
+    -69.2,
+    -40.0,
+    -5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J2 280",
+   0.62,
+   [
+    13.9,
+    -78.7,
+    -5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J2 320",
+   0.62,
+   [
+    61.2,
+    -51.4,
+    -5.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J3 0",
+   0.62,
+   [
+    30.0,
+    -0.0,
+    179.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J3 180",
+   0.62,
+   [
+    -30.0,
+    0.0,
+    179.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J4 0",
+   0.62,
+   [
+    30.0,
+    -0.0,
+    248.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J4 180",
+   0.62,
+   [
+    -30.0,
+    0.0,
+    248.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J5 90",
+   0.62,
+   [
+    -0.0,
+    30.0,
+    334.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis J5 270",
+   0.62,
+   [
+    -0.0,
+    -30.0,
+    334.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis entree 90",
+   0.843,
+   [
+    -0.0,
+    26.8,
+    167.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis entree 210",
+   0.843,
+   [
+    -23.2,
+    -13.4,
+    167.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis entree 330",
+   0.843,
+   [
+    23.2,
+    -13.4,
+    167.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis chassis 1 0",
+   0.62,
+   [
+    29.5,
+    -5.8,
+    269.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis chassis 1 180",
+   0.62,
+   [
+    -29.5,
+    -5.8,
+    269.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis chassis 2 0",
+   0.62,
+   [
+    29.5,
+    -5.8,
+    324.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis chassis 2 180",
+   0.62,
+   [
+    -29.5,
+    -5.8,
+    324.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "ESC",
+   15.8,
+   [
+    -0.0,
+    -13.8,
+    300.1
+   ],
+   "catalogue : fiche Holybro (variante Hobbywing XRotor 65A 4in1 Lite : ~16-18 g, dans la plage)",
+   "électronique",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESC 1",
+   0.453,
+   [
+    15.2,
+    -9.4,
+    316.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESC 2",
+   0.453,
+   [
+    -15.3,
+    -9.4,
+    316.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESC 3",
+   0.453,
+   [
+    -15.3,
+    -9.4,
+    285.8
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESC 4",
+   0.453,
+   [
+    15.2,
+    -9.4,
+    285.8
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "IMU",
+   2.0,
+   [
+    -0.0,
+    -10.8,
+    412.0
+   ],
+   "catalogue : estimation (carte 20x20)",
+   "électronique",
+   "corps",
+   0.15
+  ],
+  [
+   "Insert IMU 1",
+   0.231,
+   [
+    10.0,
+    -8.2,
+    407.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert IMU 2",
+   0.231,
+   [
+    -10.0,
+    -8.2,
+    407.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Bus servo",
+   8.0,
+   [
+    -2.1,
+    3.2,
+    412.7
+   ],
+   "catalogue : à peser",
+   "électronique",
+   "corps",
+   0.25
+  ],
+  [
+   "Insert Bus servo 1",
+   0.231,
+   [
+    14.0,
+    -1.4,
+    433.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert Bus servo 2",
+   0.231,
+   [
+    -14.0,
+    -1.4,
+    433.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert Bus servo 3",
+   0.231,
+   [
+    -14.0,
+    -1.4,
+    396.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert Bus servo 4",
+   0.231,
+   [
+    14.0,
+    -1.4,
+    396.5
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "ESP32",
+   14.3,
+   [
+    0.0,
+    1.6,
+    360.8
+   ],
+   "catalogue : fiche Waveshare",
+   "électronique",
+   "corps",
+   0.1
+  ],
+  [
+   "Insert ESP32 1",
+   0.231,
+   [
+    10.9,
+    -1.4,
+    390.8
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESP32 2",
+   0.231,
+   [
+    -10.9,
+    -1.4,
+    390.8
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESP32 3",
+   0.231,
+   [
+    -10.9,
+    -1.4,
+    331.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert ESP32 4",
+   0.231,
+   [
+    10.9,
+    -1.4,
+    331.2
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Baromètre",
+   1.5,
+   [
+    3.8,
+    -11.9,
+    388.0
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.2
+  ],
+  [
+   "Insert Baromètre 1",
+   0.231,
+   [
+    -14.2,
+    -8.2,
+    396.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert Baromètre 2",
+   0.231,
+   [
+    -14.2,
+    -8.2,
+    380.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Silentbloc ESC 1",
+   0.1,
+   [
+    15.2,
+    -12.5,
+    316.2
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.5
+  ],
+  [
+   "Silentbloc ESC 2",
+   0.1,
+   [
+    -15.2,
+    -12.5,
+    316.2
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.5
+  ],
+  [
+   "Silentbloc ESC 3",
+   0.1,
+   [
+    -15.2,
+    -12.5,
+    285.8
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.5
+  ],
+  [
+   "Silentbloc ESC 4",
+   0.1,
+   [
+    15.2,
+    -12.5,
+    285.8
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.5
+  ],
+  [
+   "Vis ESC 1",
+   0.927,
+   [
+    15.2,
+    -13.4,
+    316.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESC 2",
+   0.927,
+   [
+    15.2,
+    -13.4,
+    285.8
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESC 3",
+   0.927,
+   [
+    -15.3,
+    -13.4,
+    316.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESC 4",
+   0.927,
+   [
+    -15.3,
+    -13.4,
+    285.8
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis IMU 1",
+   0.355,
+   [
+    10.0,
+    -11.8,
+    407.1
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis IMU 2",
+   0.355,
+   [
+    -10.0,
+    -11.8,
+    407.1
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis Bus servo 1",
+   0.28,
+   [
+    14.0,
+    1.4,
+    433.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis Bus servo 2",
+   0.28,
+   [
+    -14.0,
+    1.4,
+    433.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis Bus servo 3",
+   0.355,
+   [
+    14.0,
+    2.2,
+    396.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis Bus servo 4",
+   0.355,
+   [
+    -14.0,
+    2.2,
+    396.5
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESP32 1",
+   0.28,
+   [
+    -10.9,
+    1.4,
+    331.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESP32 2",
+   0.28,
+   [
+    10.9,
+    1.4,
+    331.2
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESP32 3",
+   0.28,
+   [
+    -10.9,
+    1.4,
+    390.9
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis ESP32 4",
+   0.28,
+   [
+    10.9,
+    1.4,
+    390.9
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis Baromètre 1",
+   0.28,
+   [
+    -14.2,
+    -11.0,
+    396.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis Baromètre 2",
+   0.28,
+   [
+    -14.2,
+    -11.0,
+    380.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Aileron 80",
+   17.885,
+   [
+    18.5,
+    104.8,
+    -58.2
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Insert aileron 80 haut 1",
+   0.453,
+   [
+    22.3,
+    76.6,
+    -14.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 80 haut 1",
+   0.62,
+   [
+    5.3,
+    82.0,
+    -14.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 80 haut 2",
+   0.453,
+   [
+    5.2,
+    79.6,
+    -14.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 80 haut 2",
+   0.62,
+   [
+    23.0,
+    78.8,
+    -14.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 80 bas 1",
+   0.453,
+   [
+    22.3,
+    76.6,
+    -84.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 80 bas 1",
+   0.62,
+   [
+    5.3,
+    82.0,
+    -84.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 80 bas 2",
+   0.453,
+   [
+    5.2,
+    79.6,
+    -84.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 80 bas 2",
+   0.62,
+   [
+    23.0,
+    78.8,
+    -84.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Aileron 200",
+   17.885,
+   [
+    -100.0,
+    -36.4,
+    -58.2
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Insert aileron 200 haut 1",
+   0.453,
+   [
+    -77.5,
+    -19.0,
+    -14.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 200 haut 1",
+   0.62,
+   [
+    -73.6,
+    -36.4,
+    -14.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 200 haut 2",
+   0.453,
+   [
+    -71.6,
+    -35.3,
+    -14.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 200 haut 2",
+   0.62,
+   [
+    -79.8,
+    -19.5,
+    -14.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 200 bas 1",
+   0.453,
+   [
+    -77.5,
+    -19.0,
+    -84.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 200 bas 1",
+   0.62,
+   [
+    -73.6,
+    -36.4,
+    -84.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 200 bas 2",
+   0.453,
+   [
+    -71.6,
+    -35.3,
+    -84.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 200 bas 2",
+   0.62,
+   [
+    -79.8,
+    -19.5,
+    -84.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Aileron 320",
+   17.885,
+   [
+    81.5,
+    -68.4,
+    -58.2
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "Insert aileron 320 haut 1",
+   0.453,
+   [
+    55.2,
+    -57.7,
+    -14.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 320 haut 1",
+   0.62,
+   [
+    68.3,
+    -45.6,
+    -14.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 320 haut 2",
+   0.453,
+   [
+    66.4,
+    -44.3,
+    -14.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 320 haut 2",
+   0.62,
+   [
+    56.8,
+    -59.4,
+    -14.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 320 bas 1",
+   0.453,
+   [
+    55.2,
+    -57.7,
+    -84.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 320 bas 1",
+   0.62,
+   [
+    68.3,
+    -45.6,
+    -84.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert aileron 320 bas 2",
+   0.453,
+   [
+    66.4,
+    -44.3,
+    -84.0
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis aileron 320 bas 2",
+   0.62,
+   [
+    56.8,
+    -59.4,
+    -84.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "BEC",
+   18.0,
+   [
+    0.0,
+    -13.1,
+    351.5
+   ],
+   "catalogue : fiche Matek",
+   "électronique",
+   "corps",
+   0.1
+  ],
+  [
+   "Insert BEC 1",
+   0.231,
+   [
+    14.7,
+    -8.2,
+    374.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis BEC 1",
+   0.404,
+   [
+    -14.7,
+    -14.3,
+    374.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert BEC 2",
+   0.231,
+   [
+    -14.7,
+    -8.2,
+    374.4
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis BEC 2",
+   0.404,
+   [
+    14.7,
+    -14.3,
+    374.4
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert BEC 3",
+   0.231,
+   [
+    -14.7,
+    -8.2,
+    327.6
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis BEC 3",
+   0.404,
+   [
+    -14.7,
+    -14.3,
+    327.6
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert BEC 4",
+   0.231,
+   [
+    14.7,
+    -8.2,
+    327.6
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis BEC 4",
+   0.404,
+   [
+    14.7,
+    -14.3,
+    327.6
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Capteur hauteur",
+   4.5,
+   [
+    57.4,
+    59.2,
+    -79.6
+   ],
+   "catalogue : fiche MicoAir",
+   "électronique",
+   "corps",
+   0.1
+  ],
+  [
+   "Insert capteur 1",
+   0.231,
+   [
+    62.8,
+    71.2,
+    -79.3
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis capteur 1",
+   0.28,
+   [
+    62.8,
+    71.2,
+    -76.8
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert capteur 2",
+   0.231,
+   [
+    71.2,
+    62.8,
+    -79.3
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis capteur 2",
+   0.28,
+   [
+    71.2,
+    62.8,
+    -76.8
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert capteur 3",
+   0.231,
+   [
+    45.6,
+    54.1,
+    -79.3
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis capteur 3",
+   0.28,
+   [
+    45.6,
+    54.1,
+    -76.8
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert capteur 4",
+   0.231,
+   [
+    54.1,
+    45.6,
+    -79.3
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis capteur 4",
+   0.28,
+   [
+    54.1,
+    45.6,
+    -76.8
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "GPS",
+   7.5,
+   [
+    0.1,
+    0.1,
+    443.0
+   ],
+   "catalogue : fiche Foxeer",
+   "électronique",
+   "corps",
+   0.1
+  ],
+  [
+   "Caméra FPV",
+   3.0,
+   [
+    -0.0,
+    0.0,
+    475.5
+   ],
+   "catalogue : fiche Caddx",
+   "électronique",
+   "corps",
+   0.15
+  ],
+  [
+   "Traîneau baie vidéo",
+   9.806,
+   [
+    0.1,
+    1.1,
+    130.1
+   ],
+   "PETG coque pleine x 0.98",
+   "PETG coques",
+   "corps",
+   0.07
+  ],
+  [
+   "VTX",
+   1.4,
+   [
+    0.1,
+    -2.9,
+    133.9
+   ],
+   "catalogue : fiche Rush",
+   "électronique",
+   "corps",
+   0.15
+  ],
+  [
+   "Antenne vidéo",
+   1.6,
+   [
+    -0.0,
+    -3.5,
+    98.3
+   ],
+   "catalogue : fiche Foxeer",
+   "électronique",
+   "corps",
+   0.15
+  ],
+  [
+   "Récepteur ELRS",
+   5.0,
+   [
+    -9.4,
+    -2.4,
+    309.8
+   ],
+   "catalogue : fiche RadioMaster (antennes à part)",
+   "électronique",
+   "corps",
+   0.15
+  ],
+  [
+   "Pont UART",
+   2.0,
+   [
+    0.2,
+    -2.2,
+    279.4
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.25
+  ],
+  [
+   "Adhésif pont UART",
+   0.1,
+   [
+    -0.0,
+    -4.0,
+    279.5
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.5
+  ],
+  [
+   "Condensateur ESC",
+   2.5,
+   [
+    -0.0,
+    -12.3,
+    269.5
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.2
+  ],
+  [
+   "Buzzer de détresse",
+   5.0,
+   [
+    0.0,
+    6.4,
+    133.0
+   ],
+   "catalogue : fiche VIFLY",
+   "électronique",
+   "corps",
+   0.15
+  ],
+  [
+   "Adhésif récepteur",
+   0.1,
+   [
+    -10.0,
+    -4.0,
+    310.0
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.5
+  ],
+  [
+   "Antenne radio A",
+   1.8,
+   [
+    24.0,
+    7.6,
+    360.0
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.2
+  ],
+  [
+   "Antenne radio B",
+   1.8,
+   [
+    -0.0,
+    11.6,
+    296.5
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.2
+  ],
+  [
+   "Bride GPS",
+   0.826,
+   [
+    0.0,
+    0.0,
+    447.4
+   ],
+   "PETG 4 périm. + 40 % -> x 0.98",
+   "PETG pièces massives",
+   "corps",
+   0.03
+  ],
+  [
+   "Insert GPS d",
+   0.231,
+   [
+    13.0,
+    -0.0,
+    444.8
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis bride GPS d",
+   0.28,
+   [
+    13.0,
+    -0.0,
+    447.6
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert GPS g",
+   0.231,
+   [
+    -13.0,
+    -0.0,
+    444.8
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis bride GPS g",
+   0.28,
+   [
+    -13.0,
+    -0.0,
+    447.6
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Bouchon caméra",
+   1.515,
+   [
+    -0.0,
+    0.0,
+    465.5
+   ],
+   "PETG 4 périm. + 40 % -> x 0.98",
+   "PETG pièces massives",
+   "corps",
+   0.03
+  ],
+  [
+   "Insert bouchon d",
+   0.231,
+   [
+    12.5,
+    0.0,
+    468.3
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis bouchon d",
+   0.28,
+   [
+    12.5,
+    0.0,
+    465.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Insert bouchon g",
+   0.231,
+   [
+    -12.5,
+    0.0,
+    468.3
+   ],
+   "laiton (8.50 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Vis bouchon g",
+   0.28,
+   [
+    -12.5,
+    0.0,
+    465.0
+   ],
+   "acier (7.90 g/cm³)",
+   "visserie",
+   "corps",
+   0.05
+  ],
+  [
+   "Coaxiaux antennes",
+   1.5,
+   [
+    6.9,
+    0.5,
+    268.6
+   ],
+   "catalogue : estimation",
+   "électronique",
+   "corps",
+   0.3
+  ],
+  [
+   "Câblage / Moteur haut phase A (mobile)",
+   0.468,
+   [
+    21.5,
+    -8.5,
+    19.7
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "bloc",
+   0.15
+  ],
+  [
+   "Câblage / Moteur haut phase A",
+   4.652,
+   [
+    37.6,
+    -13.9,
+    195.1
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Moteur haut phase B (mobile)",
+   0.506,
+   [
+    21.3,
+    -7.4,
+    18.3
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "bloc",
+   0.15
+  ],
+  [
+   "Câblage / Moteur haut phase B",
+   4.648,
+   [
+    39.8,
+    -13.8,
+    192.5
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Moteur haut phase C (mobile)",
+   0.476,
+   [
+    21.7,
+    -5.9,
+    19.2
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "bloc",
+   0.15
+  ],
+  [
+   "Câblage / Moteur haut phase C",
+   4.601,
+   [
+    38.7,
+    -12.2,
+    192.1
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Moteur bas phase A (mobile)",
+   0.577,
+   [
+    -21.8,
+    -5.9,
+    -19.1
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "bloc",
+   0.15
+  ],
+  [
+   "Câblage / Moteur bas phase A",
+   4.806,
+   [
+    -41.1,
+    -13.3,
+    182.8
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Moteur bas phase B (mobile)",
+   0.609,
+   [
+    -21.3,
+    -6.0,
+    -18.4
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "bloc",
+   0.15
+  ],
+  [
+   "Câblage / Moteur bas phase B",
+   4.841,
+   [
+    -39.4,
+    -14.7,
+    186.3
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Moteur bas phase C (mobile)",
+   0.58,
+   [
+    -22.1,
+    -4.6,
+    -17.6
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "bloc",
+   0.15
+  ],
+  [
+   "Câblage / Moteur bas phase C",
+   4.78,
+   [
+    -38.9,
+    -12.9,
+    185.3
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC -> MR30 haut phase A",
+   0.427,
+   [
+    22.4,
+    -16.9,
+    328.5
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC -> MR30 haut phase B",
+   0.467,
+   [
+    22.5,
+    -12.8,
+    326.4
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC -> MR30 haut phase C",
+   0.385,
+   [
+    22.3,
+    -14.7,
+    330.6
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC -> MR30 bas phase A",
+   0.427,
+   [
+    -22.4,
+    -16.9,
+    328.5
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC -> MR30 bas phase B",
+   0.467,
+   [
+    -22.5,
+    -12.8,
+    326.4
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC -> MR30 bas phase C",
+   0.385,
+   [
+    -22.3,
+    -14.7,
+    330.6
+   ],
+   "cuivre + isolant AWG18 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Servo X GND",
+   0.849,
+   [
+    35.9,
+    26.7,
+    172.9
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Servo X V+",
+   0.843,
+   [
+    34.4,
+    27.1,
+    171.8
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Servo X signal",
+   0.835,
+   [
+    35.1,
+    25.3,
+    171.9
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Servo Y GND",
+   0.631,
+   [
+    -34.1,
+    32.4,
+    120.7
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Servo Y V+",
+   0.636,
+   [
+    -34.8,
+    33.0,
+    121.1
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Servo Y signal",
+   0.63,
+   [
+    -34.9,
+    31.9,
+    121.7
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MTF-01 GND",
+   0.64,
+   [
+    39.8,
+    32.3,
+    134.1
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MTF-01 5V",
+   0.643,
+   [
+    39.8,
+    33.2,
+    135.4
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MTF-01 RX",
+   0.648,
+   [
+    38.6,
+    31.6,
+    137.0
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MTF-01 TX",
+   0.645,
+   [
+    40.6,
+    31.5,
+    134.9
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Batterie - (noir, 65 mm)",
+   1.021,
+   [
+    -17.1,
+    17.9,
+    251.9
+   ],
+   "cuivre + isolant AWG12 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Batterie + (rouge, 65 mm)",
+   0.902,
+   [
+    -6.1,
+    21.5,
+    251.8
+   ],
+   "cuivre + isolant AWG12 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Rallonge batterie + (rouge)",
+   4.814,
+   [
+    -12.5,
+    16.3,
+    350.1
+   ],
+   "cuivre + isolant AWG12 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Rallonge batterie - (noir)",
+   4.678,
+   [
+    -17.7,
+    17.5,
+    347.7
+   ],
+   "cuivre + isolant AWG12 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC BAT+ -> XT60 gare (rouge)",
+   3.4,
+   [
+    -20.6,
+    -6.9,
+    313.5
+   ],
+   "cuivre + isolant AWG12 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC BAT- -> XT60 gare (noir)",
+   4.489,
+   [
+    -18.5,
+    -4.3,
+    303.6
+   ],
+   "cuivre + isolant AWG12 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Patte condensateur (vers BAT-)",
+   0.02,
+   [
+    11.1,
+    -14.2,
+    273.9
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Patte condensateur (vers BAT+)",
+   0.045,
+   [
+    4.0,
+    -16.6,
+    275.0
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 1 (45 mm)",
+   0.053,
+   [
+    7.6,
+    20.4,
+    255.5
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 2 (45 mm)",
+   0.052,
+   [
+    9.2,
+    19.4,
+    255.5
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 3 (45 mm)",
+   0.052,
+   [
+    10.8,
+    18.4,
+    255.6
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 4 (45 mm)",
+   0.052,
+   [
+    12.3,
+    17.3,
+    255.6
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 5 (45 mm)",
+   0.054,
+   [
+    13.9,
+    16.3,
+    255.5
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 6 (45 mm)",
+   0.057,
+   [
+    15.4,
+    15.3,
+    255.5
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Équilibrage batterie 7 (45 mm)",
+   0.06,
+   [
+    16.9,
+    14.3,
+    255.4
+   ],
+   "cuivre + isolant AWG24 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / BEC VIN (rouge)",
+   0.33,
+   [
+    -5.6,
+    -18.0,
+    303.9
+   ],
+   "cuivre + isolant AWG20 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / BEC GND (noir)",
+   0.328,
+   [
+    6.5,
+    -18.0,
+    304.0
+   ],
+   "cuivre + isolant AWG20 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / 7,2 V servos (orange)",
+   0.352,
+   [
+    -12.9,
+    -10.6,
+    397.7
+   ],
+   "cuivre + isolant AWG22 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GND servos (noir)",
+   0.385,
+   [
+    -11.8,
+    -10.4,
+    399.7
+   ],
+   "cuivre + isolant AWG22 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / 5 V BEC -> nœud (rouge)",
+   0.544,
+   [
+    2.6,
+    -15.1,
+    337.2
+   ],
+   "cuivre + isolant AWG22 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GND BEC -> nœud (noir)",
+   0.546,
+   [
+    4.5,
+    -15.9,
+    337.1
+   ],
+   "cuivre + isolant AWG22 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / 5 V nœud -> ESP32 5V0 (rouge)",
+   0.057,
+   [
+    14.7,
+    1.0,
+    348.3
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GND nœud -> ESP32 GND (noir)",
+   0.064,
+   [
+    16.1,
+    1.1,
+    347.0
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC GND",
+   0.089,
+   [
+    6.5,
+    -5.3,
+    326.4
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC VBAT",
+   0.142,
+   [
+    2.2,
+    -4.0,
+    340.4
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC CURRENT",
+   0.145,
+   [
+    2.2,
+    -3.8,
+    342.2
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC TLM",
+   0.14,
+   [
+    12.1,
+    -3.5,
+    295.3
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC M1",
+   0.104,
+   [
+    3.8,
+    -4.6,
+    330.3
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / ESC M2",
+   0.102,
+   [
+    4.6,
+    -4.9,
+    329.3
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 SDA ESP32 -> IMU",
+   0.121,
+   [
+    13.8,
+    -5.9,
+    401.5
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 SCL ESP32 -> IMU",
+   0.131,
+   [
+    13.6,
+    -6.0,
+    402.3
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 VIN ESP32 -> IMU",
+   0.124,
+   [
+    12.1,
+    -6.9,
+    409.2
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 GND ESP32 -> IMU",
+   0.093,
+   [
+    -16.8,
+    -5.9,
+    406.3
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 SDA IMU -> baromètre (3,3 V)",
+   0.091,
+   [
+    15.8,
+    -13.4,
+    412.3
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 SCL IMU -> baromètre (3,3 V)",
+   0.099,
+   [
+    14.5,
+    -13.4,
+    412.5
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 VIN IMU -> baromètre (3,3 V)",
+   0.101,
+   [
+    11.0,
+    -13.5,
+    415.9
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C0 GND IMU -> baromètre (3,3 V)",
+   0.102,
+   [
+    11.6,
+    -13.5,
+    415.3
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C1 SDA ESP32 -> pont",
+   0.106,
+   [
+    14.5,
+    1.0,
+    325.7
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / I2C1 SCL ESP32 -> pont",
+   0.095,
+   [
+    15.6,
+    1.1,
+    322.7
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / 5 V nœud -> pont VCC",
+   0.12,
+   [
+    9.5,
+    1.5,
+    323.0
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GND nœud -> pont GND",
+   0.127,
+   [
+    9.1,
+    2.3,
+    322.6
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / UART GPIO15 TX -> H2 TX",
+   0.094,
+   [
+    16.9,
+    2.2,
+    397.8
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / UART GPIO16 RX <- H2 RX",
+   0.103,
+   [
+    17.9,
+    2.2,
+    397.5
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / UART GND -> H2 GND",
+   0.109,
+   [
+    19.2,
+    1.5,
+    397.8
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare servo DATA -> embase 1",
+   0.067,
+   [
+    6.1,
+    12.8,
+    392.1
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare servo V+ -> embase 1",
+   0.071,
+   [
+    5.2,
+    13.2,
+    392.9
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare servo GND -> embase 1",
+   0.078,
+   [
+    4.6,
+    13.7,
+    393.9
+   ],
+   "cuivre + isolant AWG26 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GPS TX -> RX1",
+   0.097,
+   [
+    19.1,
+    3.7,
+    409.8
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GPS RX <- TX1",
+   0.092,
+   [
+    18.6,
+    3.4,
+    410.4
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GPS SDA",
+   0.096,
+   [
+    18.0,
+    3.8,
+    407.6
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GPS SCL",
+   0.1,
+   [
+    17.8,
+    4.4,
+    406.5
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GPS 5V",
+   0.116,
+   [
+    19.4,
+    3.5,
+    401.8
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / GPS GND",
+   0.118,
+   [
+    19.8,
+    3.3,
+    402.4
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / RP4TD RX <- TX2",
+   0.093,
+   [
+    -13.9,
+    1.3,
+    335.7
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / RP4TD TX -> RX2",
+   0.092,
+   [
+    -14.9,
+    1.3,
+    338.9
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / RP4TD 5V",
+   0.089,
+   [
+    -0.0,
+    1.2,
+    326.3
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / RP4TD GND",
+   0.036,
+   [
+    -16.7,
+    1.6,
+    325.0
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Baie 5V VTX",
+   0.327,
+   [
+    -0.9,
+    17.7,
+    242.2
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Baie GND VTX",
+   0.327,
+   [
+    -0.6,
+    18.5,
+    241.0
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Baie VID",
+   0.322,
+   [
+    -1.1,
+    17.9,
+    239.7
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Baie SA",
+   0.319,
+   [
+    -0.4,
+    16.9,
+    238.8
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Baie 5V buzzer",
+   0.298,
+   [
+    0.5,
+    18.8,
+    250.3
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Baie GND buzzer",
+   0.298,
+   [
+    1.0,
+    19.8,
+    249.4
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare baie 5V (châssis)",
+   0.109,
+   [
+    3.6,
+    5.4,
+    384.4
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare baie GND (châssis)",
+   0.107,
+   [
+    5.8,
+    4.9,
+    384.2
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare baie SA (châssis)",
+   0.093,
+   [
+    5.5,
+    7.1,
+    384.5
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare baie VID (châssis)",
+   0.191,
+   [
+    -11.0,
+    0.2,
+    417.1
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare MTF-01 TX (châssis)",
+   0.193,
+   [
+    14.3,
+    4.6,
+    337.3
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare MTF-01 RX (châssis)",
+   0.191,
+   [
+    14.3,
+    4.6,
+    336.4
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare MTF-01 5V (châssis)",
+   0.072,
+   [
+    15.4,
+    4.9,
+    379.6
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gare MTF-01 GND (châssis)",
+   0.074,
+   [
+    16.1,
+    5.0,
+    380.1
+   ],
+   "cuivre + isolant AWGSH (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Caméra V+ (châssis)",
+   0.057,
+   [
+    -9.4,
+    -20.6,
+    393.0
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Caméra GND (châssis)",
+   0.057,
+   [
+    -6.5,
+    -20.5,
+    392.9
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Caméra V+ (module nez)",
+   0.142,
+   [
+    -0.2,
+    -3.0,
+    453.9
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Caméra GND (module nez)",
+   0.149,
+   [
+    -0.2,
+    -2.6,
+    453.1
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Caméra VID (module nez)",
+   0.138,
+   [
+    0.1,
+    -2.7,
+    452.9
+   ],
+   "cuivre + isolant AWG28 (cablage.json)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / Gaine tressée moteur haut",
+   0.98,
+   [
+    37.1,
+    -13.4,
+    201.6
+   ],
+   "gaine PET tressée",
+   "câblage",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / Gaine tressée moteur bas",
+   0.983,
+   [
+    -37.3,
+    -13.4,
+    201.0
+   ],
+   "gaine PET tressée",
+   "câblage",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / Gaine tressée servo X + MTF-01",
+   0.866,
+   [
+    34.9,
+    24.4,
+    178.7
+   ],
+   "gaine PET tressée",
+   "câblage",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / Gaine tressée câble servo Y",
+   0.675,
+   [
+    -34.5,
+    31.7,
+    127.9
+   ],
+   "gaine PET tressée",
+   "câblage",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / Gaine tressée câble MTF-01 (bague)",
+   0.124,
+   [
+    59.2,
+    61.3,
+    -8.4
+   ],
+   "gaine PET tressée",
+   "câblage",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / Gaine tressée faisceau baie",
+   0.425,
+   [
+    1.1,
+    21.4,
+    254.0
+   ],
+   "gaine PET tressée",
+   "câblage",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / MR30 moteur haut (MR30 femelle, ESC)",
+   1.1,
+   [
+    20.5,
+    -15.8,
+    350.0
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MR30 moteur haut (MR30 mâle, moteur)",
+   1.1,
+   [
+    20.5,
+    -15.8,
+    379.0
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MR30 moteur bas (MR30 femelle, ESC)",
+   1.1,
+   [
+    -20.5,
+    -15.8,
+    350.0
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / MR30 moteur bas (MR30 mâle, moteur)",
+   1.1,
+   [
+    -20.5,
+    -15.8,
+    379.0
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / XT60 mâle (ESC, gare)",
+   3.2,
+   [
+    -22.0,
+    8.8,
+    353.5
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / XT60 femelle (rallonge batterie, gare)",
+   3.2,
+   [
+    -22.0,
+    8.8,
+    383.5
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM04 baie (SMP-04V-BC, châssis)",
+   0.35,
+   [
+    -14.8,
+    9.5,
+    377.7
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM04 baie (SMR-04V-B, module)",
+   0.55,
+   [
+    -14.8,
+    9.5,
+    347.8
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM03 servo (SMP-03V-BC, châssis)",
+   0.28,
+   [
+    -1.0,
+    9.5,
+    377.7
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM03 servo (SMR-03V-B, module)",
+   0.42,
+   [
+    -1.0,
+    9.5,
+    347.8
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM04 mtf (SMP-04V-BC, châssis)",
+   0.35,
+   [
+    10.2,
+    9.5,
+    377.7
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM04 mtf (SMR-04V-B, module)",
+   0.55,
+   [
+    10.2,
+    9.5,
+    347.8
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM03 caméra (SMR-03V-B, châssis)",
+   0.42,
+   [
+    -2.5,
+    -19.2,
+    410.8
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / JST SM03 caméra (SMP-03V-BC, module)",
+   0.28,
+   [
+    -2.5,
+    -19.2,
+    440.7
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / XT60 femelle (batterie)",
+   3.2,
+   [
+    -15.5,
+    15.9,
+    259.0
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Câblage / XT60 mâle (rallonge)",
+   3.2,
+   [
+    -15.5,
+    15.9,
+    289.0
+   ],
+   "connecteur (catalogue)",
+   "câblage",
+   "corps",
+   0.15
+  ],
+  [
+   "Porte-câbles / Pince longeron Moteur haut 1",
+   0.98,
+   [
+    81.6,
+    -4.6,
+    22.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Moteur haut 2",
+   0.98,
+   [
+    81.6,
+    -4.6,
+    35.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Moteur haut 1",
+   1.12,
+   [
+    68.5,
+    0.0,
+    60.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Moteur haut 2",
+   1.12,
+   [
+    68.5,
+    0.0,
+    72.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Moteur haut 1",
+   1.34,
+   [
+    58.8,
+    0.0,
+    111.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Moteur haut 2",
+   1.33,
+   [
+    47.5,
+    0.0,
+    129.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Moteur bas 1",
+   0.98,
+   [
+    -81.6,
+    -4.6,
+    22.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Moteur bas 2",
+   0.98,
+   [
+    -81.6,
+    -4.6,
+    35.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Moteur bas 1",
+   1.12,
+   [
+    -68.5,
+    0.0,
+    60.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Moteur bas 2",
+   1.12,
+   [
+    -68.5,
+    0.0,
+    72.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Moteur bas 1",
+   1.34,
+   [
+    -58.8,
+    0.0,
+    111.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Moteur bas 2",
+   1.33,
+   [
+    -47.5,
+    0.0,
+    129.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Servo X et MTF 1",
+   0.92,
+   [
+    60.9,
+    54.4,
+    22.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Servo X et MTF 2",
+   0.92,
+   [
+    60.9,
+    54.4,
+    35.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Servo X et MTF 1",
+   1.09,
+   [
+    48.4,
+    48.4,
+    60.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Servo X et MTF 2",
+   1.09,
+   [
+    48.4,
+    48.4,
+    72.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Servo X et MTF 1",
+   1.3,
+   [
+    41.6,
+    41.6,
+    111.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Servo X et MTF 2",
+   1.29,
+   [
+    33.6,
+    33.6,
+    129.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Servo Y 1",
+   0.91,
+   [
+    -60.9,
+    54.4,
+    22.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince longeron Servo Y 2",
+   0.91,
+   [
+    -60.9,
+    54.4,
+    35.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Servo Y 1",
+   1.09,
+   [
+    -48.4,
+    48.4,
+    60.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince nervure Servo Y 2",
+   1.09,
+   [
+    -48.4,
+    48.4,
+    72.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Servo Y 1",
+   1.31,
+   [
+    -41.6,
+    41.6,
+    111.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince cône Servo Y 2",
+   1.29,
+   [
+    -33.6,
+    33.6,
+    129.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince rail Moteur haut",
+   1.17,
+   [
+    50.0,
+    -11.0,
+    6.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet batterie 0 205",
+   0.95,
+   [
+    25.5,
+    0.0,
+    205.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet batterie 180 205",
+   0.82,
+   [
+    -25.5,
+    0.0,
+    205.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet batterie 0 230",
+   0.95,
+   [
+    25.5,
+    0.0,
+    230.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet batterie 180 230",
+   0.82,
+   [
+    -25.5,
+    0.0,
+    230.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet avant 205",
+   0.72,
+   [
+    0.0,
+    25.5,
+    205.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet avant 230",
+   0.72,
+   [
+    0.0,
+    25.5,
+    230.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Crochet avant 312",
+   1.25,
+   [
+    0.0,
+    25.5,
+    312.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Pince plaque droite GPS",
+   1.16,
+   [
+    23.0,
+    -5.8,
+    404.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Manchon MR30 moteur haut",
+   2.21,
+   [
+    23.0,
+    -5.8,
+    348.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Manchon MR30 moteur bas",
+   2.21,
+   [
+    -23.0,
+    -5.8,
+    348.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Manchon XT60 gare",
+   3.0,
+   [
+    -23.0,
+    -5.8,
+    351.0
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Gare avant",
+   10.19,
+   [
+    0.0,
+    2.0,
+    393.5
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Porte-câbles / Gare caméra",
+   3.89,
+   [
+    0.0,
+    -11.6,
+    404.2
+   ],
+   "PETG + vis M2 + insert",
+   "porte-câbles",
+   "corps",
+   0.2
+  ],
+  [
+   "Câblage / épissures, thermo, MOSFET, diviseur, prise XH-7 (estimé)",
+   2.5,
+   [
+    5.0,
+    5.0,
+    300.0
+   ],
+   "estimé",
+   "câblage",
+   "corps",
+   0.5
+  ]
+ ]
+}

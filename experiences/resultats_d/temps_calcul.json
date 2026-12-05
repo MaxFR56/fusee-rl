@@ -1,0 +1,67 @@
+{
+ "hypothese_esp32_MFLOPS": 50.0,
+ "cpu": "cpu:0",
+ "gpu": "cuda:0",
+ "detail_flop_mpc": {
+  "linearisation": 1511180.0,
+  "riccati_par_pas": 44324.0,
+  "passe_avant_par_pas": 2287.0,
+  "cout_trajectoire": 2477.0
+ },
+ "cpu_une_instance": {
+  "estimateur (KF 7 états)": {
+   "temps_ms": 0.015770199825055897,
+   "flop": 8285.0,
+   "esp32_ms_estime": 0.1657
+  },
+  "cascade PID": {
+   "temps_ms": 0.013839320163242519,
+   "flop": 439.0,
+   "esp32_ms_estime": 0.00878
+  },
+  "LQR": {
+   "temps_ms": 0.013788819778710604,
+   "flop": 530.0,
+   "esp32_ms_estime": 0.0106
+  },
+  "guidage ZEM/ZEV": {
+   "temps_ms": 0.017468000296503305,
+   "flop": 687.0,
+   "esp32_ms_estime": 0.01374
+  },
+  "MPC : résolution (2 itérations iLQR, N = 20)": {
+   "temps_ms": 1.1537421509274282,
+   "flop": 5324104.0,
+   "esp32_ms_estime": 106.48208
+  },
+  "MPC : résolution (4 itérations iLQR, N = 20)": {
+   "temps_ms": 2.333707750949543,
+   "flop": 10606548.0,
+   "esp32_ms_estime": 212.13096
+  },
+  "MPC : résolution (6 itérations iLQR, N = 20)": {
+   "temps_ms": 3.000514100131113,
+   "flop": 15888992.0,
+   "esp32_ms_estime": 317.77984
+  },
+  "MPC : retour d état entre deux résolutions": {
+   "temps_ms": 0.084146200097166,
+   "flop": 386.0,
+   "esp32_ms_estime": 0.00772
+  }
+ },
+ "gpu_campagne_mpc": {
+  "duree_par_batterie_s": {
+   "N__mpc": 89.84313249588013,
+   "V__mpc": 74.7040319442749,
+   "U-etats__mpc": 67.43874096870422,
+   "U-vent__mpc": 71.48675322532654,
+   "U-modele__mpc": 88.54195761680603,
+   "U-capteurs__mpc": 90.19024634361267,
+   "U-tout__mpc": 85.98213243484497
+  },
+  "episodes": 1000,
+  "s_simulees_par_episode": 32.0,
+  "resolutions_par_episode": 800
+ }
+}

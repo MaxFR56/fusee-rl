@@ -1,0 +1,47 @@
+# Environnement Python et caches
+.venv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Réglages locaux d'éditeur et secrets
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+
+# Sorties de make et fichiers temporaires
+/build/
+*.err
+nohup.out
+*.lock
+experiences/resultats_i/.file_attente.txt
+
+# Données lourdes régénérables (jeux DAgger ≈ 0,6-0,7 Go chacun, recréés par experiences/e_amortie.py et make tout)
+experiences/resultats_*/**/donnees*.npz
+*.npy
+*.jsonl
+
+# Gros binaires régénérables (vidéos, archives, points de contrôle)
+*.mp4
+*.mov
+*.avi
+*.webm
+*.zip
+*.tar
+*.tar.xz
+*.7z
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.pkl
+*.npz.tmp
+# exception : les deux prises du banc pendule montrées sur le site
+!site/media/*.mp4

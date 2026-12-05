@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 the fusee-rl authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope:
+- MIT (this file) applies to the source code: fusee_rl/, experiences/*.py and
+  experiences/*.sh, tests/, outils/, cao/outils/, esp32_bench/, pendule/
+  (source code: *.py, *.ino, *.c, *.sh, Makefile), params/*.py, donnees/*.py,
+  site/*.py, site/js/, affiche/*.py, resultats/*.c, resultats/*.h, Makefile.
+- Creative Commons Attribution 4.0 International (CC BY 4.0, see LICENSE-DATA)
+  applies to everything else produced for this project: data (donnees/,
+  pendule/ data files), parameters (params/*.json, params/*.md), results
+  (experiences/resultats_*/, resultats/*.json, resultats/*.md), figures
+  (docs/figures/, pendule/figures/), documents (*.md, docs/), the poster
+  (affiche/), the website content (site/*.html, site/*.css, site/media/,
+  site/donnees/) and the 3D models (cao/glb/).
+- Third-party files keep their own licences: site/vendor/ (three.js and KaTeX
+  under MIT, studio environment map from Poly Haven under CC0; see the LICENSE-*
+  files there) and the fonts in site/polices/ and
+  affiche/poster_EN/polices/ (SIL Open Font License, see OFL-*.txt).
